@@ -1,0 +1,840 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 14,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 8 matching img entries with the same source/start/duration (src=\"assets/icon.svg\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 3 matching img entries with the same source/start/duration (src=\"assets/ui/tile-work.png\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 3 matching img entries with the same source/start/duration (src=\"assets/ui/tile-solidjs.png\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 3 matching img entries with the same source/start/duration (src=\"assets/ui/tile-wxt.png\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/ui/tile-tailwind.png\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/ui/tile-vite.png\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "duplicate_media_discovery_risk",
+        "severity": "warning",
+        "message": "Detected 2 matching img entries with the same source/start/duration (src=\"assets/ui/tile-kruz.png\", data-start=\"\", data-duration=\"\").",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Avoid duplicated media nodes that can be discovered twice during compilation."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"intro\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#intro",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"intro\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"save\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#save",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"save\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"folders\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#folders",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"folders\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"style\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#style",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"style\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"sync\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#sync",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"sync\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<section id=\"end\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#end",
+        "dataAttributes": {},
+        "sourceFile": "/home/kruz/kruz/code/nice-speed-dials-extension/brag-output/v7/composition/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <section id=\"end\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 25,
+    "samples": [
+      2.2,
+      5.6,
+      8.45,
+      9.56,
+      9.99,
+      10.04,
+      10.18,
+      10.68,
+      11.43,
+      13,
+      16.7,
+      19.4,
+      23.4
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.2,
+      9.56,
+      10.18,
+      13,
+      23.4
+    ],
+    "checked": 34,
+    "passed": 34
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "first_frame_empty",
+        "severity": "warning",
+        "message": "Frame 0 is covered by #intro: an opaque element over the canvas hides every other clip, and the first frame is the thumbnail on social players. Move it below the content; see canvas_covered.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 36 text elements stay under it for 0.5 s or more, the smallest \"New Tab\" at 15 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "New Tab",
+        "selector": "div.intro-window.window > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 954.16,
+          "y": 314.57,
+          "width": 58.54,
+          "height": 26.52
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          3.875,
+          4,
+          4,
+          4,
+          7.625,
+          7.625,
+          7.875,
+          8,
+          10.125,
+          10.25,
+          10.5,
+          10.625,
+          10.875,
+          11,
+          12,
+          18.375,
+          18.5,
+          18.625,
+          18.625,
+          18.75,
+          18.75,
+          18.75,
+          18.75,
+          18.875,
+          18.875,
+          18.875,
+          18.875,
+          19,
+          19,
+          22,
+          22,
+          22
+        ],
+        "fontPx": 14.72,
+        "floorPx": 28,
+        "seconds": 3.75,
+        "elements": [
+          {
+            "selector": "div.intro-window.window > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "New Tab",
+            "fontPx": 14.72,
+            "time": 0,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.save-window.window > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "New Tab",
+            "fontPx": 14.93,
+            "time": 3.875,
+            "seconds": 3.625
+          },
+          {
+            "selector": "div.tab.folder-home-tab",
+            "text": "New Tab",
+            "fontPx": 14.98,
+            "time": 7.625,
+            "seconds": 4.375
+          },
+          {
+            "selector": "div.style-window.window > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "New Tab",
+            "fontPx": 14.99,
+            "time": 12,
+            "seconds": 6.25
+          },
+          {
+            "selector": "div.window.sync-window > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "New Tab",
+            "fontPx": 15,
+            "time": 18.375,
+            "seconds": 2.875
+          },
+          {
+            "selector": "div.opened-tabs > span:nth-of-type(1)",
+            "text": "SolidJS",
+            "fontPx": 16.98,
+            "time": 10.125,
+            "seconds": 1.875
+          },
+          {
+            "selector": "div.opened-tabs > span:nth-of-type(2)",
+            "text": "WXT",
+            "fontPx": 16.98,
+            "time": 10.25,
+            "seconds": 1.75
+          },
+          {
+            "selector": "div.opened-tabs > span:nth-of-type(3)",
+            "text": "Tailwind CSS",
+            "fontPx": 16.98,
+            "time": 10.5,
+            "seconds": 1.5
+          },
+          {
+            "selector": "div.opened-tabs > span:nth-of-type(4)",
+            "text": "Vite",
+            "fontPx": 16.98,
+            "time": 10.625,
+            "seconds": 1.375
+          },
+          {
+            "selector": "div.opened-tabs > span:nth-of-type(5)",
+            "text": "Ark UI",
+            "fontPx": 16.98,
+            "time": 10.875,
+            "seconds": 1.125
+          },
+          {
+            "selector": "div.opened-tabs > span:nth-of-type(6)",
+            "text": "MDN Docs",
+            "fontPx": 16.98,
+            "time": 11,
+            "seconds": 1
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Folder",
+            "fontPx": 18,
+            "time": 18.625,
+            "seconds": 2.625
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "solidjs.com",
+            "fontPx": 18,
+            "time": 18.75,
+            "seconds": 2.5
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "wxt.dev",
+            "fontPx": 18,
+            "time": 18.75,
+            "seconds": 2.5
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "tailwindcss.com",
+            "fontPx": 18,
+            "time": 18.875,
+            "seconds": 2.375
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "vite.dev",
+            "fontPx": 18,
+            "time": 18.875,
+            "seconds": 2.375
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "kruz.me",
+            "fontPx": 18,
+            "time": 19,
+            "seconds": 2.25
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(1)",
+            "text": "Work",
+            "fontPx": 20,
+            "time": 18.625,
+            "seconds": 2.625
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(2)",
+            "text": "SolidJS",
+            "fontPx": 20,
+            "time": 18.75,
+            "seconds": 2.5
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(3)",
+            "text": "WXT",
+            "fontPx": 20,
+            "time": 18.75,
+            "seconds": 2.5
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(4)",
+            "text": "Tailwind CSS",
+            "fontPx": 20,
+            "time": 18.875,
+            "seconds": 2.375
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(5)",
+            "text": "Vite",
+            "fontPx": 20,
+            "time": 18.875,
+            "seconds": 2.375
+          },
+          {
+            "selector": "ul.bookmark-list > li:nth-of-type(6)",
+            "text": "kruz.me",
+            "fontPx": 20,
+            "time": 19,
+            "seconds": 2.25
+          },
+          {
+            "selector": "div.path > strong:nth-of-type(1)",
+            "text": "Home",
+            "fontPx": 21.97,
+            "time": 7.625,
+            "seconds": 1.125
+          },
+          {
+            "selector": "ul.browsers > li:nth-of-type(1)",
+            "text": "Chrome",
+            "fontPx": 22,
+            "time": 22,
+            "seconds": 3
+          },
+          {
+            "selector": "ul.browsers > li:nth-of-type(2)",
+            "text": "Firefox",
+            "fontPx": 22,
+            "time": 22,
+            "seconds": 3
+          },
+          {
+            "selector": "ul.browsers > li:nth-of-type(3)",
+            "text": "Edge",
+            "fontPx": 22,
+            "time": 22,
+            "seconds": 3
+          },
+          {
+            "selector": "div.context > div:nth-of-type(1)",
+            "text": "Save as…",
+            "fontPx": 23.83,
+            "time": 4,
+            "seconds": 3.5
+          },
+          {
+            "selector": "div.context-row.action",
+            "text": "Add to Speed Dials",
+            "fontPx": 23.83,
+            "time": 4,
+            "seconds": 3.5
+          },
+          {
+            "selector": "div.context > div:nth-of-type(5)",
+            "text": "Inspect",
+            "fontPx": 23.83,
+            "time": 4,
+            "seconds": 3.5
+          },
+          {
+            "selector": "div.keys > kbd:nth-of-type(2)",
+            "text": "T",
+            "fontPx": 24.5,
+            "time": 0,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.keys > kbd:nth-of-type(1)",
+            "text": "Ctrl",
+            "fontPx": 25,
+            "time": 0,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.mast > span:nth-of-type(1)",
+            "text": "Nice Speed Dials",
+            "fontPx": 26,
+            "time": 0,
+            "seconds": 3.75
+          },
+          {
+            "selector": "div.bookmark-head",
+            "text": "Browser bookmarks",
+            "fontPx": 26,
+            "time": 18.5,
+            "seconds": 2.75
+          },
+          {
+            "selector": "div.feature-lines > p:nth-of-type(1)",
+            "text": "Drag to reorder · Nested folders",
+            "fontPx": 27,
+            "time": 7.875,
+            "seconds": 4.125
+          },
+          {
+            "selector": "div.feature-lines > p:nth-of-type(2)",
+            "text": "Open a whole folder at once",
+            "fontPx": 27,
+            "time": 8,
+            "seconds": 4
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Per-folder grids · Dial size & corners · Eight title sizes\" (9 words) is on screen 1.44 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Per-folder grids · Dial size & corners · Eight title sizes",
+        "selector": "p.layout-note",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 126,
+          "y": 978.8,
+          "width": 731.56,
+          "height": 38
+        },
+        "time": 12.219,
+        "words": 9,
+        "seconds": 1.438,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 11.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.25,
+            "opacity": 0.68,
+            "heightPx": 38
+          },
+          {
+            "time": 12.375,
+            "opacity": 0.97,
+            "heightPx": 38
+          },
+          {
+            "time": 12.5,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 12.625,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.25,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.375,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.5,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 13.625,
+            "opacity": 0.69,
+            "heightPx": 38
+          },
+          {
+            "time": 13.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 13.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 14,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Hide titles & buttons · Remember your last folder · Link ...\" (12 words) is on screen 2.45 s (±0.01 s), under its 3.07 s floor: hold it about 0.5 s + 0.3 s a word (4.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Hide titles & buttons · Remember your last folder · Link behavior · Lock the grid",
+        "selector": "p.behavior-note",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 126,
+          "y": 976.92,
+          "width": 1091.3,
+          "height": 38
+        },
+        "time": 15.688,
+        "words": 12,
+        "seconds": 2.453,
+        "floorSeconds": 3.075,
+        "measured": [
+          {
+            "time": 15.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.75,
+            "opacity": 0.84,
+            "heightPx": 38
+          },
+          {
+            "time": 15.875,
+            "opacity": 0.99,
+            "heightPx": 38
+          },
+          {
+            "time": 16,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 16.125,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 17.75,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 17.875,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 18,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 18.125,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 18.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.375,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.5,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 200
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
