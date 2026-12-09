@@ -1,6 +1,6 @@
 {
   "name": "nice-speed-dials-extension",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "license": "GPL-3.0-only",
   "keywords": [
     "browser",
@@ -21,9 +21,12 @@
   "type": "module",
   "scripts": {
     "prepare": "wxt prepare",
+    "test": "node --conditions=browser --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
     "dev": "wxt --mv3",
     "dev:firefox": "wxt -b firefox --mv3",
     "build": "wxt build --mv3",
+    "build:edge": "wxt build -b edge --mv3",
     "build:firefox": "wxt build -b firefox --mv3",
     "zip": "wxt zip --mv3 && cp .output/extension-chrome.zip extension-chrome.zip",
     "zip:firefox": "wxt zip -b firefox --mv3 && cp .output/extension-firefox.zip extension-firefox.zip",

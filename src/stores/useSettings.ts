@@ -1,3 +1,4 @@
+import { resetFolderLayouts } from "./useFolderLayout"
 import { createSignal } from "solid-js"
 import { storage } from "wxt/utils/storage"
 
@@ -7,10 +8,12 @@ export const DEFAULT_VALUES = {
   dialSize: 112,
   dialRadius: "lg",
   showSpeedDialTitles: true,
+  dialTextSize: 13,
   showAddNewButton: true,
   showSettingsButton: true,
   showHelpButton: true,
   openLinksInNewTab: false,
+  rememberLastFolder: false,
   disableDragAndDrop: false,
   darkMode: true,
   mainBackgroundColor: "#2C2124",
@@ -35,6 +38,10 @@ export const showSpeedDialTitles = storage.defineItem<boolean>(
   "local:showSpeedDialTitles",
   { fallback: DEFAULT_VALUES.showSpeedDialTitles }
 )
+
+export const dialTextSize = storage.defineItem<number>("local:dialTextSize", {
+  fallback: DEFAULT_VALUES.dialTextSize,
+})
 
 export const showAddNewButton = storage.defineItem<boolean>(
   "local:showAddNewButton",
@@ -61,6 +68,16 @@ export const disableDragAndDrop = storage.defineItem<boolean>(
   { fallback: DEFAULT_VALUES.disableDragAndDrop }
 )
 
+export const rememberLastFolder = storage.defineItem<boolean>(
+  "local:rememberLastFolder",
+  { fallback: DEFAULT_VALUES.rememberLastFolder }
+)
+
+export const lastOpenedFolderId = storage.defineItem<string | null>(
+  "local:lastOpenedFolderId",
+  { fallback: null }
+)
+
 export const darkMode = storage.defineItem<boolean>("local:darkMode", {
   fallback: DEFAULT_VALUES.darkMode,
 })
@@ -84,13 +101,17 @@ export const toggleSettingsDrawer = storage.defineItem<boolean>(
 export const resetAllSettings = async () => {
   await Promise.all([
     gridColumns.setValue(DEFAULT_VALUES.gridColumns),
+    resetFolderLayouts(),
     dialSize.setValue(DEFAULT_VALUES.dialSize),
     dialRadius.setValue(DEFAULT_VALUES.dialRadius),
     showSpeedDialTitles.setValue(DEFAULT_VALUES.showSpeedDialTitles),
+    dialTextSize.setValue(DEFAULT_VALUES.dialTextSize),
     showAddNewButton.setValue(DEFAULT_VALUES.showAddNewButton),
     showSettingsButton.setValue(DEFAULT_VALUES.showSettingsButton),
     showHelpButton.setValue(DEFAULT_VALUES.showHelpButton),
     openLinksInNewTab.setValue(DEFAULT_VALUES.openLinksInNewTab),
+    rememberLastFolder.setValue(DEFAULT_VALUES.rememberLastFolder),
+    lastOpenedFolderId.removeValue(),
     disableDragAndDrop.setValue(DEFAULT_VALUES.disableDragAndDrop),
     darkMode.setValue(DEFAULT_VALUES.darkMode),
     mainBackgroundColor.setValue(DEFAULT_VALUES.mainBackgroundColor),
@@ -113,6 +134,12 @@ export const resetSetting = async (
     case "dialRadius":
       await dialRadius.setValue(defaultValue as string)
       break
+    case "dialTextSize":
+      await Promise.all([
+        dialTextSize.setValue(DEFAULT_VALUES.dialTextSize),
+        showSpeedDialTitles.setValue(DEFAULT_VALUES.showSpeedDialTitles),
+      ])
+      break
     case "showSpeedDialTitles":
       await showSpeedDialTitles.setValue(defaultValue as boolean)
       break
@@ -130,6 +157,10 @@ export const resetSetting = async (
       break
     case "disableDragAndDrop":
       await disableDragAndDrop.setValue(defaultValue as boolean)
+      break
+    case "rememberLastFolder":
+      await rememberLastFolder.setValue(DEFAULT_VALUES.rememberLastFolder)
+      await lastOpenedFolderId.removeValue()
       break
     case "darkMode":
       await darkMode.setValue(defaultValue as boolean)

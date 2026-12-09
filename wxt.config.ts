@@ -1,6 +1,5 @@
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "wxt"
-import solid from "vite-plugin-solid"
 
 export default defineConfig({
   imports: false,
@@ -16,18 +15,19 @@ export default defineConfig({
       "README.md",
       "tsconfig.json",
       "wxt.config.ts",
+      "CHANGELOG.md",
     ],
   },
   vite: () => ({
-    plugins: [tailwindcss(), solid()],
+    plugins: [tailwindcss()],
     build: { chunkSizeWarningLimit: 1000 },
   }),
   manifest: (env) => ({
     name: "Nice Speed Dials",
     description:
       "A fast, calm, and customizable new-tab page powered by your browser bookmarks.",
-    version: "6",
-    version_name: "carbon (v6)",
+    version: "7",
+    version_name: "nitrogen (v7)",
     browser_specific_settings: {
       gecko: {
         id: "nsde@kruz.me",
@@ -40,8 +40,10 @@ export default defineConfig({
       "contextMenus",
       "storage",
       "tabs",
+      "declarativeNetRequestWithHostAccess",
       ...(env.browser !== "firefox" ? ["favicon"] : []),
     ],
+    host_permissions: ["https://www.youtube-nocookie.com/*"],
     icons: {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

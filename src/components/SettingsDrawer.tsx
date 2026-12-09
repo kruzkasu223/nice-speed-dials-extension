@@ -1,4 +1,10 @@
-import { InfoIcon, RotateCcwIcon, Undo2Icon } from "lucide-solid"
+import {
+  FolderIcon,
+  InfoIcon,
+  RotateCcwIcon,
+  Undo2Icon,
+  XIcon,
+} from "lucide-solid"
 import { Button } from "~/components/ui/button"
 import { Drawer } from "~/components/ui/drawer"
 import { Text } from "~/components/ui/text"
@@ -9,21 +15,28 @@ import {
   dialSize,
   dialRadius,
   showSpeedDialTitles,
+  dialTextSize,
   showAddNewButton,
   showSettingsButton,
-  showHelpButton,
   openLinksInNewTab,
+  rememberLastFolder,
   disableDragAndDrop,
   darkMode,
   mainBackgroundColor,
   mainBackgroundImage,
   resetAllSettings,
   resetSetting,
-  toggleSettingsDrawer,
   DEFAULT_VALUES,
   speedDials,
+  folderPath,
+  currentFolder,
+  getFolderColumns,
+  setFolderColumns,
 } from "~/stores"
-import { ColorPicker, Divider, FileUpload } from "."
+import { ColorPicker } from "./ColorPicker"
+import { Divider } from "./Divider"
+import { FileUpload } from "./FileUpload"
+import { createStoredSignal } from "~/utils/createStoredSignal"
 import {
   NumberInput,
   NumberInputDecrement,
@@ -33,7 +46,7 @@ import {
   NumberInputScrubber,
 } from "~/components/ui/number-input"
 import { Switch } from "~/components/ui/switch"
-import { Show, createSignal, onMount, createMemo } from "solid-js"
+import { Show, createSignal, createMemo } from "solid-js"
 import { Slider } from "~/components/ui/slider"
 import { getGridDimensions } from "~/utils"
 import { AppreciationActions } from "./AppreciationActions"
@@ -51,86 +64,97 @@ const RADII = [
   "4xl",
 ] as const
 
+const TEXT_SIZES = [
+  { label: "none", size: 0 },
+  { label: "xs", size: 10 },
+  { label: "sm", size: 12 },
+  { label: "md", size: 13 },
+  { label: "lg", size: 14 },
+  { label: "xl", size: 16 },
+  { label: "2xl", size: 18 },
+  { label: "3xl", size: 20 },
+  { label: "4xl", size: 24 },
+] as const
+
 export const SettingsDrawer = () => {
-  // Reactive signals for settings
-  const [currentGridColumns, setCurrentGridColumns] = createSignal<
-    number | undefined
-  >(DEFAULT_VALUES.gridColumns)
-  const [currentDialSize, setCurrentDialSize] = createSignal(
+  const [currentGridColumns] = createStoredSignal(
+    gridColumns,
+    DEFAULT_VALUES.gridColumns
+  )
+  const [currentDialSize] = createStoredSignal(
+    dialSize,
     DEFAULT_VALUES.dialSize
   )
-  const [currentDialRadius, setCurrentDialRadius] = createSignal(
+  const [currentDialRadius] = createStoredSignal(
+    dialRadius,
     DEFAULT_VALUES.dialRadius
   )
-  const [currentShowSpeedDialTitles, setCurrentShowSpeedDialTitles] =
-    createSignal(DEFAULT_VALUES.showSpeedDialTitles)
-  const [currentShowAddNew, setCurrentShowAddNew] = createSignal(
+  const [currentDialTextSize] = createStoredSignal(
+    dialTextSize,
+    DEFAULT_VALUES.dialTextSize
+  )
+  const [currentShowSpeedDialTitles] = createStoredSignal(
+    showSpeedDialTitles,
+    DEFAULT_VALUES.showSpeedDialTitles
+  )
+  const [currentShowAddNew] = createStoredSignal(
+    showAddNewButton,
     DEFAULT_VALUES.showAddNewButton
   )
-  const [currentShowSettings, setCurrentShowSettings] = createSignal(
+  const [currentShowSettings] = createStoredSignal(
+    showSettingsButton,
     DEFAULT_VALUES.showSettingsButton
   )
-  const [currentShowHelp, setCurrentShowHelp] = createSignal(
-    DEFAULT_VALUES.showHelpButton
-  )
-  const [currentOpenLinksNewTab, setCurrentOpenLinksNewTab] = createSignal(
-    DEFAULT_VALUES.openLinksInNewTab
-  )
-  const [currentDisableDragDrop, setCurrentDisableDragDrop] = createSignal(
+  const [currentDisableDragDrop] = createStoredSignal(
+    disableDragAndDrop,
     DEFAULT_VALUES.disableDragAndDrop
   )
-  const [currentDarkMode, setCurrentDarkMode] = createSignal(
+  const [currentOpenLinksNewTab] = createStoredSignal(
+    openLinksInNewTab,
+    DEFAULT_VALUES.openLinksInNewTab
+  )
+  const [currentRememberLastFolder] = createStoredSignal(
+    rememberLastFolder,
+    DEFAULT_VALUES.rememberLastFolder
+  )
+  const [currentDarkMode] = createStoredSignal(
+    darkMode,
     DEFAULT_VALUES.darkMode
   )
-  const [currentBgColor, setCurrentBgColor] = createSignal(
+  const [currentBgColor, setCurrentBgColor] = createStoredSignal(
+    mainBackgroundColor,
     DEFAULT_VALUES.mainBackgroundColor
   )
-  const [currentBgImage, setCurrentBgImage] = createSignal<string | undefined>(
+  const [currentBgImage, setCurrentBgImage] = createStoredSignal(
+    mainBackgroundImage,
     DEFAULT_VALUES.mainBackgroundImage
   )
-
-  // Load settings on mount
-  onMount(async () => {
-    setCurrentGridColumns((await gridColumns.getValue()) ?? undefined)
-    setCurrentDialSize(await dialSize.getValue())
-    setCurrentDialRadius(await dialRadius.getValue())
-    setCurrentShowSpeedDialTitles(await showSpeedDialTitles.getValue())
-    setCurrentShowAddNew(await showAddNewButton.getValue())
-    setCurrentShowSettings(await showSettingsButton.getValue())
-    setCurrentShowHelp(await showHelpButton.getValue())
-    setCurrentOpenLinksNewTab(await openLinksInNewTab.getValue())
-    setCurrentDisableDragDrop(await disableDragAndDrop.getValue())
-    setCurrentDarkMode(await darkMode.getValue())
-    setCurrentBgColor(await mainBackgroundColor.getValue())
-    setCurrentBgImage(await mainBackgroundImage.getValue())
-
-    // Watch for changes
-    gridColumns.watch((value) => setCurrentGridColumns(value ?? undefined))
-    dialSize.watch(setCurrentDialSize)
-    dialRadius.watch(setCurrentDialRadius)
-    showSpeedDialTitles.watch(setCurrentShowSpeedDialTitles)
-    showAddNewButton.watch(setCurrentShowAddNew)
-    showSettingsButton.watch(setCurrentShowSettings)
-    showHelpButton.watch(setCurrentShowHelp)
-    openLinksInNewTab.watch(setCurrentOpenLinksNewTab)
-    disableDragAndDrop.watch(setCurrentDisableDragDrop)
-    darkMode.watch(setCurrentDarkMode)
-    mainBackgroundColor.watch(setCurrentBgColor)
-    mainBackgroundImage.watch(setCurrentBgImage)
-
-    // Watch for toggle settings drawer
-    toggleSettingsDrawer.watch(async (value) => {
-      if (value) {
-        setIsSettingDrawerOpen(!isSettingDrawerOpen())
-        await toggleSettingsDrawer.setValue(false)
-      }
-    })
-  })
 
   // Calculate default columns when no custom value is set
   const defaultColumns = createMemo(() => {
     return getGridDimensions(speedDials.length).gridWidth
   })
+
+  const isInsideFolder = () => folderPath().length > 1
+  const layoutColumns = () =>
+    isInsideFolder()
+      ? getFolderColumns(currentFolder()?.id ?? "")
+      : currentGridColumns()
+  const [layoutError, setLayoutError] = createSignal("")
+  const saveColumns = async (columns?: number) => {
+    setLayoutError("")
+    try {
+      if (isInsideFolder()) {
+        const id = currentFolder()?.id
+        if (!id) return
+        await setFolderColumns(id, columns)
+      } else {
+        await gridColumns.setValue(columns)
+      }
+    } catch {
+      setLayoutError("Couldn't save the layout. Please try again.")
+    }
+  }
 
   const handleResetAll = async () => {
     await resetAllSettings()
@@ -150,14 +174,30 @@ export const SettingsDrawer = () => {
 
   return (
     <Drawer.Root
+      lazyMount
+      unmountOnExit
       open={isSettingDrawerOpen()}
       onOpenChange={(e) => setIsSettingDrawerOpen(e.open)}
       swipeDirection="end"
     >
       <Drawer.Content placement="right" variant="inset" draggable={false}>
         <Drawer.Header
+          class="pr-16"
           title="Settings"
           description="Choose how your new tab looks and works."
+        />
+        <Drawer.Close
+          asChild={(closeProps) => (
+            <Button
+              {...closeProps()}
+              aria-label="Close settings"
+              variant="ghost"
+              size="icon-lg"
+              class="absolute top-4 right-4"
+            >
+              <XIcon aria-hidden="true" />
+            </Button>
+          )}
         />
 
         <Drawer.Body>
@@ -245,18 +285,24 @@ export const SettingsDrawer = () => {
           <div>
             <SettingItemTitle
               title="Grid"
+              context={isInsideFolder() ? currentFolder()?.title : undefined}
               subTitle="Set the number of columns. Rows adjust automatically."
               showReset
-              onReset={() => resetSetting("gridColumns")}
+              onReset={() => void saveColumns(undefined)}
             />
             <NumberInput
               class="mt-4 max-w-40"
-              value={
-                currentGridColumns()?.toString() || defaultColumns()?.toString()
-              }
+              value={String(layoutColumns() ?? defaultColumns())}
               onValueChange={(e) => {
-                const value = Number.parseInt(e.value || "0")
-                if (value >= 1 && value <= 40) gridColumns.setValue(value)
+                const value = Number(e.value)
+                if (
+                  e.value.trim() &&
+                  Number.isInteger(value) &&
+                  value >= 1 &&
+                  value <= 40
+                ) {
+                  void saveColumns(value)
+                }
               }}
               min={1}
               max={40}
@@ -269,6 +315,11 @@ export const SettingsDrawer = () => {
                 <NumberInputIncrement />
               </NumberInputGroup>
             </NumberInput>
+            <Show when={layoutError()}>
+              <Text role="alert" size="sm">
+                {layoutError()}
+              </Text>
+            </Show>
           </div>
 
           <Divider />
@@ -347,14 +398,55 @@ export const SettingsDrawer = () => {
           <Divider />
 
           <div>
-            <div class="flex items-center justify-between gap-2">
-              <SettingItemTitle title="Show speed dial titles" />
-              <Switch
-                aria-label="Show speed dial titles"
-                checked={currentShowSpeedDialTitles()}
-                onCheckedChange={(e) => showSpeedDialTitles.setValue(e.checked)}
-              />
-            </div>
+            <SettingItemTitle
+              title="Dial text size"
+              subTitle="Set the size of speed dial titles. Choose none to hide them."
+              showReset
+              onReset={() => resetSetting("dialTextSize")}
+            />
+            <Slider
+              aria-label={["Dial text size"]}
+              class="mt-4 mb-6"
+              min={0}
+              max={TEXT_SIZES.length - 1}
+              step={1}
+              value={[
+                currentShowSpeedDialTitles()
+                  ? TEXT_SIZES.reduce(
+                      (nearest, item, index) =>
+                        index > 0 &&
+                        Math.abs(item.size - currentDialTextSize()) <
+                          Math.abs(
+                            (TEXT_SIZES[nearest]?.size ??
+                              DEFAULT_VALUES.dialTextSize) -
+                              currentDialTextSize()
+                          )
+                          ? index
+                          : nearest,
+                      3
+                    )
+                  : 0,
+              ]}
+              getAriaValueText={({ value }) => TEXT_SIZES[value]?.label ?? "md"}
+              onValueChange={(e) => {
+                const index = e.value[0]
+                if (index === undefined) return
+                const option = TEXT_SIZES[index]
+                if (!option) return
+                if (option.size === 0) {
+                  void showSpeedDialTitles.setValue(false)
+                } else {
+                  void Promise.all([
+                    dialTextSize.setValue(option.size),
+                    showSpeedDialTitles.setValue(true),
+                  ])
+                }
+              }}
+              marks={TEXT_SIZES.map((option, value) => ({
+                value,
+                label: option.label,
+              }))}
+            />
           </div>
 
           <Divider />
@@ -402,6 +494,22 @@ export const SettingsDrawer = () => {
 
           <div>
             <div class="flex items-center justify-between gap-2">
+              <SettingItemTitle
+                title="Remember last opened folder"
+                info="Start new tabs in your last opened folder."
+              />
+              <Switch
+                aria-label="Remember last opened folder"
+                checked={currentRememberLastFolder()}
+                onCheckedChange={(e) => rememberLastFolder.setValue(e.checked)}
+              />
+            </div>
+          </div>
+
+          <Divider />
+
+          <div>
+            <div class="flex items-center justify-between gap-2">
               <SettingItemTitle title="Open links in a new tab" />
               <Switch
                 aria-label="Open links in a new tab"
@@ -445,6 +553,7 @@ export const SettingsDrawer = () => {
 
 const SettingItemTitle = (props: {
   title: string
+  context?: string
   subTitle?: string
   showReset?: boolean
   info?: string
@@ -452,10 +561,21 @@ const SettingItemTitle = (props: {
 }) => {
   return (
     <>
-      <div class="flex items-center gap-2">
+      <div class="flex min-w-0 items-center gap-2">
         <Text size="lg" class="font-bold">
           {props.title}
         </Text>
+
+        <Show when={props.context}>
+          <span
+            class="inline-flex min-w-0 max-w-[60%] items-center gap-1.5 rounded-md bg-foreground/6 px-2 py-0.5 text-xs font-medium text-muted-foreground"
+            title={`Folder: ${props.context}`}
+          >
+            <FolderIcon size={12} class="shrink-0" aria-hidden="true" />
+            <span class="sr-only">Folder: </span>
+            <span class="truncate">{props.context}</span>
+          </span>
+        </Show>
 
         <Show when={props.info}>
           <CustomTooltip

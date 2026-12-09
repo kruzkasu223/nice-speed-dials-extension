@@ -1,6 +1,10 @@
-import { For, onMount, type JSX } from "solid-js"
+import { createSignal, For, onMount, Show, type JSX } from "solid-js"
 import changelog from "../CHANGELOG.md?raw"
 import { AppreciationActions } from "~/components/AppreciationActions"
+import {
+  prepareReleaseVideos,
+  releaseVideos,
+} from "~/utils/prepareReleaseVideos"
 
 type ChangelogSection = { title: string; entries: string[] }
 
@@ -53,13 +57,19 @@ const releases = parseChangelog(changelog)
 
 export const UpdateApp = () => {
   const latestRelease = releases[0]
+  const [videosReady, setVideosReady] = createSignal(false)
 
   onMount(() => {
     document.title = "Release notes | Nice Speed Dials"
+    prepareReleaseVideos()
+      .then(() => setVideosReady(true))
+      .catch((error) =>
+        console.error("Could not prepare release videos", error)
+      )
   })
 
   return (
-    <div class="min-h-screen w-full bg-(--app-background-color,#2c2124) bg-no-repeat p-4 text-foreground [background-image:var(--app-background-image,none)] bg-position-(--app-background-position,auto) bg-size-(--app-background-size,auto) sm:p-8">
+    <div class="min-h-screen w-full bg-(--app-background-color,var(--background)) bg-no-repeat p-4 text-foreground [background-image:var(--app-background-image,none)] bg-position-(--app-background-position,auto) bg-size-(--app-background-size,auto) sm:p-8">
       <main class="mx-auto w-full max-w-3xl">
         <header class="border-b border-border pb-8 sm:pb-10">
           <p class="mb-3 font-medium text-primary text-sm">NICE SPEED DIALS</p>
@@ -106,6 +116,34 @@ export const UpdateApp = () => {
                       {release.date}
                     </time>
                   </header>
+
+                  <Show
+                    when={releaseVideos[release.version.split(" ")[0] ?? ""]}
+                  >
+                    {(videoId) => (
+                      <div class="mt-6">
+                        <Show when={videosReady()}>
+                          <iframe
+                            class="aspect-video w-full rounded-xl border-0"
+                            src={`https://www.youtube-nocookie.com/embed/${videoId()}`}
+                            title={`${release.version} video overview`}
+                            loading="lazy"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen
+                          />
+                        </Show>
+                        <a
+                          class="mt-2 inline-block text-primary text-sm underline underline-offset-4"
+                          href={`https://www.youtube.com/watch?v=${videoId()}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Watch {release.version} on YouTube
+                        </a>
+                      </div>
+                    )}
+                  </Show>
 
                   <div class="mt-6 space-y-6">
                     <For each={release.sections}>
