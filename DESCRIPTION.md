@@ -39,6 +39,7 @@ Try Nice Speed Dials today and streamline your browsing experience!
 - Speed dials are stored in your browser bookmarks
 - Sync speed dials across multiple devices (if your browser sync is on)
 - Reorder speed dials via drag and drop
+- Folder specific customization
 - Keyboard accessibility
 - Many options for customization
 - Nice animation on any actions
@@ -46,7 +47,6 @@ Try Nice Speed Dials today and streamline your browsing experience!
 ### Future Plan:
 
 - More options for customization
-- Folder specific customization
 - Language localization
 - Import and export speed dials
 - More features to come!
@@ -55,3 +55,6 @@ Try Nice Speed Dials today and streamline your browsing experience!
 
 Request a features or report a bug at
 https://github.com/kruzkasu223/nice-speed-dials-extension/issues
+
+Changelog:
+https://github.com/kruzkasu223/nice-speed-dials-extension/blob/main/CHANGELOG.md
