@@ -1,5 +1,13 @@
 import { browser } from "wxt/browser"
 
+export const releaseVideos: Record<string, string> = {
+  v1: "_elcX0A3V9I",
+  v6: "-EoPEjAIyec",
+  v7: "3p1sT7XcKA8",
+}
+
+const joinedReleaseVideosRegex = Object.values(releaseVideos).join("|")
+
 export const prepareReleaseVideos = async () => {
   // Extension pages omit HTTP Referer even with an iframe referrer policy.
   // YouTube requires an HTTPS app identity to avoid player error 153.
@@ -21,8 +29,7 @@ export const prepareReleaseVideos = async () => {
         },
         condition: {
           initiatorDomains: [extensionHost],
-          regexFilter:
-            "^https://www\\.youtube-nocookie\\.com/embed/(_elcX0A3V9I|-EoPEjAIyec)([?].*)?$",
+          regexFilter: `^https://www\\.youtube-nocookie\\.com/embed/(${joinedReleaseVideosRegex})([?].*)?$`,
           resourceTypes: ["sub_frame"],
         },
       },
