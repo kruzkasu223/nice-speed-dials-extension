@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nice Speed Dials v7</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face { font-family: Instrument; src: url("assets/fonts/instrument.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: Instrument; src: url("assets/fonts/instrument-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: DM; src: url("assets/fonts/dm-sans.woff2") format("woff2"); font-weight: 400 700; }
+
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; }
+  body { background: #21171b; font-family: DM, sans-serif; }
+  img { display: block; }
+  h1, h2, p, ul { margin: 0; }
+  #film { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #23191d; }
+  .poster-frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; }
+  .scene { position: absolute; inset: 0; overflow: hidden; }
+  .paper { color: #282024; background: #f1e9df; }
+  .ink { color: #fff3e9; background: #281b20; }
+  .surface { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .paper .surface { background: radial-gradient(ellipse at 81% 20%, #f9f0e5, transparent 55%), linear-gradient(135deg, transparent 35%, #ddc7bd 140%); }
+  .ink .surface { background: radial-gradient(ellipse at 72% 46%, #4b2e38, transparent 60%), linear-gradient(155deg, #2d1d23 5%, #1d171b 90%); }
+  .grain { position: absolute; inset: 0; pointer-events: none; background: url("assets/grain.png") repeat; opacity: .072; mix-blend-mode: multiply; }
+  .ink .grain { opacity: .065; mix-blend-mode: screen; }
+
+  .display { font: 400 155px/.88 Instrument, Georgia, serif; letter-spacing: -.044em; }
+  .display em { font-weight: 400; }
+  .paper .display em { color: #8c2849; }
+  .ink .display em { color: #ffabc0; }
+  .line { display: block; }
+  .intro-copy, .save-copy, .folder-copy { position: absolute; z-index: 3; }
+  .sub { font-size: 35px; font-weight: 500; letter-spacing: -.024em; line-height: 1.24; }
+  .paper .sub { color: #62474d; }
+  .ink .sub { color: #ead0d4; }
+  .mast { position: absolute; top: 107px; left: 125px; display: flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 700; letter-spacing: -.04em; }
+  .mast img { width: 43px; height: 43px; }
+
+  .window { overflow: hidden; border-radius: 24px; border: 1px solid #9c7e83; background: #2c2124; box-shadow: 0 39px 80px -18px #26131d84, 0 0 0 7px #fff2ed24; color: #f0e2e2; }
+  .chrome { position: relative; z-index: 2; height: 57px; display: flex; align-items: center; gap: 19px; padding: 0 23px; background: #261e22; border-bottom: 1px solid #fff2ed21; }
+  .dots { display: flex; gap: 8px; flex: none; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #876b74; }
+  .dots i:first-child { background: #c17289; }
+  .tab { height: 35px; padding: 0 14px 0 9px; display: flex; align-items: center; gap: 9px; border-radius: 8px; background: #453139; font-size: 15px; font-weight: 600; }
+  .tab img { width: 21px; }
+  .chrome > .plus { font-size: 23px; color: #d2aeb5; line-height: 1; }
+  .page-crop { position: relative; overflow: hidden; }
+  .page-crop > img { width: 100%; height: auto; }
+
+  .intro-copy { top: 264px; left: 123px; width: 760px; }
+  .intro-copy .sub { margin-top: 46px; max-width: 540px; }
+  .keys { position: absolute; display: flex; align-items: center; gap: 12px; left: 128px; top: 800px; color: #62474d; }
+  .keys kbd { font: 600 25px/1 DM, sans-serif; padding: 14px 20px; border: 1px solid #947278; border-bottom-width: 3px; border-radius: 10px; background: #f7eee5; color: #62474d; }
+  .keys span { font-size: 22px; font-weight: 600; }
+  .intro-window { position: absolute; width: 1065px; top: 227px; left: 815px; transform: perspective(2200px) rotateY(-7deg) rotateZ(-6deg); transform-origin: 55% 54%; }
+  .intro-window .page-crop { height: 519px; }
+  .intro-window .page-crop > img { margin-top: -13px; }
+  .intro-rule { position: absolute; left: 126px; right: 126px; bottom: 103px; height: 1px; background: #69404c32; }
+
+  .save-copy { left: 124px; top: 163px; }
+  .save-copy .display { font-size: 145px; }
+  .save-copy .sub { margin-top: 30px; }
+  .context { position: absolute; z-index: 5; top: 610px; left: 128px; width: 555px; padding: 12px 0; border-radius: 17px; background: #fbf1ea; border: 1px solid #dbc4bf; color: #4a333b; box-shadow: 0 21px 40px #14090e61; }
+  .context-row { display: flex; align-items: center; gap: 17px; padding: 17px 27px; font-size: 24px; font-weight: 500; }
+  .context-row img { width: 32px; height: 32px; }
+  .context-row.action { background: #e9ccd6; color: #391a28; font-weight: 700; }
+  .context-divider { margin: 0 24px; height: 1px; background: #936e7b40; }
+  .pointer { position: absolute; z-index: 7; width: 44px; height: 54px; filter: drop-shadow(1px 4px 3px #1c0b125a); }
+  .save-pointer { opacity: 0; left: 640px; top: 770px; }
+  .save-window { position: absolute; top: 191px; left: 795px; width: 1045px; transform: perspective(2000px) rotateY(-8deg) rotateZ(-3.5deg); box-shadow: 0 45px 90px #11090eb8, 0 0 0 7px #ffeaf315; }
+  .save-stage { position: relative; height: 673px; background: radial-gradient(ellipse at 49% 53%, #392a2e, #2c2124 78%); display: grid; grid-template-columns: repeat(3, 199px); grid-template-rows: repeat(2, 199px); place-content: center; gap: 17px; }
+  .tile { width: 100%; height: 100%; border-radius: 10%; }
+  .slot { position: relative; border: 1px dashed #dcbac174; border-radius: 20px; background: #f7dfe507; }
+  .slot img { position: absolute; inset: 0; box-shadow: 0 10px 38px #a626515b; }
+  .save-mark { position: absolute; top: -17px; right: -15px; width: 44px; height: 44px; display: grid; place-items: center; border: 3px solid #2c2124; border-radius: 50%; background: #f5acbd; color: #3b1d28; font-weight: 700; font-size: 23px; }
+
+  .folder-copy { left: 126px; top: 259px; }
+  .folder-copy .display { font-size: 138px; }
+  .feature-lines { display: grid; gap: 13px; margin-top: 43px; font-size: 27px; color: #62474d; font-weight: 600; letter-spacing: -.032em; }
+  .folder-window { position: absolute; top: 210px; left: 806px; width: 972px; transform: perspective(2200px) rotateY(-4deg) rotateZ(-3deg); }
+  .folders-stage { width: 100%; height: 620px; background: #2c2124; overflow: hidden; position: relative; }
+  .folders-stage .path { position: absolute; top: 36px; left: 40px; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 9px 16px; border-radius: 50px; background: #413337; font-size: 22px; color: #ffedf0; font-weight: 600; }
+  .path span { color: #e2c3ca; }
+  .path strong { color: #fff3f4; font-weight: 700; }
+  .folder-tiles { position: absolute; top: 229px; left: 117px; display: grid; grid-template-columns: repeat(4, 168px); gap: 15px; }
+  .folder-tiles > img { width: 168px; height: 168px; }
+  .folder-tiles .lift { position: relative; z-index: 2; }
+  .folder-pointer { left: 583px; top: 343px; }
+  .folder-screen { position: absolute; inset: 0; z-index: 3; background: #2c2124; }
+  .folder-screen img { width: 100%; height: auto; margin-top: -4px; }
+  .folder-window .chrome { gap: 8px; }
+  .folder-window .dots { margin-right: 11px; }
+  .folder-home-tab { position: relative; flex: none; }
+  .folder-home-tab .plus { position: absolute; left: calc(100% + 19px); top: 50%; transform: translateY(-50%); font-size: 23px; color: #d2aeb5; line-height: 1; }
+  .opened-tabs { display: flex; flex: none; align-items: center; gap: 6px; white-space: nowrap; }
+  .opened-tabs .tab { height: 38px; padding: 0 10px; gap: 7px; font-size: 17px; background: #3c2d34; border: 1px solid #96657970; opacity: 0; }
+  .opened-tabs .tab img { width: 17px; height: 17px; object-fit: contain; }
+  .menu-detail { position: absolute; z-index: 6; width: 359px; right: 60px; top: 200px; border-radius: 21px; overflow: hidden; box-shadow: 0 25px 54px #150b119e; }
+  .menu-detail img { width: 100%; }
+  .menu-selection { position: absolute; inset: 7px 9px auto; height: 58px; border-radius: 11px; border: 1px solid #ffb4c8ad; background: #ffb4c824; opacity: 0; }
+  .open-pointer { left: 815px; top: 224px; opacity: 0; }
+
+  .style-copy { position: absolute; top: 98px; left: 126px; display: flex; align-items: end; gap: 66px; z-index: 4; }
+  .style-copy .display { font-size: 137px; }
+  .style-copy .sub { font-size: 31px; padding-bottom: 11px; }
+  .style-window { position: absolute; top: 296px; left: 124px; width: 1230px; transform: perspective(2350px) rotateY(-3deg) rotateZ(-2.5deg); box-shadow: 0 34px 77px #11090eb8, 0 0 0 7px #ffeaf315; }
+  .style-stage { height: 602px; position: relative; overflow: hidden; background: #2c2124; }
+  .style-stage img { width: 100%; position: absolute; top: -45px; }
+  .settings-panel { position: absolute; z-index: 4; top: 290px; left: 1330px; width: 410px; border-radius: 21px; overflow: hidden; border: 1px solid #a3818b; box-shadow: -11px 21px 68px #130a10ba; background: #151316; }
+  .settings-panel img { width: 100%; }
+  .settings-panel .settings-appearance, .settings-panel .settings-behavior { position: absolute; inset: 0; opacity: 0; }
+  .style-notes { position: absolute; top: 975px; left: 126px; right: 126px; color: #ead0d4; font-size: 29px; font-weight: 600; }
+  .style-notes p { position: absolute; top: 0; left: 0; }
+
+  .sync-copy { position: absolute; top: 104px; left: 120px; right: 120px; text-align: center; z-index: 3; }
+  .sync-copy .display { font-size: 139px; }
+  .sync-copy .sub { margin-top: 21px; }
+  .sync-pair { position: absolute; left: 190px; right: 190px; top: 410px; height: 482px; display: grid; grid-template-columns: 682px 682px; justify-content: space-between; align-items: center; }
+  .sync-window { width: 682px; }
+  .small-grid { height: 367px; display: grid; grid-template-columns: repeat(3, 130px); grid-template-rows: repeat(2, 130px); place-content: center; gap: 14px; }
+  .small-grid img { width: 130px; height: 130px; }
+  .bookmark-card { height: 424px; padding: 27px 32px; border-radius: 24px; border: 1px solid #bca39d; background: #fff5ed; box-shadow: 0 29px 65px -20px #864d5a62; }
+  .bookmark-head { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; font-size: 26px; color: #472936; font-weight: 700; letter-spacing: -.03em; }
+  .bookmark-head svg { width: 27px; color: #90274d; }
+  .bookmark-list { display: grid; gap: 6px; list-style: none; padding-left: 0; }
+  .bookmark-list li { height: 46px; padding: 0 11px; display: flex; align-items: center; gap: 13px; font-size: 20px; color: #654652; background: #f3e4dd; border-radius: 7px; font-weight: 600; }
+  .bookmark-list li span { margin-left: auto; color: #6f4f5b; font-size: 18px; }
+  .bookmark-list svg { width: 19px; flex: none; color: #8c2849; }
+  .link-mark { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border: 1px solid #af657e; border-radius: 50%; display: grid; place-items: center; background: #f4dedf; color: #8c2849; }
+  .link-mark svg { width: 34px; }
+  .sync-line { position: absolute; left: 121px; right: 121px; bottom: 104px; height: 1px; background: #69404c33; }
+
+  .end .surface { background: radial-gradient(ellipse at 50% 47%, #4b2a38 0, #2b1c23 46%, #20171b 82%); }
+  .outline { position: absolute; inset: 0; margin: auto; width: 1176px; height: 780px; border: 1px solid #f5b1c620; border-radius: 80px; transform: rotate(-10deg); }
+  .outline.secondary { width: 1280px; height: 838px; transform: rotate(9deg); }
+  .end-copy { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 214px; }
+  .end-logo { width: 122px; height: 122px; box-shadow: 0 15px 42px #10090cb3, inset 0 0 0 1px #ffdce22b; border-radius: 23px; }
+  .end-copy .display { margin-top: 39px; font-size: 164px; }
+  .end-copy .sub { margin-top: 23px; font-size: 34px; }
+  .end-copy .promise { color: #ffb4c8; font-size: 38px; font-weight: 600; }
+  .end-copy .privacy { margin-top: 14px; font-size: 30px; }
+  .browsers { display: flex; align-items: center; gap: 23px; list-style: none; padding: 0; margin-top: 39px; color: #f7d9e0; font-size: 22px; font-weight: 700; }
+  .save-copy .line, .save-copy .sub, .context, .save-window, .slot img, .save-mark,
+  .folder-copy .line, .feature-lines p, .folder-window, .folder-screen, .menu-detail, .folder-pointer,
+  .style-copy .display, .style-copy .sub, .style-window, .settings-panel, .style-light, .style-wallpaper, .style-notes p,
+  .sync-copy .display, .sync-copy .sub, .sync-window, .bookmark-card, .bookmark-list li, .link-mark,
+  .end-logo, .end-copy .display, .end-copy .sub, .browsers { opacity: 0; }
+  .browsers li + li { border-left: 1px solid #a5808d; padding-left: 23px; }
+</style>
+</head>
+<body>
+<main id="film" data-composition-id="nice-speed-dials" data-width="1920" data-height="1080" data-start="0" data-duration="25" data-fps="60">
+  <section id="intro" class="scene paper clip" data-start="0" data-duration="3.75" data-track-index="1">
+    <div class="surface" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+    <div class="mast"><img src="assets/icon.svg" alt=""><span>Nice Speed Dials</span></div>
+    <div class="intro-copy">
+      <h1 class="display"><span class="line">A better place</span><em class="line">to begin.</em></h1>
+      <p class="sub">Your favorite sites, one new tab away.</p>
+    </div>
+    <div class="keys"><kbd>Ctrl</kbd><span>+</span><kbd>T</kbd></div>
+    <div class="intro-rule" aria-hidden="true"></div>
+    <div class="intro-window window" data-layout-allow-overflow>
+      <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="tab"><img src="assets/icon.svg" alt="">New Tab</div><span class="plus" aria-hidden="true">+</span></div>
+      <div class="page-crop"><img src="assets/ui/home.png" alt="The Nice Speed Dials new tab showing an arranged grid of folders and links."></div>
+    </div>
+  </section>
+
+  <section id="save" class="scene ink clip" data-start="3.75" data-duration="3.75" data-track-index="1">
+    <div class="surface" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+    <div class="save-copy">
+      <h2 class="display"><span class="line">Save the</span><em class="line">good stuff.</em></h2>
+      <p class="sub">Right-click any page to save it.</p>
+    </div>
+    <div class="context" aria-label="Browser context menu on kruz.me">
+      <div class="context-row">Save as…</div>
+      <div class="context-divider" aria-hidden="true"></div>
+      <div class="context-row action"><img src="assets/icon.svg" alt="">Add to Speed Dials</div>
+      <div class="context-divider" aria-hidden="true"></div>
+      <div class="context-row">Inspect</div>
+    </div>
+    <svg class="pointer save-pointer" aria-hidden="true" viewBox="0 0 40 50"><path d="M5 3v36l9-8 7 15 6-3-7-15h13Z" fill="#fff4eb" stroke="#2c2124" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <div class="save-window window" data-layout-allow-overflow>
+      <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="tab"><img src="assets/icon.svg" alt="">New Tab</div><span class="plus" aria-hidden="true">+</span></div>
+      <div class="save-stage">
+        <img class="tile" src="assets/ui/tile-work.png" alt="Work">
+        <img class="tile" src="assets/ui/tile-solidjs.png" alt="SolidJS">
+        <img class="tile" src="assets/ui/tile-wxt.png" alt="WXT">
+        <img class="tile" src="assets/ui/tile-tailwind.png" alt="Tailwind CSS">
+        <img class="tile" src="assets/ui/tile-vite.png" alt="Vite">
+        <div class="slot"><img class="tile" src="assets/ui/tile-kruz.png" alt="kruz.me"><span class="save-mark" aria-hidden="true">✓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="folders" class="scene paper clip" data-start="7.5" data-duration="4.375" data-track-index="1">
+    <div class="surface" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+    <div class="folder-copy">
+      <h2 class="display"><span class="line">A place for</span><em class="line">every link.</em></h2>
+      <div class="feature-lines">
+        <p>Drag to reorder · Nested folders</p>
+        <p>Open a whole folder at once</p>
+      </div>
+    </div>
+    <div class="folder-window window" data-layout-allow-overflow>
+      <div class="chrome">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tab folder-home-tab"><img src="assets/icon.svg" alt="">New Tab<span class="plus" aria-hidden="true">+</span></div>
+        <div class="opened-tabs" aria-label="Tabs opened from Dev docs">
+          <span class="tab"><img src="assets/tabs/solidjs.com.png" alt="">SolidJS</span>
+          <span class="tab"><img src="assets/tabs/wxt.dev.png" alt="">WXT</span>
+          <span class="tab"><img src="assets/tabs/tailwindcss.com.png" alt="">Tailwind CSS</span>
+          <span class="tab"><img src="assets/tabs/vite.dev.png" alt="">Vite</span>
+          <span class="tab"><img src="assets/tabs/ark-ui.com.png" alt="">Ark UI</span>
+          <span class="tab"><img src="assets/tabs/developer.mozilla.org.png" alt="">MDN Docs</span>
+        </div>
+      </div>
+      <div class="folders-stage">
+        <div class="path"><strong>Home</strong></div>
+        <div class="folder-tiles">
+          <img src="assets/ui/tile-work.png" alt="Work" class="tile work-tile">
+          <img src="assets/ui/tile-reading.png" alt="Reading" class="tile">
+          <img src="assets/ui/tile-wxt.png" alt="WXT" class="tile neighboring-tile">
+          <img src="assets/ui/tile-solidjs.png" alt="SolidJS" class="tile lift">
+        </div>
+        <svg class="pointer folder-pointer" aria-hidden="true" viewBox="0 0 40 50"><path d="M5 3v36l9-8 7 15 6-3-7-15h13Z" fill="#fff4eb" stroke="#2c2124" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <div class="folder-screen work-screen"><img src="assets/ui/work.png" alt="Work folder with the Dev docs subfolder."></div>
+        <div class="menu-detail">
+          <img src="assets/ui/folder-actions.png" alt="Folder actions: open all in new tabs, edit, duplicate, delete.">
+          <div class="menu-selection" aria-hidden="true"></div>
+        </div>
+        <svg class="pointer open-pointer" aria-hidden="true" viewBox="0 0 40 50"><path d="M5 3v36l9-8 7 15 6-3-7-15h13Z" fill="#fff4eb" stroke="#2c2124" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="style" class="scene ink clip" data-start="11.875" data-duration="6.25" data-track-index="1">
+    <div class="surface" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+    <div class="style-copy">
+      <h2 class="display">Make it <em>yours.</em></h2>
+      <p class="sub">Themes, wallpapers &amp; dial layouts.</p>
+    </div>
+    <div class="style-window window" data-layout-allow-overflow>
+      <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="tab"><img src="assets/icon.svg" alt="">New Tab</div><span class="plus" aria-hidden="true">+</span></div>
+      <div class="style-stage">
+        <img class="style-dark" src="assets/ui/docs.png" alt="The Dev docs folder uses a three-column grid in dark mode.">
+        <img class="style-light" src="assets/ui/light.png" alt="The same dials in light mode over a warm cream background.">
+        <img class="style-wallpaper" src="assets/ui/wallpaper.png" alt="A custom wallpaper and icon-only dials, with toolbar buttons hidden.">
+      </div>
+    </div>
+    <div class="settings-panel">
+      <img src="assets/ui/settings-layout.png" alt="Columns for this folder, dial size, corner radius and title size settings.">
+      <img class="settings-appearance" src="assets/ui/settings-appearance.png" alt="Background color, upload an image, and dark mode settings.">
+      <img class="settings-behavior" src="assets/ui/settings-behavior.png" alt="Hide titles, hide toolbar buttons, remember your last folder, choose where links open, and turn off drag and drop.">
+    </div>
+    <div class="style-notes">
+      <p class="layout-note">Per-folder grids · Dial size &amp; corners · Eight title sizes</p>
+      <p class="appearance-note">Background color · Custom wallpaper · Light &amp; dark</p>
+      <p class="behavior-note">Hide titles &amp; buttons · Remember your last folder · Link behavior · Lock the grid</p>
+    </div>
+  </section>
+
+  <section id="sync" class="scene paper clip" data-start="18.125" data-duration="3.125" data-track-index="1">
+    <div class="surface" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+    <div class="sync-copy">
+      <h2 class="display">Real browser <em>bookmarks.</em></h2>
+      <p class="sub">Sync across devices with browser bookmark sync.</p>
+    </div>
+    <div class="sync-pair">
+      <div class="window sync-window">
+        <div class="chrome"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="tab"><img src="assets/icon.svg" alt="">New Tab</div><span class="plus" aria-hidden="true">+</span></div>
+        <div class="small-grid">
+          <img class="tile" src="assets/ui/tile-work.png" alt="Work">
+          <img class="tile" src="assets/ui/tile-solidjs.png" alt="SolidJS">
+          <img class="tile" src="assets/ui/tile-wxt.png" alt="WXT">
+          <img class="tile" src="assets/ui/tile-tailwind.png" alt="Tailwind CSS">
+          <img class="tile" src="assets/ui/tile-vite.png" alt="Vite">
+          <img class="tile" src="assets/ui/tile-kruz.png" alt="kruz.me">
+        </div>
+      </div>
+      <div class="link-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 8 5 5-5 5M24 13H8m5 11-5-5 5-5m-5 5h16"/></svg>
+      </div>
+      <div class="bookmark-card">
+        <div class="bookmark-head"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>Browser bookmarks</div>
+        <ul class="bookmark-list">
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h7l2 2h9v11H3Z"/></svg>Work<span>Folder</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>SolidJS<span>solidjs.com</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>WXT<span>wxt.dev</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>Tailwind CSS<span>tailwindcss.com</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>Vite<span>vite.dev</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>kruz.me<span>kruz.me</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sync-line" aria-hidden="true"></div>
+  </section>
+
+  <section id="end" class="scene ink end clip" data-start="21.25" data-duration="3.75" data-track-index="1">
+    <div class="surface" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+    <div class="outline" aria-hidden="true"></div><div class="outline secondary" aria-hidden="true"></div>
+    <div class="end-copy">
+      <img class="end-logo" src="assets/icon.svg" alt="">
+      <h2 class="display">Nice Speed Dials</h2>
+      <p class="sub promise">No ads. Free and open source. Always.</p>
+      <p class="sub privacy">No account. No analytics.</p>
+      <ul class="browsers"><li>Chrome</li><li>Firefox</li><li>Edge</li></ul>
+    </div>
+  </section>
+
+  <img id="poster" class="poster-frame clip" src="assets/poster.jpg" alt="" data-start="0" data-duration="0.016666666666666666" data-track-index="3">
+  <audio id="score" src="assets/audio/score.m4a" data-start="0" data-duration="25" data-track-index="2" data-volume="1"></audio>
+</main>
+<script>
+  const film = gsap.timeline({ paused: true });
+  window.__timelines = { "nice-speed-dials": film };
+
+  const reveal = (target, at, { y = 24, x = 0, scale = 1, duration = .44, stagger = 0 } = {}) => {
+    film.fromTo(target, { opacity: 0, x, y, scale },
+      { opacity: 1, x: 0, y: 0, scale: 1, duration, stagger, ease: "power3.out", immediateRender: false }, at);
+  };
+  const press = (target, at, amount = .97) => {
+    film.to(target, { scale: amount, duration: .085, ease: "power2.in" }, at)
+      .to(target, { scale: 1, duration: .28, ease: "power3.out" }, at + .085);
+  };
+
+  film.fromTo(".intro-window", { x: 25, y: 11, rotationZ: -6.7, scale: .985 },
+    { x: 0, y: 0, rotationZ: -6, scale: 1, duration: .94, ease: "expo.out" }, 0);
+  film.fromTo(".intro-copy .line", { y: 7, opacity: 1 },
+    { y: 0, opacity: 1, duration: .61, stagger: .105, ease: "power4.out" }, 0);
+  press(".keys kbd:last-child", .567, .9);
+  film.to(".intro-window", { x: -14, y: -9, rotationZ: -5.4, duration: 2.55, ease: "sine.inOut" }, .94);
+
+  reveal(".save-copy .line", 3.76, { y: 18, stagger: .08 });
+  reveal(".save-copy .sub", 4.0, { y: 10 });
+  reveal(".context", 3.91, { y: 23, scale: .98, duration: .39 });
+  reveal(".save-window", 3.75, { x: 65, y: 19, duration: .62 });
+  film.set(".save-pointer", { opacity: 0 }, 3.75);
+  film.set(".slot img, .save-mark", { opacity: 0 }, 3.75);
+  film.fromTo(".save-pointer", { x: 34, y: 20, opacity: 0 },
+    { x: -77, y: -77, opacity: 1, duration: .39, ease: "power2.inOut", immediateRender: false }, 3.985);
+  press(".save-pointer", 4.317, .82);
+  film.fromTo(".context .action", { backgroundColor: "#e9ccd6" },
+    { backgroundColor: "#d9a5b8", duration: .12, yoyo: true, repeat: 1, immediateRender: false }, 4.375);
+  reveal(".slot img", 4.72, { y: -34, x: -24, scale: .92, duration: .40 });
+  reveal(".save-mark", 5.0, { y: 8, scale: .76, duration: .35 });
+  film.to(".save-pointer", { opacity: 0, duration: .18 }, 4.72);
+  film.to(".save-window", { x: -26, y: -9, rotationZ: -2.7, duration: 2.15, ease: "sine.inOut" }, 5.12);
+
+  reveal(".folder-copy .line", 7.51, { y: 21, stagger: .075 });
+  reveal(".feature-lines p", 7.76, { y: 13, duration: .4, stagger: .13 });
+  reveal(".folder-window", 7.5, { x: 39, y: 15, duration: .62 });
+  reveal(".folder-pointer", 7.84, { x: 67, y: 30, duration: .28 });
+  film.to(".folder-tiles .lift", { x: -183, y: -22, scale: 1.055, rotation: -6, duration: .52, ease: "power2.inOut" }, 8.095);
+  film.to(".neighboring-tile", { x: 183, duration: .35, ease: "power3.inOut" }, 8.24);
+  film.to(".folder-pointer", { x: -183, y: -24, duration: .52, ease: "power2.inOut" }, 8.095);
+  film.to(".folder-tiles .lift", { y: 0, scale: 1, rotation: 0, duration: .22, ease: "power3.out" }, 8.615);
+  film.to(".folder-pointer", { x: -460, y: -65, duration: .23, ease: "power2.inOut" }, 8.63);
+  press(".work-tile", 8.72, .95);
+  film.to(".folder-pointer", { opacity: 0, duration: .14 }, 8.75);
+  film.to(".folders-stage .path", { opacity: 0, duration: .12 }, 8.68);
+  reveal(".work-screen", 8.75, { x: 28, y: 0, duration: .26 });
+  reveal(".menu-detail", 9.0, { x: 18, y: 13, duration: .30 });
+  reveal(".open-pointer", 9.27, { x: 42, y: 38, duration: .35 });
+  press(".open-pointer", 9.86, .82);
+  film.to(".menu-selection", { opacity: 1, duration: .12, ease: "power2.out" }, 9.85);
+  film.to(".menu-detail, .open-pointer", { opacity: 0, duration: .20, ease: "power2.in" }, 10.04);
+  film.to(".folder-window .plus", { opacity: 0, duration: .11 }, 9.91);
+  reveal(".opened-tabs .tab:nth-child(-n+2)", 10.04, { x: 18, y: 10, duration: .28, stagger: .09 });
+  reveal(".opened-tabs .tab:nth-child(n+3):nth-child(-n+4)", 10.40, { x: 18, y: 10, duration: .28, stagger: .09 });
+  reveal(".opened-tabs .tab:nth-child(n+5)", 10.77, { x: 18, y: 10, duration: .28, stagger: .09 });
+  film.fromTo(".opened-tabs .tab", { borderColor: "#b77d95" },
+    { borderColor: "#96657970", duration: .38, ease: "power2.out", immediateRender: false }, 11.25);
+
+  reveal(".style-copy .display", 11.88, { y: 25, duration: .46 });
+  reveal(".style-copy .sub", 12.01, { y: 16 });
+  reveal(".style-window", 11.875, { y: 52, duration: .58 });
+  reveal(".settings-panel", 12.12, { x: 55, y: 0, duration: .49 });
+  reveal(".layout-note", 12.16, { y: 12, duration: .36 });
+  film.fromTo(".style-light", { clipPath: "inset(0 0 0 100%)", opacity: 1 },
+    { clipPath: "inset(0 0 0 0%)", opacity: 1, duration: .43, ease: "power3.inOut", immediateRender: false }, 13.75);
+  film.to(".settings-appearance", { opacity: 1, duration: .22 }, 13.75);
+  film.to(".layout-note", { opacity: 0, y: -7, duration: .16 }, 13.59);
+  reveal(".appearance-note", 13.75, { y: 12, duration: .34 });
+  film.fromTo(".style-wallpaper", { clipPath: "inset(0 100% 0 0)", opacity: 1 },
+    { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: .52, ease: "power3.inOut", immediateRender: false }, 15.625);
+  film.to(".settings-behavior", { opacity: 1, duration: .22 }, 15.625);
+  film.to(".appearance-note", { opacity: 0, y: -7, duration: .16 }, 15.465);
+  reveal(".behavior-note", 15.625, { y: 12, duration: .34 });
+  film.to(".style-window", { x: 11, y: -7, rotationZ: -1.9, duration: 2.46, ease: "sine.inOut" }, 15.49);
+
+  reveal(".sync-copy .display", 18.13, { y: 33, duration: .45 });
+  reveal(".sync-copy .sub", 18.31, { y: 17, duration: .39 });
+  reveal(".sync-window", 18.27, { x: -52, y: 18, duration: .52 });
+  reveal(".bookmark-card", 18.32, { x: 52, y: 18, duration: .52 });
+  film.fromTo(".link-mark", { scale: .74, opacity: 0 },
+    { scale: 1, opacity: 1, duration: .39, ease: "power3.out", immediateRender: false }, 18.60);
+  reveal(".bookmark-list li", 18.51, { x: 13, y: 0, duration: .30, stagger: .065 });
+
+  reveal(".end-logo", 21.25, { y: 12, scale: .83, duration: .63 });
+  reveal(".end-copy .display", 21.34, { y: 25, duration: .61 });
+  reveal(".end-copy .sub", 21.61, { y: 15, duration: .44, stagger: .085 });
+  reveal(".browsers", 21.85, { y: 12, duration: .45 });
+  film.fromTo(".outline", { scale: 1.08, opacity: .12 },
+    { scale: 1, opacity: 1, duration: 1.47, ease: "power2.out", immediateRender: false }, 21.25);
+</script>
+</body>
+</html>
