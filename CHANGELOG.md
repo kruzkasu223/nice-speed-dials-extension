@@ -2,6 +2,43 @@
 
 See what is new and improved in each release of Nice Speed Dials.
 
+## v7 — Nitrogen (2026-12-09)
+
+### What's new
+
+- Use your browser's Back and Forward buttons to move between previously opened
+  folders. Reloading the tab also keeps your current folder open.
+- Enable **Remember last opened folder** to start new tabs in the folder you
+  last visited.
+- Set a different number of grid columns for each folder. Open Settings inside a
+  folder to customize its layout, or reset it to automatic sizing.
+- Choose from eight speed dial title text sizes, or select **none** to hide
+  titles, using the new **Dial text size** slider.
+- Watch video overviews for v1 and v6 directly on the release-notes page, with
+  links to watch them on YouTube.
+
+### Improvements
+
+- Significantly improved performance when opening new tabs and moving between
+  folders.
+- Improved responsiveness when importing bookmarks, copying folders, or making
+  many bookmark changes at once.
+- Reduced background activity during long browsing sessions.
+- Added a dedicated close button to Settings and a folder label beside the Grid
+  setting so you can see which layout you are editing.
+- The release-notes background now adapts to light and dark mode.
+- Updated the privacy policy to explain embedded YouTube videos and their
+  connection to YouTube.
+
+### Fixes
+
+- Fixed the previous folder's dials briefly appearing while opening another
+  folder.
+- Fixed saving webpages through **Add to Speed Dials** in the browser's
+  right-click menu.
+- Review buttons now open the store for your browser, including the corrected
+  Microsoft Edge listing.
+
 ## v6 — Carbon (2026-08-31)
 
 ### What's new
