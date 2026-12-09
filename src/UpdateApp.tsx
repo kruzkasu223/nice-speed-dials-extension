@@ -1,7 +1,10 @@
 import { createSignal, For, onMount, Show, type JSX } from "solid-js"
 import changelog from "../CHANGELOG.md?raw"
 import { AppreciationActions } from "~/components/AppreciationActions"
-import { prepareReleaseVideos } from "~/utils/prepareReleaseVideos"
+import {
+  prepareReleaseVideos,
+  releaseVideos,
+} from "~/utils/prepareReleaseVideos"
 
 type ChangelogSection = { title: string; entries: string[] }
 
@@ -51,11 +54,6 @@ const renderInline = (text: string): JSX.Element[] =>
     )
 
 const releases = parseChangelog(changelog)
-
-const releaseVideos: Record<string, string> = {
-  v1: "_elcX0A3V9I",
-  v6: "-EoPEjAIyec",
-}
 
 export const UpdateApp = () => {
   const latestRelease = releases[0]
