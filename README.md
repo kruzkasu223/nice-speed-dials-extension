@@ -21,8 +21,8 @@
 </p>
 
 Nice Speed Dials replaces the default new-tab page with a grid of links you
-choose. Drag them into order, group them in folders, and adjust the layout or
-background to fit your setup.
+choose. Drag them into order, group them in folders, and customize the layout,
+background, and text colors.
 
 Each speed dial is a browser bookmark. You can edit the same links in your
 browser's bookmark manager, and your browser can sync them between devices when
@@ -34,9 +34,14 @@ bookmark sync is enabled.
 - Sort links into nested folders and move through them with breadcrumbs.
 - Give each folder an icon from the built-in searchable library.
 - Open every link in a folder, including links in its subfolders.
-- Save the current page from the browser's right-click menu.
-- Change the background, grid, dial size, corner radius, title visibility, dark
-  mode, and link behavior.
+- Save the current page with **Add to Speed Dials** in the browser's right-click
+  menu.
+- Pick background and text presets based on Chrome's tab strip. Presets adapt
+  when you switch between light and dark mode, and custom hex colors stay fixed.
+- Upload a background image and customize the grid, dial size, corner radius,
+  title visibility, and link behavior.
+- Open the release notes with **What's new** and watch release videos on
+  YouTube.
 - Use the same bookmark-backed setup in Chrome, Firefox, or Edge.
 
 ## Bookmarks and privacy
@@ -56,10 +61,11 @@ through the browser's bookmark manager are reflected in the extension as well.
 > extension can recreate an empty folder, but it cannot recover deleted
 > bookmarks.
 
-Speed-dial bookmarks can sync through the browser's bookmark-sync feature.
-Visual preferences and custom folder icons are kept in local extension storage.
-No Nice Speed Dials account is required, and the project does not run a server
-that stores your bookmarks.
+Speed-dial bookmarks can sync through the browser's bookmark-sync feature. The
+extension uses temporary access to the current tab's title and address when you
+choose **Add to Speed Dials**. Visual preferences and custom folder icons are
+kept in local extension storage. No Nice Speed Dials account is required, and
+the project does not run a server that stores your bookmarks.
 
 Firefox does not provide the favicon feature used by Chromium browsers. On
 Firefox, Nice Speed Dials sends the hostname of each saved site to FaviconKit so
