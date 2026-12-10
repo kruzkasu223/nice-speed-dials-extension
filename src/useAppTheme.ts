@@ -1,58 +1,108 @@
-import { createEffect } from "solid-js"
+import { createEffect, createMemo } from "solid-js"
 import {
   darkMode,
   DEFAULT_VALUES,
   mainBackgroundColor,
   mainBackgroundImage,
+  mainTextColor,
 } from "~/stores/useSettings"
+import {
+  defaultColors,
+  getAutomaticTextColor,
+  getLuminance,
+  resolveColorPreference,
+} from "~/utils/appearanceColors"
 import { createStoredSignal } from "~/utils/createStoredSignal"
 
 type AppThemeOptions = { useCustomBackground?: boolean }
 
+const useDarkMode = () =>
+  createStoredSignal(darkMode, DEFAULT_VALUES.darkMode)[0]
+
+export const useNewTabAppearance = (isDarkMode = useDarkMode()) => {
+  const [savedBackgroundColor] = createStoredSignal(
+    mainBackgroundColor,
+    DEFAULT_VALUES.mainBackgroundColor
+  )
+  const [savedTextColor] = createStoredSignal(
+    mainTextColor,
+    DEFAULT_VALUES.mainTextColor
+  )
+  const [backgroundImage, setBackgroundImage] = createStoredSignal(
+    mainBackgroundImage,
+    DEFAULT_VALUES.mainBackgroundImage
+  )
+  const mode = () => (isDarkMode() ? "dark" : "light")
+  const automaticBackgroundColor = () => defaultColors[mode()].background
+  const backgroundColor = () =>
+    resolveColorPreference(savedBackgroundColor(), mode(), "background") ||
+    automaticBackgroundColor()
+  const automaticTextColor = createMemo(() =>
+    getAutomaticTextColor(
+      mode(),
+      backgroundImage() ? undefined : backgroundColor()
+    )
+  )
+  const textMode = () =>
+    getLuminance(automaticTextColor()) > 0.179 ? "dark" : "light"
+  const textColor = () =>
+    resolveColorPreference(savedTextColor(), textMode(), "text") ||
+    automaticTextColor()
+
+  return {
+    isDarkMode,
+    mode,
+    textMode,
+    backgroundColor,
+    automaticBackgroundColor,
+    textColor,
+    automaticTextColor,
+    backgroundImage,
+    setBackgroundImage,
+    savedBackgroundColor,
+    savedTextColor,
+  }
+}
+
 export const useAppTheme = (options: AppThemeOptions = {}) => {
-  const useCustomBackground = options.useCustomBackground ?? true
-  const [isDarkMode] = createStoredSignal(darkMode, DEFAULT_VALUES.darkMode)
-  const [bgColor] = useCustomBackground
-    ? createStoredSignal(
-        mainBackgroundColor,
-        DEFAULT_VALUES.mainBackgroundColor
-      )
-    : [() => undefined]
-  const [bgImage] = useCustomBackground
-    ? createStoredSignal(
-        mainBackgroundImage,
-        DEFAULT_VALUES.mainBackgroundImage
-      )
-    : [() => undefined]
+  const isDarkMode = useDarkMode()
+  const appearance =
+    options.useCustomBackground === false
+      ? undefined
+      : useNewTabAppearance(isDarkMode)
+  const root = document.documentElement
 
   createEffect(() => {
-    document.documentElement.classList.toggle("dark", isDarkMode())
+    root.classList.toggle("dark", isDarkMode())
   })
 
   createEffect(() => {
-    const hasBackgroundImage = useCustomBackground && !!bgImage()
-
-    document.documentElement.style.setProperty(
+    const image = appearance?.backgroundImage()
+    root.style.setProperty(
       "--app-background-color",
-      hasBackgroundImage
+      image
         ? "transparent"
-        : useCustomBackground
-          ? bgColor() || DEFAULT_VALUES.mainBackgroundColor
-          : isDarkMode()
-            ? DEFAULT_VALUES.mainBackgroundColor
-            : "color-mix(in srgb, var(--primary) 8%, var(--background))"
+        : (appearance?.backgroundColor() ??
+            (isDarkMode()
+              ? defaultColors.dark.background
+              : "color-mix(in srgb, var(--primary) 8%, var(--background))"))
     )
-    document.documentElement.style.setProperty(
+    root.style.setProperty(
       "--app-background-image",
-      hasBackgroundImage ? `url(${bgImage()})` : "none"
+      image ? `url(${image})` : "none"
     )
-    document.documentElement.style.setProperty(
-      "--app-background-size",
-      hasBackgroundImage ? "cover" : "auto"
-    )
-    document.documentElement.style.setProperty(
+    root.style.setProperty("--app-background-size", image ? "cover" : "auto")
+    root.style.setProperty(
       "--app-background-position",
-      hasBackgroundImage ? "center" : "auto"
+      image ? "center" : "auto"
     )
+
+    if (appearance) {
+      root.style.setProperty("--app-text-color", appearance.textColor())
+      root.style.setProperty(
+        "--app-contrast-color",
+        appearance.automaticTextColor()
+      )
+    }
   })
 }
