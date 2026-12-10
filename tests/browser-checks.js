@@ -198,6 +198,16 @@ async function runChecks(page) {
     animations: "disabled",
     path: "output/playwright/performance-mobile.png",
   })
+  const videoRequests = []
+  await page
+    .context()
+    .route(/^https:\/\/www\.youtube(?:-nocookie)?\.com\//, async (route) => {
+      videoRequests.push(route.request().url())
+      await route.fulfill({
+        contentType: "text/html",
+        body: "Mock YouTube watch page",
+      })
+    })
   await page.goto("http://127.0.0.1:4173/update.html")
   await page
     .getByRole("heading", { name: "Release notes", exact: true })
@@ -206,12 +216,39 @@ async function runChecks(page) {
     !(await metrics()).calls.getSubTree,
     "Release notes initialized the bookmark store"
   )
+  const videoLinks = page.getByRole("link", { name: /^Watch on YouTube/ })
+  const expectedVideoIds = ["3p1sT7XcKA8", "-EoPEjAIyec", "_elcX0A3V9I"]
+  check(
+    (await videoLinks.count()) === expectedVideoIds.length,
+    "Release notes did not show all the video links"
+  )
+  for (const [index, videoId] of expectedVideoIds.entries()) {
+    check(
+      (await videoLinks.nth(index).getAttribute("href")) ===
+        `https://www.youtube.com/watch?v=${videoId}`,
+      `Release video link ${index + 1} points to the wrong video`
+    )
+  }
+  check(
+    (await page.locator("iframe").count()) === 0 && videoRequests.length === 0,
+    "Release notes loaded an embedded player or contacted YouTube"
+  )
+  const [videoTab] = await Promise.all([
+    page.waitForEvent("popup"),
+    videoLinks.first().click(),
+  ])
+  await videoTab.getByText("Mock YouTube watch page").waitFor()
+  check(
+    videoTab.url() === `https://www.youtube.com/watch?v=${expectedVideoIds[0]}`,
+    "Watch on YouTube did not open the selected video in a new tab"
+  )
+  await videoTab.close()
   check(errors.length === 0, `Browser errors: ${errors.join("; ")}`)
   return {
     initial,
     navigation,
     burst,
     checks:
-      "Navigation, batching, import, settings, focus, icons, duplication, history, deletion passed",
+      "Navigation, batching, import, settings, focus, icons, duplication, history, deletion, and YouTube links passed",
   }
 }

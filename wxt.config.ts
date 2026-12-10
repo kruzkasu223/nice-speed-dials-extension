@@ -39,11 +39,9 @@ export default defineConfig({
       "bookmarks",
       "contextMenus",
       "storage",
-      "tabs",
-      "declarativeNetRequestWithHostAccess",
+      "activeTab",
       ...(env.browser !== "firefox" ? ["favicon"] : []),
     ],
-    host_permissions: ["https://www.youtube-nocookie.com/*"],
     icons: {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
