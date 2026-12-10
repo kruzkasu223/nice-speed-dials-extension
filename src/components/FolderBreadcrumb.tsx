@@ -8,7 +8,7 @@ export const FolderBreadcrumb = () => {
   return (
     <Show when={folderPath().length > 1}>
       <nav
-        class="min-w-0 max-w-full rounded-full border border-foreground/10 bg-foreground/4 p-0.75 backdrop-blur-md"
+        class="min-w-0 max-w-full rounded-full border border-(--app-contrast-color)/10 bg-(--app-contrast-color)/4 p-0.75 backdrop-blur-md"
         aria-label="Folder path"
       >
         <ol class="m-0 flex min-w-0 list-none flex-wrap items-center p-0">
@@ -21,7 +21,7 @@ export const FolderBreadcrumb = () => {
                 <li class="flex min-w-0 items-center">
                   <Show when={!isHome()}>
                     <ChevronRightIcon
-                      class="shrink-0 text-muted-foreground"
+                      class="shrink-0 opacity-70"
                       size={14}
                       aria-hidden="true"
                     />
@@ -29,9 +29,8 @@ export const FolderBreadcrumb = () => {
                   <button
                     type="button"
                     class={cn(
-                      "inline-flex h-7.5 max-w-45 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2.5 text-[13px] text-muted-foreground transition-[color,background-color] duration-150 enabled:hover:bg-foreground/8 enabled:hover:text-foreground focus-visible:bg-foreground/8 focus-visible:text-foreground focus-visible:outline-none disabled:cursor-default",
-                      isCurrent() &&
-                        "bg-foreground/8 text-foreground opacity-100"
+                      "inline-flex h-7.5 max-w-45 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2.5 text-[13px] text-inherit transition-colors duration-150 enabled:hover:bg-(--app-contrast-color)/8 focus-visible:bg-(--app-contrast-color)/8 disabled:cursor-default",
+                      isCurrent() && "bg-(--app-contrast-color)/8"
                     )}
                     aria-current={isCurrent() ? "page" : undefined}
                     disabled={isCurrent()}

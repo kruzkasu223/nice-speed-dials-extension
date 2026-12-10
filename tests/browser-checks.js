@@ -97,6 +97,164 @@ async function runChecks(page) {
     __fixture.storage.set({ toggleSettingsDrawer: true })
   )
   await page.getByRole("dialog", { name: "Settings", exact: true }).waitFor()
+  const waitForColors = (background, text) =>
+    page.waitForFunction(
+      ({ background, text }) => {
+        const style = document.documentElement.style
+        return (
+          style.getPropertyValue("--app-background-color") === background &&
+          style.getPropertyValue("--app-text-color") === text
+        )
+      },
+      { background, text }
+    )
+  const darkMode = page.getByRole("checkbox", {
+    name: "Dark mode",
+    exact: true,
+  })
+  const backgroundPicker = page.getByRole("button", {
+    name: "Background color",
+    exact: true,
+  })
+  const textPicker = page.getByRole("button", {
+    name: "Text color",
+    exact: true,
+  })
+  const textHex = page.getByRole("textbox", { name: "Text color hex code" })
+  const automaticLabels = page.getByText("Automatic", { exact: true })
+  await waitForColors("#2C2124", "#EFCDD6")
+  await darkMode.press("Space")
+  await waitForColors("#F8E9ED", "#4A2C36")
+  await backgroundPicker.click()
+  for (const name of ["Blue #DAE2F9", "Rose #FFD9DF", "Fuchsia #F7DAEF"]) {
+    await page.getByRole("button", { name, exact: true }).waitFor()
+  }
+  await page
+    .getByRole("button", { name: "Original #F8E9ED", exact: true })
+    .click()
+  await textPicker.click()
+  await page
+    .getByRole("button", { name: "Original #4A2C36", exact: true })
+    .click()
+  await textHex.fill("#4a2c36")
+  await textHex.press("Enter")
+  check(
+    (await automaticLabels.count()) === 2,
+    "Choosing unchanged colors disabled Automatic"
+  )
+  await darkMode.press("Space")
+  await waitForColors("#2C2124", "#EFCDD6")
+
+  await backgroundPicker.click()
+  await page
+    .getByRole("button", { name: "Classic #1C1E22", exact: true })
+    .click()
+  await waitForColors("#1C1E22", "#C2C3CC")
+  await backgroundPicker.click()
+  await page
+    .getByRole("button", { name: "Classic #1C1E22", pressed: true })
+    .waitFor()
+  await page
+    .getByRole("button", { name: "Chrome default #1C1E22", pressed: false })
+    .waitFor()
+  await page.keyboard.press("Escape")
+  await darkMode.press("Space")
+  await waitForColors("#E3E3E3", "#474747")
+  await darkMode.press("Space")
+  await waitForColors("#1C1E22", "#C2C3CC")
+
+  await backgroundPicker.click()
+  for (const name of ["Rose #30191E", "Fuchsia #2B1A28"]) {
+    await page.getByRole("button", { name, exact: true }).waitFor()
+  }
+  await page.getByRole("button", { name: "Blue #172030", exact: true }).click()
+  await waitForColors("#172030", "#BEC6DC")
+  await page.setViewportSize({ width: 780, height: 436 })
+  await textPicker.click()
+  await page
+    .getByRole("button", { name: "Original #EFCDD6", exact: true })
+    .waitFor()
+  await page.getByRole("button", { name: "Aqua #B1CCC7", exact: true }).click()
+  await waitForColors("#172030", "#B1CCC7")
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await textHex.fill("#b1ccc7")
+  await textHex.press("Enter")
+  await darkMode.press("Space")
+  await waitForColors("#DAE2F9", "#324B48")
+  check(
+    (await automaticLabels.count()) === 2,
+    "Selecting presets disabled Automatic"
+  )
+  await page.waitForFunction(() => {
+    const title = document.querySelector('a[aria-label="Open Bookmark 0"] span')
+    return title && getComputedStyle(title).color === "rgb(50, 75, 72)"
+  })
+  await darkMode.press("Space")
+  await waitForColors("#172030", "#B1CCC7")
+  await darkMode.press("Space")
+  await waitForColors("#DAE2F9", "#324B48")
+
+  await page
+    .getByRole("button", { name: "Reset Text color to default" })
+    .click()
+  await waitForColors("#DAE2F9", "#3E4759")
+  await textHex.fill("#b1ccc7")
+  await textHex.press("Enter")
+  await waitForColors("#DAE2F9", "#B1CCC7")
+  await darkMode.press("Space")
+  await waitForColors("#172030", "#B1CCC7")
+  await darkMode.press("Space")
+  await waitForColors("#DAE2F9", "#B1CCC7")
+  await backgroundPicker.click()
+  await page
+    .getByRole("button", { name: "Original #F8E9ED", exact: true })
+    .click()
+  await waitForColors("#F8E9ED", "#B1CCC7")
+  await textHex.fill("#4a2c36")
+  await textHex.press("Enter")
+  await waitForColors("#F8E9ED", "#4A2C36")
+  check(
+    (await automaticLabels.count()) === 2,
+    "Returning to default colors did not restore Automatic"
+  )
+  await page
+    .getByRole("button", { name: "Reset Main background to default" })
+    .click()
+  await waitForColors("#F8E9ED", "#4A2C36")
+  await darkMode.press("Space")
+  await waitForColors("#2C2124", "#EFCDD6")
+
+  // Older settings could save a literal override for an unchanged default.
+  await page.evaluate(() =>
+    __fixture.storage.set({
+      mainBackgroundColor: "#2c2124",
+      mainTextColor: "#efcdd6",
+    })
+  )
+  await backgroundPicker.click()
+  await page
+    .getByRole("button", { name: "Original #2C2124", exact: true })
+    .press("Enter")
+  await textHex.fill("#efcdd6")
+  await textHex.press("Enter")
+  await darkMode.press("Space")
+  await waitForColors("#F8E9ED", "#4A2C36")
+  await page.evaluate(() =>
+    __fixture.storage.set({ mainBackgroundColor: "#427AEB" })
+  )
+  await waitForColors("#427AEB", "#000000")
+  await page.evaluate(() => __fixture.storage.set({ mainTextColor: "#FFFFFF" }))
+  await waitForColors("#427AEB", "#FFFFFF")
+  await darkMode.press("Space")
+  await page.waitForFunction(() =>
+    document.documentElement.classList.contains("dark")
+  )
+  await waitForColors("#427AEB", "#FFFFFF")
+  await page
+    .getByRole("button", { name: "Reset all settings", exact: true })
+    .click()
+  await waitForColors("#2C2124", "#EFCDD6")
+
   await page
     .getByRole("checkbox", { name: "Open links in a new tab", exact: true })
     .press("Space")
@@ -249,6 +407,6 @@ async function runChecks(page) {
     navigation,
     burst,
     checks:
-      "Navigation, batching, import, settings, focus, icons, duplication, history, deletion, and YouTube links passed",
+      "Navigation, batching, import, settings, theme colors, focus, icons, duplication, history, deletion, and YouTube links passed",
   }
 }
