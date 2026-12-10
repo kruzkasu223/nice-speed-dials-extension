@@ -2,7 +2,7 @@
 
 See what is new and improved in each release of Nice Speed Dials.
 
-## v8 — Oxygen (Unreleased)
+## v8 — Oxygen (2026-12-11)
 
 ### What's new
 
