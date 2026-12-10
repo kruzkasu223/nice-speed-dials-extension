@@ -232,16 +232,14 @@ export const Grid = () => {
         <Show
           when={speedDials.length > 0}
           fallback={
-            <div class="flex min-w-[min(420px,calc(100vw-32px))] flex-col items-center self-center gap-1.5 rounded-2xl  border border-foreground/15 bg-foreground/2 px-8 py-10.5 text-center animate-[fadeInAnimation_0.45s_ease-out] border-dashed">
-              <div class="mb-1.5 grid size-13.5 place-items-center rounded-lg border border-foreground/15 bg-foreground/8 text-muted-foreground">
+            <div class="flex min-w-[min(420px,calc(100vw-32px))] flex-col items-center self-center gap-1.5 rounded-2xl  border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/2 px-8 py-10.5 text-center animate-[fadeInAnimation_0.45s_ease-out] border-dashed">
+              <div class="mb-1.5 grid size-13.5 place-items-center rounded-lg border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/8">
                 <FolderOpenIcon size={28} />
               </div>
               <Text size="lg" class="font-semibold">
                 This folder is empty
               </Text>
-              <Text size="sm" class="text-muted-foreground">
-                Add a speed dial or folder to get started.
-              </Text>
+              <Text size="sm">Add a speed dial or folder to get started.</Text>
               <Button class="mt-2" onClick={() => openModal("ADD")}>
                 <PlusIcon aria-hidden="true" />
                 Add an item

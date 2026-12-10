@@ -97,11 +97,11 @@ export const ColorPickerTransparencyGrid = (
 }
 
 export const ColorPickerContent = (
-  props: ComponentProps<typeof ArkColorPicker.Content>
+  props: ComponentProps<typeof ArkColorPicker.Content> & { mount?: HTMLElement }
 ) => {
-  const [local, rest] = splitProps(props, ["class", "children"])
+  const [local, rest] = splitProps(props, ["class", "children", "mount"])
   return (
-    <Portal>
+    <Portal mount={local.mount}>
       <ArkColorPicker.Positioner data-slot="color-picker-positioner">
         <ArkColorPicker.Content
           {...rest}

@@ -110,7 +110,13 @@ verify that:
 - Drag-and-drop order persists after refreshing the page.
 - Folder navigation and breadcrumbs work with nested folders.
 - Settings take effect immediately and remain after a refresh.
-- Browser context-menu actions still work.
+- Background and text presets follow light and dark mode. Custom hex colors
+  persist across theme changes, and each color can be reset independently.
+- **Toggle Settings** opens Settings from the new tab's right-click menu. **Add
+  to Speed Dials** saves the current page with the permissions in the production
+  manifest.
+- **Watch on YouTube** opens the selected video in a new tab. Opening release
+  notes alone should leave YouTube unloaded.
 - The affected behavior works in each browser relevant to the change.
 
 ## Commit messages

@@ -2,6 +2,23 @@
 
 See what is new and improved in each release of Nice Speed Dials.
 
+## v8 — Oxygen (2026-12-11)
+
+### What's new
+
+- Use **Text color** in Settings to customize speed dial titles and folder
+  paths. Automatic text color adjusts to the background.
+- Choose background and text presets based on Chrome's tab strip. Presets switch
+  shades with **Dark mode**, and custom hex colors stay fixed across themes.
+  Reset either color individually to use the theme default.
+
+### Improvements
+
+- Open release videos in a new tab with **Watch on YouTube**. Removed the
+  embedded player and its YouTube site-access permission.
+- **Add to Speed Dials** now uses temporary access to the current page, removing
+  Chrome's **Read your browsing history** permission warning.
+
 ## v7 — Nitrogen (2026-12-09)
 
 ### What's new

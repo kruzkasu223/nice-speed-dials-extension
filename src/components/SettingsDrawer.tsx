@@ -24,6 +24,7 @@ import {
   darkMode,
   mainBackgroundColor,
   mainBackgroundImage,
+  mainTextColor,
   resetAllSettings,
   resetSetting,
   DEFAULT_VALUES,
@@ -37,6 +38,8 @@ import { ColorPicker } from "./ColorPicker"
 import { Divider } from "./Divider"
 import { FileUpload } from "./FileUpload"
 import { createStoredSignal } from "~/utils/createStoredSignal"
+import { getColorPresets } from "~/utils/appearanceColors"
+import { useNewTabAppearance } from "~/useAppTheme"
 import {
   NumberInput,
   NumberInputDecrement,
@@ -77,6 +80,7 @@ const TEXT_SIZES = [
 ] as const
 
 export const SettingsDrawer = () => {
+  const [drawerContent, setDrawerContent] = createSignal<HTMLDivElement>()
   const [currentGridColumns] = createStoredSignal(
     gridColumns,
     DEFAULT_VALUES.gridColumns
@@ -117,17 +121,12 @@ export const SettingsDrawer = () => {
     rememberLastFolder,
     DEFAULT_VALUES.rememberLastFolder
   )
-  const [currentDarkMode] = createStoredSignal(
-    darkMode,
-    DEFAULT_VALUES.darkMode
+  const appearance = useNewTabAppearance()
+  const backgroundPresets = createMemo(() =>
+    getColorPresets(appearance.mode(), "background")
   )
-  const [currentBgColor, setCurrentBgColor] = createStoredSignal(
-    mainBackgroundColor,
-    DEFAULT_VALUES.mainBackgroundColor
-  )
-  const [currentBgImage, setCurrentBgImage] = createStoredSignal(
-    mainBackgroundImage,
-    DEFAULT_VALUES.mainBackgroundImage
+  const textPresets = createMemo(() =>
+    getColorPresets(appearance.textMode(), "text")
   )
 
   // Calculate default columns when no custom value is set
@@ -156,16 +155,9 @@ export const SettingsDrawer = () => {
     }
   }
 
-  const handleResetAll = async () => {
-    await resetAllSettings()
-    setCurrentBgColor(DEFAULT_VALUES.mainBackgroundColor)
-    setCurrentBgImage(undefined)
-  }
-
   const handleBackgroundReset = async () => {
     // Update the visible state first so reset feels immediate.
-    setCurrentBgColor(DEFAULT_VALUES.mainBackgroundColor)
-    setCurrentBgImage(undefined)
+    appearance.setBackgroundImage(undefined)
     await Promise.all([
       resetSetting("mainBackgroundColor"),
       resetSetting("mainBackgroundImage"),
@@ -180,7 +172,12 @@ export const SettingsDrawer = () => {
       onOpenChange={(e) => setIsSettingDrawerOpen(e.open)}
       swipeDirection="end"
     >
-      <Drawer.Content placement="right" variant="inset" draggable={false}>
+      <Drawer.Content
+        ref={setDrawerContent}
+        placement="right"
+        variant="inset"
+        draggable={false}
+      >
         <Drawer.Header
           class="pr-16"
           title="Settings"
@@ -225,12 +222,13 @@ export const SettingsDrawer = () => {
             />
             <ColorPicker
               class="mt-4"
-              value={currentBgColor()}
-              onValueChange={(e) => {
-                mainBackgroundColor.setValue(
-                  e.value.toString("hex") || DEFAULT_VALUES.mainBackgroundColor
-                )
-              }}
+              label="Background color"
+              value={appearance.backgroundColor()}
+              presets={backgroundPresets()}
+              preference={appearance.savedBackgroundColor()}
+              automaticColor={appearance.automaticBackgroundColor()}
+              mount={drawerContent()}
+              onColorChange={mainBackgroundColor.setValue}
             />
 
             <div class="flex items-center gap-2">
@@ -240,7 +238,7 @@ export const SettingsDrawer = () => {
             </div>
 
             <FileUpload
-              currentImage={currentBgImage()}
+              currentImage={appearance.backgroundImage()}
               accept="image/*"
               onFilesChange={async (files) => {
                 const file = files[0]
@@ -248,19 +246,19 @@ export const SettingsDrawer = () => {
                   const reader = new FileReader()
                   reader.onloadend = async () => {
                     const base64String = reader.result as string
-                    setCurrentBgImage(base64String || undefined)
+                    appearance.setBackgroundImage(base64String || undefined)
                     await mainBackgroundImage.setValue(
                       base64String || undefined
                     )
                   }
                   reader.readAsDataURL(file)
                 } else {
-                  setCurrentBgImage(undefined)
+                  appearance.setBackgroundImage(undefined)
                   await mainBackgroundImage.setValue(undefined)
                 }
               }}
               onRemove={async () => {
-                setCurrentBgImage(undefined)
+                appearance.setBackgroundImage(undefined)
                 await mainBackgroundImage.setValue(undefined)
               }}
             />
@@ -270,11 +268,33 @@ export const SettingsDrawer = () => {
           <Divider />
 
           <div>
+            <SettingItemTitle
+              title="Text color"
+              subTitle="Changes the text on your new tab."
+              showReset
+              onReset={() => resetSetting("mainTextColor")}
+            />
+            <ColorPicker
+              class="mt-4"
+              label="Text color"
+              hideLabel
+              value={appearance.textColor()}
+              presets={textPresets()}
+              preference={appearance.savedTextColor()}
+              automaticColor={appearance.automaticTextColor()}
+              mount={drawerContent()}
+              onColorChange={mainTextColor.setValue}
+            />
+          </div>
+
+          <Divider />
+
+          <div>
             <div class="flex items-center justify-between gap-2">
               <SettingItemTitle title="Dark mode" />
               <Switch
                 aria-label="Dark mode"
-                checked={currentDarkMode()}
+                checked={appearance.isDarkMode()}
                 onCheckedChange={(e) => darkMode.setValue(e.checked)}
               />
             </div>
@@ -542,7 +562,7 @@ export const SettingsDrawer = () => {
             )}
           />
 
-          <Button variant="outline" onClick={handleResetAll}>
+          <Button variant="outline" onClick={resetAllSettings}>
             <Undo2Icon aria-hidden="true" /> Reset all settings
           </Button>
         </Drawer.Footer>

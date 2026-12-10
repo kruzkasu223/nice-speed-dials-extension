@@ -35,13 +35,15 @@ Try Nice Speed Dials today and streamline your browsing experience!
 - Create and organize speed dials
 - Create folders and organize speed dials in nested folder hierarchies
 - Choose searchable icons for folders
-- Add to speed dials from any tab
+- Save the current webpage with **Add to Speed Dials** in the right-click menu
 - Speed dials are stored in your browser bookmarks
 - Sync speed dials across multiple devices (if your browser sync is on)
 - Reorder speed dials via drag and drop
-- Folder specific customization
+- Set the number of grid columns for each folder
 - Keyboard accessibility
-- Many options for customization
+- Choose Chrome-style background and text presets that adapt to light and dark
+  mode, or set your own hex colors
+- Upload your own background image and adjust the grid, dial size, and titles
 - Nice animation on any actions
 
 ### Future Plan:
