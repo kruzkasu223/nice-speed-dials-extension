@@ -1,10 +1,8 @@
-import { createSignal, For, onMount, Show, type JSX } from "solid-js"
+import { ExternalLinkIcon } from "lucide-solid"
+import { For, onMount, Show, type JSX } from "solid-js"
 import changelog from "../CHANGELOG.md?raw"
 import { AppreciationActions } from "~/components/AppreciationActions"
-import {
-  prepareReleaseVideos,
-  releaseVideos,
-} from "~/utils/prepareReleaseVideos"
+import { buttonVariants } from "~/components/ui/button"
 
 type ChangelogSection = { title: string; entries: string[] }
 
@@ -54,18 +52,17 @@ const renderInline = (text: string): JSX.Element[] =>
     )
 
 const releases = parseChangelog(changelog)
+const releaseVideos: Record<string, string> = {
+  v1: "_elcX0A3V9I",
+  v6: "-EoPEjAIyec",
+  v7: "3p1sT7XcKA8",
+}
 
 export const UpdateApp = () => {
   const latestRelease = releases[0]
-  const [videosReady, setVideosReady] = createSignal(false)
 
   onMount(() => {
     document.title = "Release notes | Nice Speed Dials"
-    prepareReleaseVideos()
-      .then(() => setVideosReady(true))
-      .catch((error) =>
-        console.error("Could not prepare release videos", error)
-      )
   })
 
   return (
@@ -92,14 +89,12 @@ export const UpdateApp = () => {
           class="py-8 sm:py-10"
           aria-labelledby="release-notes-title"
         >
-          <div class="mb-7">
-            <h2
-              id="release-notes-title"
-              class="font-heading font-semibold text-xl"
-            >
-              Release notes
-            </h2>
-          </div>
+          <h2
+            id="release-notes-title"
+            class="mb-7 font-heading font-semibold text-xl"
+          >
+            Release notes
+          </h2>
 
           <div class="overflow-hidden rounded-2xl border border-border bg-background/88 shadow-sm/5">
             <For each={releases}>
@@ -121,27 +116,15 @@ export const UpdateApp = () => {
                     when={releaseVideos[release.version.split(" ")[0] ?? ""]}
                   >
                     {(videoId) => (
-                      <div class="mt-6">
-                        <Show when={videosReady()}>
-                          <iframe
-                            class="aspect-video w-full rounded-xl border-0"
-                            src={`https://www.youtube-nocookie.com/embed/${videoId()}`}
-                            title={`${release.version} video overview`}
-                            loading="lazy"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen
-                          />
-                        </Show>
-                        <a
-                          class="mt-2 inline-block text-primary text-sm underline underline-offset-4"
-                          href={`https://www.youtube.com/watch?v=${videoId()}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Watch {release.version} on YouTube
-                        </a>
-                      </div>
+                      <a
+                        class={`mt-6 ${buttonVariants({ variant: "outline", size: "lg" })}`}
+                        href={`https://www.youtube.com/watch?v=${videoId()}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Watch on YouTube — ${release.version}`}
+                      >
+                        Watch on YouTube <ExternalLinkIcon aria-hidden="true" />
+                      </a>
                     )}
                   </Show>
 

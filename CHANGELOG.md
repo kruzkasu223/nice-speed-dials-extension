@@ -2,6 +2,15 @@
 
 See what is new and improved in each release of Nice Speed Dials.
 
+## v8 — Oxygen (Unreleased)
+
+### Improvements
+
+- Open release videos in a new tab with **Watch on YouTube**. Removed the
+  embedded player and its YouTube site-access permission.
+- **Add to Speed Dials** now uses temporary access to the current page, removing
+  Chrome's **Read your browsing history** permission warning.
+
 ## v7 — Nitrogen (2026-12-09)
 
 ### What's new

@@ -40,15 +40,11 @@ export default defineBackground(() => {
     }
 
     if (info.menuItemId === "addToSpeedDials") {
-      if (!tab?.url) return
-      const title = (tab.title ?? new URL(tab.url).hostname).trim()
-      if (!title) return
+      const url = tab?.url ?? info.pageUrl
+      if (!url) return
+      const title = tab?.title?.trim() || new URL(url).hostname || url
       const folder = await findOrCreateSpeedDialsFolder()
-      await browser.bookmarks.create({
-        parentId: folder.id,
-        title,
-        url: tab.url,
-      })
+      await browser.bookmarks.create({ parentId: folder.id, title, url })
     }
   }
 
