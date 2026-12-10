@@ -776,7 +776,8 @@ npx --yes --package @playwright/cli playwright-cli -s=nsdeperf close
 The browser script checks initial optional-module loading, listener stability,
 cached navigation, retained DOM, event batching, import pauses, settings
 toggling, link preferences, dialog focus, custom icons, folder duplication,
-history, deletion recovery, and release-note isolation.
+history, and deletion recovery. It also checks theme switching, color overrides
+and resets, release-note isolation, and the **Watch on YouTube** links.
 
 ### Testing limits
 

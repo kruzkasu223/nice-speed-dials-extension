@@ -14,8 +14,10 @@ The browser checks use the production build and an in-memory browser API
 fixture. They never access your actual bookmarks or extension settings. They
 verify lazy loading, constant storage listener counts, cached navigation,
 retained dial DOM, event batching, imports, settings, dialog focus, custom
-icons, folder duplication, history, deletion recovery, and isolation of the
-release-notes page.
+icons, folder duplication, history, and deletion recovery. The appearance checks
+cover theme-aware presets, fixed hex colors, and individual and full resets. The
+release-notes checks verify that the page opens without contacting YouTube and
+that **Watch on YouTube** opens the selected video in a new tab.
 
 ```sh
 npm run build
@@ -36,7 +38,8 @@ Chrome's internal favicon endpoint, so blocked favicon resource errors are
 expected; JavaScript exceptions fail the checks. A real installed-extension
 smoke test is still needed to validate native browser API behavior and favicons.
 
-Measured on the same fixture (100 root bookmarks, one folder with 50 bookmarks):
+The v7 performance measurements used the fixture with 100 root bookmarks and one
+folder containing 50 bookmarks.
 
 | Measurement                                        |   Before |  After |
 | -------------------------------------------------- | -------: | -----: |

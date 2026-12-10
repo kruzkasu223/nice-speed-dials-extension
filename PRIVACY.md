@@ -1,6 +1,6 @@
 # Privacy policy for Nice Speed Dials
 
-Last updated: December 10, 2026
+Last updated: December 11, 2026
 
 Nice Speed Dials does not require an account and does not include analytics.
 
@@ -11,9 +11,10 @@ how those bookmarks are stored and whether they sync to other signed-in devices.
 When you choose **Add to Speed Dials** from the right-click menu, the extension
 uses temporary access to the current tab to save its title and address.
 
-The extension also stores your display settings, custom folder icons, and any
-uploaded background image in local extension storage. Nice Speed Dials does not
-send that information to a Nice Speed Dials server.
+The extension stores your display settings, including your light or dark mode
+and background and text color choices, in local extension storage. Custom folder
+icons and uploaded background images are stored locally as well. Nice Speed
+Dials does not send that information to a Nice Speed Dials server.
 
 ## Website icons
 
@@ -24,8 +25,9 @@ not send the full saved address, bookmark name, or folder name.
 
 ## External pages
 
-Choose **Watch on YouTube** in the release notes to open a video in a new tab.
-YouTube applies its own privacy policies.
+Your browser connects to YouTube when you choose **Watch on YouTube** in the
+release notes. The video opens in a new tab, where YouTube applies its own
+privacy policies.
 
 The review and support buttons open the relevant browser store or Buy Me a
 Coffee page only when you choose them. Those sites receive the information a
