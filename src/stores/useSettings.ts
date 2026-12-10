@@ -1,6 +1,7 @@
 import { resetFolderLayouts } from "./useFolderLayout"
 import { createSignal } from "solid-js"
 import { storage } from "wxt/utils/storage"
+import type { ColorPreference } from "~/utils/appearanceColors"
 
 // Default values for reset functionality
 export const DEFAULT_VALUES = {
@@ -16,7 +17,8 @@ export const DEFAULT_VALUES = {
   rememberLastFolder: false,
   disableDragAndDrop: false,
   darkMode: true,
-  mainBackgroundColor: "#2C2124",
+  mainBackgroundColor: null,
+  mainTextColor: null,
   mainBackgroundImage: undefined,
 }
 
@@ -82,9 +84,12 @@ export const darkMode = storage.defineItem<boolean>("local:darkMode", {
   fallback: DEFAULT_VALUES.darkMode,
 })
 
-export const mainBackgroundColor = storage.defineItem<string>(
-  "local:mainBackgroundColor",
-  { fallback: DEFAULT_VALUES.mainBackgroundColor }
+export const mainBackgroundColor = storage.defineItem<ColorPreference>(
+  "local:mainBackgroundColor"
+)
+
+export const mainTextColor = storage.defineItem<ColorPreference>(
+  "local:mainTextColor"
 )
 
 export const mainBackgroundImage = storage.defineItem<string | undefined>(
@@ -114,7 +119,8 @@ export const resetAllSettings = async () => {
     lastOpenedFolderId.removeValue(),
     disableDragAndDrop.setValue(DEFAULT_VALUES.disableDragAndDrop),
     darkMode.setValue(DEFAULT_VALUES.darkMode),
-    mainBackgroundColor.setValue(DEFAULT_VALUES.mainBackgroundColor),
+    mainBackgroundColor.removeValue(),
+    mainTextColor.removeValue(),
     mainBackgroundImage.setValue(DEFAULT_VALUES.mainBackgroundImage),
   ])
 }
@@ -166,7 +172,10 @@ export const resetSetting = async (
       await darkMode.setValue(defaultValue as boolean)
       break
     case "mainBackgroundColor":
-      await mainBackgroundColor.setValue(defaultValue as string)
+      await mainBackgroundColor.removeValue()
+      break
+    case "mainTextColor":
+      await mainTextColor.removeValue()
       break
     case "mainBackgroundImage":
       await mainBackgroundImage.setValue(defaultValue as string)

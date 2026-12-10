@@ -26,8 +26,8 @@ export default defineConfig({
     name: "Nice Speed Dials",
     description:
       "A fast, calm, and customizable new-tab page powered by your browser bookmarks.",
-    version: "7",
-    version_name: "nitrogen (v7)",
+    version: "8",
+    version_name: "oxygen (v8)",
     browser_specific_settings: {
       gecko: {
         id: "nsde@kruz.me",
@@ -39,11 +39,9 @@ export default defineConfig({
       "bookmarks",
       "contextMenus",
       "storage",
-      "tabs",
-      "declarativeNetRequestWithHostAccess",
+      "activeTab",
       ...(env.browser !== "firefox" ? ["favicon"] : []),
     ],
-    host_permissions: ["https://www.youtube-nocookie.com/*"],
     icons: {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
