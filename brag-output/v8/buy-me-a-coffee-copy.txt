@@ -1,0 +1,10 @@
+Page name
+Nice Speed Dials
+
+One-liner
+A new tab for the sites you come back to.
+
+About
+I built Nice Speed Dials to make every new tab a quicker way back to the sites I use most. You can arrange your favorite links in a grid, group them into folders, and make the layout your own. Every dial is a real browser bookmark, so your links can follow you across devices when bookmark sync is enabled.
+
+Nice Speed Dials is free and open source for Chrome, Firefox, and Edge. If it’s become part of your daily routine, buying me a coffee helps me spend more time fixing bugs, improving accessibility, and keeping the extension working across all three browsers. Thanks for using it!
