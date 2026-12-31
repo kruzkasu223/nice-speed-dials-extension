@@ -149,8 +149,11 @@ const loadSpeedDials = async (folderId?: string, recordNavigation = false) => {
     ...window.history.state,
     speedDialsFolderId: resolvedFolderId,
   }
+  if (previousFolderId !== resolvedFolderId && previousFolderId) {
+    window.scrollTo(0, 0)
+  }
   if (recordNavigation && previousFolderId !== resolvedFolderId) {
-    window.history.pushState(state, "")
+    window.history.pushState({ ...state, scroll: [0, 0] }, "")
   } else if (
     !window.history.state?.speedDialsFolderId ||
     window.history.state.speedDialsFolderId === (folderId ?? previousFolderId)
@@ -176,6 +179,10 @@ const openFolder = async (folder: BookmarkDataType) => {
 }
 
 const navigateToFolder = async (folderId: string) => {
+  window.history.replaceState(
+    { ...window.history.state, scroll: [scrollX, scrollY] },
+    ""
+  )
   await getSpeedDials(folderId, true)
 }
 
@@ -354,6 +361,7 @@ const moveSpeedDial = async (
 }
 
 createEffect(() => {
+  history.scrollRestoration = "manual"
   const savedFolderId = window.history.state?.speedDialsFolderId
   const loadInitialFolder = async () => {
     const persistedFolderId = (await rememberLastFolder.getValue())
@@ -389,11 +397,16 @@ createEffect(() => {
 
   const handleHistoryNavigation = (event: PopStateEvent) => {
     const folderId = event.state?.speedDialsFolderId
-    void getSpeedDials(
-      typeof folderId === "string" ? folderId : undefined
-    ).catch((error) =>
-      console.error("Unable to navigate folder history", error)
-    )
+    void getSpeedDials(typeof folderId === "string" ? folderId : undefined)
+      .then(() =>
+        window.scrollTo(
+          event.state?.scroll?.[0] ?? 0,
+          event.state?.scroll?.[1] ?? 0
+        )
+      )
+      .catch((error) =>
+        console.error("Unable to navigate folder history", error)
+      )
   }
   window.addEventListener("popstate", handleHistoryNavigation)
   onCleanup(() =>

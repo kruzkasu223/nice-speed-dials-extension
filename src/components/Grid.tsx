@@ -178,7 +178,7 @@ export const Grid = () => {
         </Show>
       </Suspense>
 
-      <div class="flex w-full min-w-0 items-start justify-between gap-3">
+      <div class="sticky top-2 z-10 flex w-full min-w-0 items-start justify-between gap-3">
         <FolderBreadcrumb />
 
         <div class="ml-auto flex shrink-0 items-center gap-2">
