@@ -8,3 +8,4 @@ stats-*.json
 # Local browser regression artifacts
 .playwright-cli/
 output/playwright/
+*.local.md
