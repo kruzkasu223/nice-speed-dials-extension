@@ -130,7 +130,7 @@ export const SliderRoot = (props: SliderProps) => {
       <Show when={shouldShowMarkers()}>
         <ArkSlider.MarkerGroup
           class={cn(
-            "mt-3 flex w-full items-center justify-between gap-1 px-2.5",
+            "@container mt-3 flex w-full items-center justify-between gap-1 px-2.5",
             "font-medium text-muted-foreground text-xs",
             "pointer-events-none data-[orientation=vertical]:hidden"
           )}
@@ -140,7 +140,7 @@ export const SliderRoot = (props: SliderProps) => {
             {(mark) => (
               <ArkSlider.Marker
                 class={cn(
-                  "group/marker flex w-0 flex-col items-center justify-center gap-2",
+                  "group/marker @max-[17rem]:even:[&>span:last-child]:invisible flex w-0 flex-col items-center justify-center gap-2",
                   "data-[state=at-value]:text-foreground data-[state=under-value]:text-foreground"
                 )}
                 data-interval={
@@ -158,7 +158,7 @@ export const SliderRoot = (props: SliderProps) => {
                     "group-data-interval/marker:h-0.5"
                   )}
                 />
-                <span class="group-data-interval/marker:opacity-0">
+                <span class="whitespace-nowrap group-data-interval/marker:opacity-0">
                   {mark.label}
                 </span>
               </ArkSlider.Marker>
