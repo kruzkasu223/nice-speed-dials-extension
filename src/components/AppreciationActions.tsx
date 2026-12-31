@@ -42,7 +42,6 @@ export const AppreciationActions = (props: {
 
   const openChangelog = async () => {
     await browser.tabs.create({
-      // @ts-expect-error - getURL is defined per-project, but not inside the package
       url: browser.runtime.getURL("/update.html"),
       active: true,
     })
