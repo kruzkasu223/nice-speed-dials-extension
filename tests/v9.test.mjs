@@ -2,6 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import { readdirSync, readFileSync } from "node:fs"
 import {
+  dropZone,
   fitColumns,
   foldersFirstView,
   findDials,
@@ -96,4 +97,21 @@ test("quick search handles nested folders, URL terms, accents, separators and la
   assert.equal(results.length, 1)
   assert.equal(results[0].path, "Home / Café / Finance")
   assert.equal(findDials(root, "no such dial", "Home").length, 0)
+})
+
+test("only a folder center accepts a move inside and each corner respects reading order", () => {
+  for (const rtl of [false, true]) {
+    assert.equal(dropZone(0.5, 0.5, true, rtl), "inside")
+    assert.notEqual(dropZone(0.5, 0.5, false, rtl), "inside")
+    for (const x of [0.05, 0.95]) {
+      for (const y of [0.05, 0.5, 0.95]) {
+        assert.equal(
+          dropZone(x, y, true, rtl),
+          x < 0.5 !== rtl ? "before" : "after"
+        )
+      }
+    }
+    for (const y of [0.05, 0.95])
+      assert.notEqual(dropZone(0.5, y, true, rtl), "inside")
+  }
 })

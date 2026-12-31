@@ -131,7 +131,8 @@ export const Grid = () => {
   const [searching, setSearching] = createSignal(false)
   const [fit] = createStoredSignal(responsiveGrid, false)
   const [first] = createStoredSignal(foldersFirst, false)
-  const drag = useDialDrag(first)
+  let toolbar!: HTMLDivElement
+  const drag = useDialDrag(first, () => toolbar)
   const [width, setWidth] = createSignal(document.documentElement.clientWidth)
   const observer = new ResizeObserver(() =>
     setWidth(document.documentElement.clientWidth)
@@ -219,14 +220,12 @@ export const Grid = () => {
       folderPath().length > 1 || !!activeSource()
         ? getFolderColumns(currentFolder()?.id ?? "")
         : currentGridColumns()
-    const { gridWidth: preferred } = getGridDimensions(
-      speedDials.length,
-      customColumns
-    )
+    const count = drag.items().length
+    const { gridWidth: preferred } = getGridDimensions(count, customColumns)
     const columns = fit()
       ? fitColumns(preferred, currentDialSize(), width())
       : preferred
-    return { height: Math.ceil(speedDials.length / columns), width: columns }
+    return { height: Math.ceil(count / columns), width: columns }
   })
 
   // Apply dial size and radius to CSS variables
@@ -251,14 +250,17 @@ export const Grid = () => {
       </Suspense>
 
       <DialStatus />
-      <div class="sticky top-2 z-10 flex w-full min-w-0 items-start gap-2">
+      <div
+        ref={toolbar}
+        class="sticky top-2 z-10 flex w-full min-w-0 items-start gap-2"
+      >
         <div class="grid min-w-0 flex-1 items-start">
           <div
             class="min-w-0 w-fit max-w-full [grid-area:1/1]"
             inert={searching()}
             classList={{ invisible: searching() }}
           >
-            <FolderBreadcrumb target={drag.target()} />
+            <FolderBreadcrumb target={drag.target()?.id} />
           </div>
           <Show when={searching()}>
             <Suspense>
@@ -361,6 +363,10 @@ export const Grid = () => {
             }
           >
             <div
+              classList={{
+                "[&_[data-dial-action]]:pointer-events-none [&_button:not([data-dial-action])]:invisible":
+                  drag.dragging(),
+              }}
               class="grid grid-cols-[repeat(var(--grid-width,3),var(--dial-size,112px))] grid-rows-[repeat(var(--grid-height,3),var(--dial-size,112px))] gap-2 animate-[fadeInAnimation_0.75s_ease-in-out]"
               style={{
                 "--grid-width": gridDimensions().width.toString(),
@@ -369,13 +375,11 @@ export const Grid = () => {
               // @ts-expect-error ts(2322)
               use:dndzone={{
                 items: drag.items,
-                flipDurationMs: 150,
+                flipDurationMs: 0,
                 dragDisabled: currentDisableDragDrop,
-                centreDraggedOnCursor: true,
-                dropTargetStyle: {
-                  outline: "2px dashed var(--muted-foreground)",
-                  borderRadius: "8px",
-                },
+                centreDraggedOnCursor: false,
+                morphDisabled: true,
+                dropTargetStyle: {},
               }}
               on:consider={drag.consider}
               on:finalize={drag.finalize}
@@ -384,7 +388,11 @@ export const Grid = () => {
                 {(item) => (
                   <GridItem
                     item={item}
-                    dropTarget={drag.target() === item.id}
+                    dropTarget={
+                      drag.target()?.id === item.id
+                        ? drag.target()?.zone
+                        : undefined
+                    }
                     openModal={openModal}
                     duplicateSpeedDial={duplicateSpeedDial}
                     openFolder={openFolder}

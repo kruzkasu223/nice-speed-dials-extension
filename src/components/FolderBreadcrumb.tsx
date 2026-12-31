@@ -31,9 +31,10 @@ export const FolderBreadcrumb = (props: { target?: string }) => {
                     type="button"
                     data-parent-id={isCurrent() ? undefined : folder.id}
                     class={cn(
-                      "inline-flex h-7.5 max-w-45 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2.5 text-[13px] text-inherit transition-colors duration-150 enabled:hover:bg-(--app-contrast-color)/8 focus-visible:bg-(--app-contrast-color)/8 disabled:cursor-default",
-                      props.target === folder.id && "ring-2 ring-current",
-                      isCurrent() && "bg-(--app-contrast-color)/8"
+                      "inline-flex h-7.5 max-w-45 cursor-pointer items-center gap-1.5 rounded-full border-0 px-2.5 text-[13px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current disabled:cursor-default",
+                      props.target === folder.id
+                        ? "bg-foreground text-background"
+                        : "bg-transparent text-inherit transition-[background-color] duration-150 enabled:hover:bg-(--app-contrast-color)/8 focus-visible:bg-(--app-contrast-color)/8 disabled:bg-(--app-contrast-color)/8"
                     )}
                     aria-current={isCurrent() ? "page" : undefined}
                     disabled={isCurrent()}
