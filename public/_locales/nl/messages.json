@@ -5,6 +5,15 @@
   "settings": {
     "message": "Instellingen"
   },
+  "language": {
+    "message": "Taal"
+  },
+  "browserLanguage": {
+    "message": "Browsertaal"
+  },
+  "languageError": {
+    "message": "Kan de taal niet wijzigen. Probeer het opnieuw."
+  },
   "openSettings": {
     "message": "Instellingen openen"
   },

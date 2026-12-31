@@ -72,7 +72,10 @@ export const IconSelector = (props: IconSelectorProps) => {
           {t("folderIcon")}
         </label>
         <span class="text-xs text-muted-foreground">
-          {t("available", filteredIcons().length.toLocaleString())}
+          {t(
+            "available",
+            filteredIcons().length.toLocaleString(t("languageCode"))
+          )}
         </span>
       </div>
 

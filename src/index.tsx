@@ -1,17 +1,15 @@
 /* @refresh reload */
-import { setPageLanguage, t } from "~/utils/i18n"
-import { LocaleProvider } from "@ark-ui/solid"
+import { t } from "~/utils/i18n"
+import { LocalizedPage } from "~/components/LocalizedPage"
 import "~/index.css"
 import { render } from "solid-js/web"
 import { App } from "~/App"
 
-setPageLanguage()
-document.title = t("newTab")
 render(
   () => (
-    <LocaleProvider locale={document.documentElement.lang}>
+    <LocalizedPage title={() => t("newTab")}>
       <App />
-    </LocaleProvider>
+    </LocalizedPage>
   ),
   document.getElementById("root")!
 )

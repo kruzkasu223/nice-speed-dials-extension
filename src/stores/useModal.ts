@@ -1,4 +1,4 @@
-import { t } from "~/utils/i18n"
+import type { MessageKey } from "~/utils/language"
 import { browser } from "wxt/browser"
 import { hasUrl } from "~/utils/speedDialBookmarks"
 import { createMemo, createSignal, createEffect, on } from "solid-js"
@@ -25,7 +25,7 @@ export type SpeedDialKind = "bookmark" | "folder"
 export type ModalDataType = SpeedDialValues & { kind?: SpeedDialKind }
 
 export type ModalField = "title" | "url"
-export type ModalValidationErrors = Partial<Record<ModalField, string>>
+export type ModalValidationErrors = Partial<Record<ModalField, MessageKey>>
 
 export const MODAL_TYPES = {
   ADD: { type: "ADD" },
@@ -44,14 +44,14 @@ export const getModalValidationErrors = (
   if (type !== "EDIT" && type !== "ADD") return errors
 
   if (!data?.title?.trim()) {
-    errors.title = data?.kind === "folder" ? t("enterFolder") : t("enterDial")
+    errors.title = data?.kind === "folder" ? "enterFolder" : "enterDial"
   }
 
   if (data?.kind !== "folder") {
     if (!data?.url?.trim()) {
-      errors.url = t("enterAddress")
+      errors.url = "enterAddress"
     } else if (!isUrlValid(data.url)) {
-      errors.url = t("invalidAddress")
+      errors.url = "invalidAddress"
     }
   }
 
@@ -95,7 +95,7 @@ const openModal = (type: ModalTypes, data?: BookmarkDataType) => {
 }
 
 const [saving, setSaving] = createSignal(false)
-const [saveError, setSaveError] = createSignal("")
+const [saveError, setSaveError] = createSignal<"deleteError" | "saveError">()
 const duplicateUrl = createMemo(() => {
   const url = normalizeUrl(modalData()?.url ?? "")
   const root = folderTree()
@@ -103,7 +103,7 @@ const duplicateUrl = createMemo(() => {
 })
 
 const closeModal = () => {
-  setSaveError("")
+  setSaveError()
   setIsModalOpen(false)
   setModalData()
 }
@@ -153,7 +153,7 @@ if (/^save-[0-9a-f-]{36}$/.test(pendingKey)) {
           parentId: folderTree()?.id,
           kind: "bookmark",
         })
-        if (!draft.duplicate) setSaveError(t("saveError"))
+        if (!draft.duplicate) setSaveError("saveError")
         await browser.storage.session.remove(pendingKey)
       })
       .catch(console.error)
@@ -171,7 +171,7 @@ const handleModalOnSubmit = async () => {
 
     if (!values) return
     setSaving(true)
-    setSaveError("")
+    setSaveError()
     try {
       if (type === "DELETE") await deleteSpeedDial(values)
       else if (type === "EDIT") await editSpeedDial(values)
@@ -179,7 +179,7 @@ const handleModalOnSubmit = async () => {
       if (modalData() === data) closeModal()
     } catch {
       if (modalData() === data)
-        setSaveError(type === "DELETE" ? t("deleteError") : t("saveError"))
+        setSaveError(type === "DELETE" ? "deleteError" : "saveError")
     } finally {
       setSaving(false)
     }

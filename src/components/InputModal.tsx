@@ -14,6 +14,7 @@ import {
 import { Input } from "~/components/ui/input"
 import { Text } from "~/components/ui/text"
 import {
+  type ModalValidationErrors,
   saving,
   saveError,
   duplicateUrl,
@@ -40,9 +41,7 @@ export const InputModal = () => {
   let titleInputRef: HTMLInputElement | undefined
   let urlInputRef: HTMLInputElement | undefined
   let cancelButtonRef: HTMLButtonElement | undefined
-  const [errors, setErrors] = createSignal<Record<string, string | undefined>>(
-    {}
-  )
+  const [errors, setErrors] = createSignal<ModalValidationErrors>({})
 
   createEffect(() => {
     if (isModalOpen()) setErrors({})
@@ -198,7 +197,7 @@ export const InputModal = () => {
                           onBlur={() => validateField("title")}
                         />
                         <Show when={errors().title}>
-                          {(error) => <FieldError>{error()}</FieldError>}
+                          {(error) => <FieldError>{t(error())}</FieldError>}
                         </Show>
                       </Field>
                       <Show when={modalItemKind() === "bookmark"}>
@@ -219,7 +218,7 @@ export const InputModal = () => {
                             onBlur={() => validateField("url")}
                           />
                           <Show when={errors().url}>
-                            {(error) => <FieldError>{error()}</FieldError>}
+                            {(error) => <FieldError>{t(error())}</FieldError>}
                           </Show>
                           <Show when={duplicateUrl()}>
                             <FieldHelperText
@@ -268,7 +267,7 @@ export const InputModal = () => {
           <Show when={saveError()}>
             {(error) => (
               <InlineError class="max-h-[30svh] shrink-0 overflow-y-auto px-(--space) pt-3 pb-4">
-                {error()}
+                {t(error())}
               </InlineError>
             )}
           </Show>

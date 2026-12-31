@@ -1,3 +1,4 @@
+import { languagePreference } from "~/utils/language"
 import { sourceFolderId } from "~/utils/speedDialBookmarks"
 import { resetFolderLayouts } from "./useFolderLayout"
 import { createSignal } from "solid-js"
@@ -126,6 +127,7 @@ export const toggleSettingsDrawer = storage.defineItem<boolean>(
 // Reset all settings to defaults
 export const resetAllSettings = async () => {
   await Promise.all([
+    languagePreference.removeValue(),
     sourceFolderId.removeValue(),
     showSearch.removeValue(),
     responsiveGrid.removeValue(),

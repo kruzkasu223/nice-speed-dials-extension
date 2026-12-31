@@ -22,16 +22,22 @@ test(
         id: "mock",
         onInstalled: { addListener() {} },
         getURL: (path) => "chrome-extension://mock" + path,
+        getManifest: () => ({ version: "9" }),
       },
       contextMenus: {
         onClicked: { addListener: (fn) => (events.click = fn) },
-        removeAll: async () => {},
+        removeAll: async () => {
+          menus.length = 0
+        },
         create: (entry) => menus.push(entry),
       },
       i18n: { getMessage: (key) => key },
       storage: {
         onChanged: { addListener() {} },
-        local: { get: async () => values },
+        local: {
+          get: async () => values,
+          onChanged: { addListener: (fn) => (events.changed = fn) },
+        },
         session: { set: async (data) => Object.assign(drafts, data) },
       },
       bookmarks: {
@@ -46,6 +52,16 @@ test(
       tabs: { create: async (tab) => tabs.push(tab) },
     }
     const context = {
+      fetch: async (url) => {
+        assert.equal(url, "chrome-extension://mock/_locales/de/messages.json")
+        return {
+          ok: true,
+          json: async () =>
+            JSON.parse(
+              readFileSync("public/_locales/de/messages.json", "utf8")
+            ),
+        }
+      },
       browser: chrome,
       chrome,
       URL,
@@ -57,6 +73,17 @@ test(
     vm.runInNewContext(readFileSync(worker, "utf8"), context)
     await new Promise((resolve) => setImmediate(resolve))
     assert.equal(menus.length, 3)
+    events.changed({ language: { newValue: "de" } })
+    await new Promise((resolve) => setImmediate(resolve))
+    assert.equal(menus.length, 3)
+    assert.equal(
+      menus[2].title,
+      JSON.parse(readFileSync("public/_locales/de/messages.json", "utf8"))
+        .addLink.message
+    )
+    events.changed({ language: { oldValue: "de" } })
+    await new Promise((resolve) => setImmediate(resolve))
+    assert.equal(menus[2].title, "addLink")
     const page = { title: "This page", url: "https://example.com/" }
     const link = {
       menuItemId: "addLink",

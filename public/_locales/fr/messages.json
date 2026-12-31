@@ -5,6 +5,15 @@
   "settings": {
     "message": "Paramètres"
   },
+  "language": {
+    "message": "Langue"
+  },
+  "browserLanguage": {
+    "message": "Langue du navigateur"
+  },
+  "languageError": {
+    "message": "Impossible de changer de langue. Réessayez."
+  },
   "openSettings": {
     "message": "Ouvrir les paramètres"
   },

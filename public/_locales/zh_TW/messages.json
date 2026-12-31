@@ -5,6 +5,15 @@
   "settings": {
     "message": "設定"
   },
+  "language": {
+    "message": "語言"
+  },
+  "browserLanguage": {
+    "message": "使用瀏覽器語言"
+  },
+  "languageError": {
+    "message": "無法變更語言，請再試一次。"
+  },
   "openSettings": {
     "message": "開啟設定"
   },

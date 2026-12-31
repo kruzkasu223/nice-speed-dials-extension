@@ -1,6 +1,6 @@
 /* @refresh reload */
-import { setPageLanguage } from "~/utils/i18n"
-import { LocaleProvider } from "@ark-ui/solid"
+import { t } from "~/utils/i18n"
+import { LocalizedPage } from "~/components/LocalizedPage"
 import "~/index.css"
 import { render } from "solid-js/web"
 import { UpdateApp } from "~/UpdateApp"
@@ -11,12 +11,11 @@ const UpdatePage = () => {
   return <UpdateApp />
 }
 
-setPageLanguage()
 render(
   () => (
-    <LocaleProvider locale={document.documentElement.lang}>
+    <LocalizedPage title={() => `${t("releaseNotes")} | Nice Speed Dials`}>
       <UpdatePage />
-    </LocaleProvider>
+    </LocalizedPage>
   ),
   document.getElementById("root")!
 )

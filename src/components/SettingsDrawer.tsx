@@ -1,5 +1,6 @@
 import { Tabs } from "@ark-ui/solid/tabs"
 import { t } from "~/utils/i18n"
+import { LanguageSelector } from "./LanguageSelector"
 import { BookmarkSource } from "./BookmarkSource"
 import {
   showSearch,
@@ -101,7 +102,7 @@ function SettingsNavigation() {
   return (
     <Tooltip
       disabled={labelsVisible()}
-      positioning={{ placement: document.dir === "rtl" ? "right" : "left" }}
+      positioning={{ placement: t("languageCode") === "ar" ? "right" : "left" }}
     >
       <Tabs.List
         aria-label={t("settings")}
@@ -328,6 +329,8 @@ export const SettingsDrawer = () => {
           <SettingsNavigation />
           <SettingsPanel section="general">
             <BookmarkSource />
+            <Divider class="my-3" />
+            <LanguageSelector mount={drawerContent()} />
             <Divider class="my-3" />
             <div>
               <div class="flex items-center justify-between gap-2">

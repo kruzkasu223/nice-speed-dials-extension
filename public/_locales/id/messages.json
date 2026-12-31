@@ -5,6 +5,15 @@
   "settings": {
     "message": "Setelan"
   },
+  "language": {
+    "message": "Bahasa"
+  },
+  "browserLanguage": {
+    "message": "Bahasa browser"
+  },
+  "languageError": {
+    "message": "Tidak dapat mengubah bahasa. Coba lagi."
+  },
   "openSettings": {
     "message": "Buka setelan"
   },

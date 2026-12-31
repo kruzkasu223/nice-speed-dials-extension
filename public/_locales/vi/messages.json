@@ -5,6 +5,15 @@
   "settings": {
     "message": "Cài đặt"
   },
+  "language": {
+    "message": "Ngôn ngữ"
+  },
+  "browserLanguage": {
+    "message": "Ngôn ngữ trình duyệt"
+  },
+  "languageError": {
+    "message": "Không thể thay đổi ngôn ngữ. Hãy thử lại."
+  },
   "openSettings": {
     "message": "Mở phần cài đặt"
   },
