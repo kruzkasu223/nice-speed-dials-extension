@@ -23,6 +23,7 @@ import {
   disableDragAndDrop,
   darkMode,
   dimming,
+  blur,
   mainBackgroundColor,
   mainBackgroundImage,
   mainTextColor,
@@ -162,6 +163,7 @@ export const SettingsDrawer = () => {
     await Promise.all([
       resetSetting("mainBackgroundColor"),
       resetSetting("dimming"),
+      resetSetting("blur"),
       resetSetting("mainBackgroundImage"),
     ])
   }
@@ -271,6 +273,13 @@ export const SettingsDrawer = () => {
                 max={100}
                 suffix="%"
                 value={appearance.dim()}
+              />
+              <ImageSlider
+                setting={blur}
+                label="Background blur"
+                max={24}
+                suffix="px"
+                value={appearance.radius()}
               />
             </Show>
             {/* TODO: input field for gradients, or add a tabs for all the options [color, image, gradient, etc] */}
