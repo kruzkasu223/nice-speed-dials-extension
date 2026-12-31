@@ -10,6 +10,7 @@ Speed dials and folders are saved as browser bookmarks. Your browser controls
 how those bookmarks are stored and whether they sync to other signed-in devices.
 When you choose **Add to Speed Dials** from the right-click menu, the extension
 uses temporary access to the current tab to save its title and address.
+The link menu uses the clicked link's address instead.
 
 The extension stores your display settings, including your light or dark mode
 and background and text color choices, in local extension storage. Custom folder

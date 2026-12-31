@@ -11,7 +11,8 @@ devices and keeps them after the extension is removed.
 ## contextMenus
 
 The right-click menu provides **Toggle Settings** on the new tab page. On
-webpages it provides **Add to Speed Dials**.
+webpages it provides **Add to Speed Dials** and a command for saving a
+link directly.
 
 ## storage
 
