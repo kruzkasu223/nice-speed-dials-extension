@@ -84,6 +84,21 @@ async function locales(page) {
       await tab("about").locator("span").waitFor()
       await page.keyboard.press("Home")
       await tab("general").and(page.locator(":focus")).waitFor()
+      // Larger text can leave too little room for labels even on desktop.
+      await page.setViewportSize({ width: 800, height: 950 })
+      await page.evaluate(
+        () => (document.documentElement.style.fontSize = "200%")
+      )
+      await tab("general").locator("span").waitFor({ state: "hidden" })
+      await tab("appearance").hover()
+      await tooltip.filter({ hasText: messages.appearance.message }).waitFor()
+      await page.mouse.move(0, 0)
+      await tooltip.waitFor({ state: "hidden" })
+      await page.evaluate(() =>
+        document.documentElement.style.removeProperty("font-size")
+      )
+      await tab("general").locator("span").waitFor()
+      await tooltip.waitFor({ state: "hidden" })
     }
     for (const width of [390, 1366]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 768 })

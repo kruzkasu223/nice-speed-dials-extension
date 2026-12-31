@@ -18,11 +18,14 @@ import {
 import { type BookmarkDataType, getFolderIcon } from "~/stores"
 import { FolderIconGlyph } from "./FolderIconGlyph"
 
-type FolderSelectorProps = {
-  root: BookmarkDataType
-  value?: string
-  onChange: (folderId: string) => void
+export type FolderChoice = Pick<BookmarkDataType, "id" | "title" | "url"> & {
+  children?: FolderChoice[]
 }
+
+type FolderSelectorProps = { onChange: (folderId: string) => void } & (
+  | { root: BookmarkDataType; value?: string }
+  | { roots: FolderChoice[]; value: string; label: string }
+)
 
 type FolderNode = TreeNodeType & { children?: FolderNode[] }
 
@@ -34,7 +37,7 @@ const createFolderGlyph =
     <FolderIconGlyph name={getFolderIcon(folderId)} {...iconProps} />
   )
 
-const toFolderNode = (folder: BookmarkDataType, rootId: string): FolderNode => {
+const toFolderNode = (folder: FolderChoice, rootId?: string): FolderNode => {
   const children = (folder.children ?? [])
     .filter((child) => !child.url)
     .map((child) => toFolderNode(child, rootId))
@@ -63,10 +66,13 @@ const FolderTreeNode = (props: TreeViewNodeProps<FolderNode>) => {
       {hasChildren() ? (
         <TreeViewBranch>
           <TreeViewBranchItem
+            data-folder-id={props.node.id}
             icon={props.node.icon}
             expandedIcon={props.node.expandedIcon}
           >
-            {props.node.name}
+            <span dir="auto" class="min-w-0 whitespace-normal wrap-anywhere">
+              {props.node.name}
+            </span>
           </TreeViewBranchItem>
 
           <TreeViewBranchContent>
@@ -81,8 +87,12 @@ const FolderTreeNode = (props: TreeViewNodeProps<FolderNode>) => {
           </TreeViewBranchContent>
         </TreeViewBranch>
       ) : (
-        <TreeViewContent>
-          <TreeViewItem icon={props.node.icon}>{props.node.name}</TreeViewItem>
+        <TreeViewContent data-folder-id={props.node.id}>
+          <TreeViewItem icon={props.node.icon}>
+            <span dir="auto" class="min-w-0 whitespace-normal wrap-anywhere">
+              {props.node.name}
+            </span>
+          </TreeViewItem>
         </TreeViewContent>
       )}
     </TreeViewNode>
@@ -90,31 +100,54 @@ const FolderTreeNode = (props: TreeViewNodeProps<FolderNode>) => {
 }
 
 export const FolderSelector = (props: FolderSelectorProps) => {
-  const homeNode = createMemo(() => toFolderNode(props.root, props.root.id))
+  const roots = createMemo(() =>
+    "root" in props
+      ? [toFolderNode(props.root, props.root.id)]
+      : props.roots.map((node) => toFolderNode(node))
+  )
   const collection = createMemo(() =>
     createTreeCollection<FolderNode>({
-      rootNode: { id: COLLECTION_ROOT_ID, name: "", children: [homeNode()] },
+      rootNode: { id: COLLECTION_ROOT_ID, name: "", children: roots() },
     })
   )
-  const selectedFolderId = () => props.value ?? props.root.id
-  const initialExpandedFolders = createMemo(() =>
-    getExpandableFolderIds(homeNode())
-  )
+  const selectedFolderId = () =>
+    "root" in props ? (props.value ?? props.root.id) : props.value
+  const label = () => ("label" in props ? props.label : t("folder"))
+  const initialExpandedFolders = createMemo(() => {
+    if ("root" in props) return roots().flatMap(getExpandableFolderIds)
+    // The browser tree can be large. Open its first level and the path to Home.
+    const expanded = new Set(
+      roots()
+        .filter((node) => node.children?.length)
+        .map((node) => node.id)
+    )
+    const reveal = (node: FolderNode): boolean => {
+      if (node.id === selectedFolderId()) return true
+      if (!node.children?.some(reveal)) return false
+      expanded.add(node.id)
+      return true
+    }
+    roots().some(reveal)
+    return [...expanded]
+  })
 
   return (
     <TreeView
       collection={collection()}
       defaultExpandedValue={initialExpandedFolders()}
+      defaultFocusedValue={"roots" in props ? props.value : undefined}
       expandOnClick={false}
       selectedValue={[selectedFolderId()]}
       selectionMode="single"
-      translations={{ treeLabel: t("folder") }}
+      translations={{ treeLabel: label() }}
       onSelectionChange={({ selectedValue }) => {
         const folderId = selectedValue[0]
         if (folderId) props.onChange(folderId)
       }}
     >
-      <TreeViewLabel>{t("folder")}</TreeViewLabel>
+      <TreeViewLabel class={"roots" in props ? "sr-only" : undefined}>
+        {label()}
+      </TreeViewLabel>
       <TreeViewTree class="max-h-52 overflow-y-auto rounded-lg border border-input bg-background p-1.5 [scrollbar-color:var(--border)_transparent]">
         <For each={collection().rootNode.children}>
           {(node, index) => (

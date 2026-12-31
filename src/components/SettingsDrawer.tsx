@@ -10,13 +10,12 @@ import {
   activeSource,
 } from "~/stores"
 import {
+  CircleOffIcon,
   HouseIcon,
   PaletteIcon,
   LayoutGridIcon,
   KeyboardIcon,
-  FolderIcon,
   InfoIcon,
-  RotateCcwIcon,
   Undo2Icon,
   XIcon,
 } from "lucide-solid"
@@ -76,7 +75,8 @@ import { Slider } from "~/components/ui/slider"
 import { getGridDimensions } from "~/utils"
 import { AppreciationActions } from "./AppreciationActions"
 import { Tooltip } from "./ui/tooltip"
-import { CustomTooltip } from "./CustomTooltip"
+import { SettingItemTitle } from "./SettingItemTitle"
+import { InlineError } from "./InlineError"
 
 const sections = [
   { key: "general", icon: HouseIcon },
@@ -87,11 +87,16 @@ const sections = [
 ] as const
 
 function SettingsNavigation() {
-  const desktop = window.matchMedia("(min-width: 40rem)")
-  const [labelsVisible, setLabelsVisible] = createSignal(desktop.matches)
-  const updateLabels = () => setLabelsVisible(desktop.matches)
-  desktop.addEventListener("change", updateLabels)
-  onCleanup(() => desktop.removeEventListener("change", updateLabels))
+  const [labelsVisible, setLabelsVisible] = createSignal(false)
+  // The drawer has a pixel cap. Keep tooltips in sync with the actual
+  // label visibility when the user's text size changes independently.
+  const observeLabel = (label: HTMLSpanElement) => {
+    const observer = new ResizeObserver(() =>
+      setLabelsVisible(label.offsetWidth > 0)
+    )
+    observer.observe(label)
+    onCleanup(() => observer.disconnect())
+  }
 
   return (
     <Tooltip
@@ -100,7 +105,7 @@ function SettingsNavigation() {
     >
       <Tabs.List
         aria-label={t("settings")}
-        class="order-last flex w-[57px] shrink-0 flex-col gap-2 overflow-y-auto border-s p-2 sm:w-[154px]"
+        class="order-last flex w-[57px] shrink-0 flex-col gap-2 overflow-y-auto border-s p-[8px] sm:@min-[34rem]:w-[154px]"
       >
         <For each={sections}>
           {({ key, icon: Icon }) => (
@@ -111,7 +116,7 @@ function SettingsNavigation() {
                   <Tabs.Trigger
                     value={key}
                     aria-label={t(key)}
-                    class="flex min-h-10 w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-selected:bg-accent aria-selected:text-foreground sm:justify-start"
+                    class="flex min-h-[40px] w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-lg py-[8px] text-start text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-selected:bg-accent aria-selected:text-foreground sm:@min-[34rem]:justify-start sm:@min-[34rem]:px-2.5"
                   >
                     <Icon
                       size={20}
@@ -119,9 +124,12 @@ function SettingsNavigation() {
                       aria-hidden="true"
                       class="shrink-0"
                     />
-                    <Show when={labelsVisible()}>
-                      <span class="min-w-0 wrap-anywhere">{t(key)}</span>
-                    </Show>
+                    <span
+                      ref={key === "general" ? observeLabel : undefined}
+                      class="hidden min-w-0 wrap-anywhere sm:@min-[34rem]:block"
+                    >
+                      {t(key)}
+                    </span>
                   </Tabs.Trigger>
                 </div>
               )}
@@ -178,7 +186,7 @@ const RADII = [
 ] as const
 
 const TEXT_SIZES = [
-  { label: t("none"), size: 0 },
+  { label: "none", size: 0 },
   { label: "xs", size: 10 },
   { label: "sm", size: 12 },
   { label: "md", size: 13 },
@@ -249,9 +257,9 @@ export const SettingsDrawer = () => {
     isInsideFolder()
       ? getFolderColumns(currentFolder()?.id ?? "")
       : currentGridColumns()
-  const [layoutError, setLayoutError] = createSignal("")
+  const [layoutError, setLayoutError] = createSignal(false)
   const saveColumns = async (columns?: number) => {
-    setLayoutError("")
+    setLayoutError(false)
     try {
       if (isInsideFolder()) {
         const id = currentFolder()?.id
@@ -261,7 +269,7 @@ export const SettingsDrawer = () => {
         await gridColumns.setValue(columns)
       }
     } catch {
-      setLayoutError(t("layoutError"))
+      setLayoutError(true)
     }
   }
 
@@ -315,7 +323,7 @@ export const SettingsDrawer = () => {
           orientation="vertical"
           lazyMount
           unmountOnExit
-          class="flex min-h-0 flex-1"
+          class="@container flex min-h-0 flex-1"
         >
           <SettingsNavigation />
           <SettingsPanel section="general">
@@ -523,10 +531,20 @@ export const SettingsDrawer = () => {
                 <NumberInputScrubber>{t("columns")}</NumberInputScrubber>
                 <NumberInputGroup>
                   <NumberInputDecrement />
-                  <NumberInputInput class="text-center" />
+                  <NumberInputInput
+                    class="text-center"
+                    aria-describedby={
+                      layoutError() ? "columns-error" : undefined
+                    }
+                  />
                   <NumberInputIncrement />
                 </NumberInputGroup>
               </NumberInput>
+              <Show when={layoutError()}>
+                <InlineError id="columns-error" class="mt-2">
+                  {t("layoutError")}
+                </InlineError>
+              </Show>
               <Option
                 setting={responsiveGrid}
                 label={t("responsive")}
@@ -539,11 +557,6 @@ export const SettingsDrawer = () => {
                 info={t("foldersFirstHint")}
                 fallback={false}
               />
-              <Show when={layoutError()}>
-                <Text role="alert" size="sm">
-                  {layoutError()}
-                </Text>
-              </Show>
             </div>
             <Divider class="my-3" />
             <div>
@@ -570,12 +583,11 @@ export const SettingsDrawer = () => {
                   { value: 60, label: "sm" },
                   { value: 80, label: "md" },
                   { value: 100, label: "lg" },
-                  // { value: 112, label: "lg" },
                   { value: 120, label: "xl" },
                   { value: 140, label: "2xl" },
                   { value: 160, label: "3xl" },
-                  { value: 180, label: "3xl" },
-                  { value: 200, label: "4xl" },
+                  { value: 180, label: "4xl" },
+                  { value: 200, label: "5xl" },
                 ]}
               />
             </div>
@@ -588,6 +600,9 @@ export const SettingsDrawer = () => {
               />
               <Slider
                 aria-label={[t("radius")]}
+                getAriaValueText={({ value }) =>
+                  value ? (RADII[value] ?? "") : t("none")
+                }
                 class="mt-4 mb-6"
                 min={0}
                 max={RADII.length - 1}
@@ -610,7 +625,12 @@ export const SettingsDrawer = () => {
                 }}
                 marks={RADII.map((borderRadius, index) => ({
                   value: index,
-                  label: index === 0 ? t("none") : borderRadius,
+                  label:
+                    index === 0 ? (
+                      <CircleOffIcon aria-hidden="true" size={14} />
+                    ) : (
+                      borderRadius
+                    ),
                 }))}
               />
             </div>
@@ -646,7 +666,7 @@ export const SettingsDrawer = () => {
                     : 0,
                 ]}
                 getAriaValueText={({ value }) =>
-                  TEXT_SIZES[value]?.label ?? "md"
+                  value ? (TEXT_SIZES[value]?.label ?? "md") : t("none")
                 }
                 onValueChange={(e) => {
                   const index = e.value[0]
@@ -664,7 +684,12 @@ export const SettingsDrawer = () => {
                 }}
                 marks={TEXT_SIZES.map((option, value) => ({
                   value,
-                  label: value === 0 ? t("none") : option.label,
+                  label:
+                    value === 0 ? (
+                      <CircleOffIcon aria-hidden="true" size={14} />
+                    ) : (
+                      option.label
+                    ),
                 }))}
               />
             </div>
@@ -719,83 +744,6 @@ export const SettingsDrawer = () => {
         </Drawer.Footer>
       </Drawer.Content>
     </Drawer.Root>
-  )
-}
-
-const SettingItemTitle = (props: {
-  title: string
-  context?: string
-  subTitle?: string
-  showReset?: boolean
-  info?: string
-  onReset?: () => void
-}) => {
-  return (
-    <>
-      <div class="flex min-w-0 items-center gap-2">
-        <Text size="lg" class="font-bold">
-          {props.title}
-        </Text>
-
-        <Show when={props.context}>
-          <span
-            class="inline-flex min-w-0 max-w-[60%] items-center gap-1.5 rounded-md bg-foreground/6 px-2 py-0.5 text-xs font-medium text-muted-foreground"
-            title={`${t("folder")}: ${props.context}`}
-          >
-            <FolderIcon size={12} class="shrink-0" aria-hidden="true" />
-            <span class="sr-only">{t("folder")} </span>
-            <span class="truncate">{props.context}</span>
-          </span>
-        </Show>
-
-        <Show when={props.info}>
-          <CustomTooltip
-            content={props.info ?? ""}
-            openDelay={0}
-            positioning={{ placement: "top" }}
-            class="max-w-xs text-center"
-          >
-            {(triggerProps) => (
-              <Button
-                {...triggerProps()}
-                aria-label={t("aboutSetting", props.title)}
-                variant="ghost"
-                size="icon-xs"
-              >
-                <InfoIcon aria-hidden="true" />
-              </Button>
-            )}
-          </CustomTooltip>
-        </Show>
-
-        <Show when={props.showReset}>
-          <CustomTooltip
-            content={t("reset")}
-            openDelay={0}
-            positioning={{ placement: "top" }}
-          >
-            {(triggerProps) => (
-              <Button
-                {...triggerProps()}
-                aria-label={t("resetSetting", props.title)}
-                variant="ghost"
-                size="icon-xs"
-                onClick={(e) => {
-                  e.preventDefault()
-                  props.onReset?.()
-                }}
-              >
-                <RotateCcwIcon aria-hidden="true" />
-              </Button>
-            )}
-          </CustomTooltip>
-        </Show>
-      </div>
-
-      <Show when={props.subTitle}>
-        <Text size="sm">{props.subTitle}</Text>
-      </Show>
-    </>
   )
 }
 
