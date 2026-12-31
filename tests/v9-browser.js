@@ -314,7 +314,7 @@ async function v9(page) {
   await slider.waitFor()
   await slider.press("ArrowRight")
   await page.waitForFunction(() => {
-    const layer = document.querySelector("#root > div > div[aria-hidden] > div")
+    const layer = document.querySelector("#wallpaper")
     return (
       layer &&
       getComputedStyle(layer).filter.includes("blur(7px)") &&
