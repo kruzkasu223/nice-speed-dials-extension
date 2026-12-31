@@ -5,8 +5,11 @@ import {
 } from "./useFolderLayout"
 import {
   findOrCreateSpeedDialsFolder,
+  requireDescendant,
+  isWritable,
   isFolder,
   isSeparator,
+  DEFAULT_SPEED_DIALS_FOLDER_NAME,
 } from "~/utils/speedDialBookmarks"
 import {
   batch,
@@ -380,18 +383,43 @@ const duplicateSpeedDial = async (values?: Partial<BookmarkDataType>) => {
   }
 }
 
+const [notice, setNotice] = createSignal("")
+
+async function checkedItem(id: string, root: BookmarkDataType) {
+  if (id === root.id) throw new Error("Cannot modify Home")
+  const [node] = await browser.bookmarks.get(id)
+  if (
+    !node ||
+    !node.parentId ||
+    !isWritable(node) ||
+    node.folderType ||
+    (isFolder(node) && node.title === DEFAULT_SPEED_DIALS_FOLDER_NAME)
+  )
+    throw new Error("Protected item")
+  await requireDescendant(node.parentId, root.id)
+  return node
+}
+
+async function checkDestination(id: string, root: BookmarkDataType) {
+  if (!folderIndex.has(id)) throw new Error("Missing destination")
+  await requireDescendant(id, root.id)
+}
+
 const moveSpeedDial = async (
-  values: Partial<BookmarkDataType>,
-  newIndex: number
+  item: BookmarkDataType,
+  destination: { index?: number; parentId?: string }
 ) => {
-  if (!values?.id) return
-  if (values?.index === newIndex) return getSpeedDials()
-  await browser.bookmarks
-    .move(values.id, { index: newIndex })
-    .catch((error) => {
-      // notify().error({ title: 'Error!!', description: error.message })
-      console.error("Unable to move speed dial", error)
-    })
+  try {
+    const root = defaultSpeedDialsFolder()
+    if (!root) throw new Error("Missing speed dials folder")
+    const current = await checkedItem(item.id, root)
+    if (current.parentId !== item.parentId) throw new Error("Moved item")
+    if (destination.parentId) await checkDestination(destination.parentId, root)
+    await browser.bookmarks.move(item.id, destination)
+  } catch {
+    setNotice("Couldn’t move the item.")
+    handleBookmarkChange()
+  }
 }
 
 createEffect(() => {
@@ -449,6 +477,8 @@ createEffect(() => {
 })
 
 export {
+  notice,
+  setNotice,
   speedDials,
   setSpeedDials,
   currentFolder,

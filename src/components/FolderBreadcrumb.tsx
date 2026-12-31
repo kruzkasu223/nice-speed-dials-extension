@@ -4,7 +4,7 @@ import { folderPath, getFolderIcon, navigateToFolder } from "~/stores"
 import { cn } from "~/utils/cn"
 import { FolderIconGlyph } from "./FolderIconGlyph"
 
-export const FolderBreadcrumb = () => {
+export const FolderBreadcrumb = (props: { target?: string }) => {
   return (
     <Show when={folderPath().length > 1}>
       <nav
@@ -28,8 +28,10 @@ export const FolderBreadcrumb = () => {
                   </Show>
                   <button
                     type="button"
+                    data-parent-id={isCurrent() ? undefined : folder.id}
                     class={cn(
                       "inline-flex h-7.5 max-w-45 cursor-pointer items-center gap-1.5 rounded-full border-0 bg-transparent px-2.5 text-[13px] text-inherit transition-colors duration-150 enabled:hover:bg-(--app-contrast-color)/8 focus-visible:bg-(--app-contrast-color)/8 disabled:cursor-default",
+                      props.target === folder.id && "ring-2 ring-current",
                       isCurrent() && "bg-(--app-contrast-color)/8"
                     )}
                     aria-current={isCurrent() ? "page" : undefined}
