@@ -10,7 +10,7 @@ export const App = () => {
         aria-hidden="true"
         class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
-        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat [background-image:var(--app-background-image,none)] [filter:brightness(var(--wallpaper-dim,1))]" />
+        <div class="absolute inset-[calc(-2*var(--wallpaper-blur,0px))] bg-cover bg-center bg-no-repeat [background-image:var(--app-background-image,none)] [filter:blur(var(--wallpaper-blur,0px))_brightness(var(--wallpaper-dim,1))]" />
       </div>
       <Grid />
     </div>

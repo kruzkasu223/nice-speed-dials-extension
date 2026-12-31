@@ -45,13 +45,19 @@ async function v9(page) {
     mainBackgroundImage:
       "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%3E%3C/svg%3E",
     dimming: 35,
+    blur: 6,
   })
   await settings()
-  const slider = page.getByRole("slider", { name: "Dim background" })
+  const slider = page.getByRole("slider", { name: "Background blur" })
   await slider.waitFor()
+  await slider.press("ArrowRight")
   await page.waitForFunction(() => {
     const layer = document.querySelector("#root > div > div[aria-hidden] > div")
-    return layer && getComputedStyle(layer).filter.includes("brightness(0.65)")
+    return (
+      layer &&
+      getComputedStyle(layer).filter.includes("blur(7px)") &&
+      getComputedStyle(layer).filter.includes("brightness(0.65)")
+    )
   })
   await close()
   check(!errors.length, errors.join("\n"))
