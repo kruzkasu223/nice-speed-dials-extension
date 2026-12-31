@@ -117,6 +117,45 @@ const assert = require("node:assert/strict")
     await check("ar")
     await page.reload()
     const ar = load("ar")
+    // Verify the drawer moves toward the same edge it is docked to.
+    await page.emulateMedia({ reducedMotion: "no-preference" })
+    await page.evaluate(() => {
+      window.drawerSlides = []
+      document.addEventListener("animationstart", ({ target }) => {
+        if (target.dataset.slot !== "drawer-content") return
+        const state = target.dataset.state
+        const phase = state === "open" ? "enter" : "exit"
+        const x = getComputedStyle(target).getPropertyValue(
+          "--tw-" + phase + "-translate-x"
+        )
+        window.drawerSlides.push([state, Math.sign(parseFloat(x))])
+      })
+    })
+    for (const [code, next] of [
+      ["ar", "en"],
+      ["en", "ar"],
+    ]) {
+      const m = load(code)
+      await button(page, m.openSettings.message).click()
+      await check(code)
+      await button(page, m.closeSettings.message).click()
+      await page.getByRole("dialog").waitFor({ state: "detached" })
+      await button(page, m.openSettings.message).click()
+      await choose(next)
+      await check(next)
+      await button(page, load(next).closeSettings.message).click()
+      await page.getByRole("dialog").waitFor({ state: "detached" })
+    }
+    assert.deepEqual(await page.evaluate(() => window.drawerSlides), [
+      ["open", -1],
+      ["closed", -1],
+      ["open", -1],
+      ["closed", 1],
+      ["open", 1],
+      ["closed", 1],
+      ["open", 1],
+      ["closed", -1],
+    ])
     await button(page, ar.openSettings.message).click()
     await check("ar")
     await button(
@@ -134,7 +173,7 @@ const assert = require("node:assert/strict")
     await check("")
     assert.deepEqual(errors, [])
     console.log(
-      "All overrides, keyboard navigation, open tabs, draft retention, RTL, reload and resets passed"
+      "All overrides, keyboard navigation, open tabs, draft retention, RTL drawer motion, reload and resets passed"
     )
   } finally {
     await ctx.close()

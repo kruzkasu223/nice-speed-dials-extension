@@ -177,13 +177,19 @@ async function recovery(page) {
   await page.getByText(/Couldn’t delete/).waitFor()
   await unchanged()
   await click("Keep folder")
+  const toast = page
+    .getByRole("status")
+    .and(page.locator('[data-slot="toast"]'))
   // Interrupt copy on the first, middle and final bookmark, then try again.
   for (const n of [2, 26, 51]) {
     await fault("create", n)
     await action("Work", "Duplicate")
-    await page.getByText(/Couldn’t duplicate/).waitFor()
+    await toast.filter({ hasText: /Couldn’t duplicate/ }).waitFor()
     await unchanged()
-    await click("Close")
+    const dismiss = toast.getByRole("button", { name: "Close", exact: true })
+    if (n === 2) await dismiss.press("Escape")
+    else await dismiss.click()
+    await toast.waitFor({ state: "hidden" })
   }
   // An independent bookmark manager can add an item to an in-progress copy.
   // It must survive even when the next write in our copy fails.
@@ -205,7 +211,7 @@ async function recovery(page) {
     }
   })
   await action("Work", "Duplicate")
-  await page.getByText(/Couldn’t duplicate/).waitFor()
+  await toast.filter({ hasText: /Couldn’t duplicate/ }).waitFor()
   check(
     await page.evaluate(() => {
       const folder = __fixture.tree.children.find(
@@ -231,12 +237,26 @@ async function recovery(page) {
   await fault("create", 26)
   await page.setViewportSize({ width: 320, height: 800 })
   await click("Undo")
-  const undoError = page.getByText(/Couldn’t restore/)
+  const undoError = toast.getByText(/Couldn’t restore/)
   await undoError.waitFor()
   check(
     await undoError.evaluate((el) => el.scrollWidth <= el.clientWidth),
     "undo error truncated"
   )
+  // An active toast must follow a language change without losing its action.
+  const ar = await (
+    await page.request.get(base + "_locales/ar/messages.json")
+  ).json()
+  await page.evaluate(() => __fixture.storage.set({ language: "ar" }))
+  await toast.getByRole("button", { name: ar.undo.message }).waitFor()
+  await toast.getByRole("button", { name: ar.close.message }).waitFor()
+  check(
+    (await toast.innerText()).includes(ar.undoError.message) &&
+      (await toast.evaluate((el) => el.scrollWidth <= el.clientWidth)),
+    "Arabic restore error missing or clipped"
+  )
+  await page.evaluate(() => __fixture.storage.remove("language"))
+  await undoError.waitFor()
   await page.setViewportSize(desktop)
   check(
     await page.evaluate(() => __fixture.tree.children.length === 2),
@@ -290,7 +310,7 @@ async function recovery(page) {
   for (const name of ["Repeat", "Bookmark 1"]) {
     await action(name, "Delete")
     await click("Delete speed dial")
-    await page.getByRole("status").filter({ hasText: name }).waitFor()
+    await toast.filter({ hasText: name }).waitFor()
   }
   await click("Undo")
   await page
