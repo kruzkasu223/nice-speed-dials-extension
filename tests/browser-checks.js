@@ -97,13 +97,22 @@ async function runChecks(page) {
     __fixture.storage.set({ toggleSettingsDrawer: true })
   )
   await page.getByRole("dialog", { name: "Settings", exact: true }).waitFor()
+  await page.getByRole("tab", { name: "Appearance" }).click()
   const waitForColors = (background, text) =>
     page.waitForFunction(
       ({ background, text }) => {
         const style = document.documentElement.style
         return (
           style.getPropertyValue("--app-background-color") === background &&
-          style.getPropertyValue("--app-text-color") === text
+          style.getPropertyValue("--app-text-color") === text &&
+          // Ark updates its editable fields after the theme variables change.
+          // Wait for that render before sending the next keystroke.
+          document
+            .querySelector('[aria-label="Text color hex code"]')
+            ?.value.toUpperCase() === text &&
+          document
+            .querySelector('[aria-label="Background color hex code"]')
+            ?.value.toUpperCase() === background
         )
       },
       { background, text }
@@ -121,6 +130,19 @@ async function runChecks(page) {
     exact: true,
   })
   const textHex = page.getByRole("textbox", { name: "Text color hex code" })
+  const enterTextColor = async (value) => {
+    // Ark schedules channel updates on animation frames after a reset or
+    // preset selection. Let those finish before editing the same input.
+    await textHex.click()
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+        )
+    )
+    await textHex.fill(value)
+    await textHex.press("Enter")
+  }
   const automaticLabels = page.getByText("Automatic", { exact: true })
   await waitForColors("#2C2124", "#EFCDD6")
   await darkMode.press("Space")
@@ -136,8 +158,7 @@ async function runChecks(page) {
   await page
     .getByRole("button", { name: "Original #4A2C36", exact: true })
     .click()
-  await textHex.fill("#4a2c36")
-  await textHex.press("Enter")
+  await enterTextColor("#4a2c36")
   check(
     (await automaticLabels.count()) === 2,
     "Choosing unchanged colors disabled Automatic"
@@ -177,8 +198,7 @@ async function runChecks(page) {
   await page.getByRole("button", { name: "Aqua #B1CCC7", exact: true }).click()
   await waitForColors("#172030", "#B1CCC7")
   await page.setViewportSize({ width: 1440, height: 900 })
-  await textHex.fill("#b1ccc7")
-  await textHex.press("Enter")
+  await enterTextColor("#b1ccc7")
   await darkMode.press("Space")
   await waitForColors("#DAE2F9", "#324B48")
   check(
@@ -198,8 +218,7 @@ async function runChecks(page) {
     .getByRole("button", { name: "Reset Text color to default" })
     .click()
   await waitForColors("#DAE2F9", "#3E4759")
-  await textHex.fill("#b1ccc7")
-  await textHex.press("Enter")
+  await enterTextColor("#b1ccc7")
   await waitForColors("#DAE2F9", "#B1CCC7")
   await darkMode.press("Space")
   await waitForColors("#172030", "#B1CCC7")
@@ -210,8 +229,7 @@ async function runChecks(page) {
     .getByRole("button", { name: "Original #F8E9ED", exact: true })
     .click()
   await waitForColors("#F8E9ED", "#B1CCC7")
-  await textHex.fill("#4a2c36")
-  await textHex.press("Enter")
+  await enterTextColor("#4a2c36")
   await waitForColors("#F8E9ED", "#4A2C36")
   check(
     (await automaticLabels.count()) === 2,
@@ -235,8 +253,7 @@ async function runChecks(page) {
   await page
     .getByRole("button", { name: "Original #2C2124", exact: true })
     .press("Enter")
-  await textHex.fill("#efcdd6")
-  await textHex.press("Enter")
+  await enterTextColor("#efcdd6")
   await darkMode.press("Space")
   await waitForColors("#F8E9ED", "#4A2C36")
   await page.evaluate(() =>
@@ -255,6 +272,7 @@ async function runChecks(page) {
     .click()
   await waitForColors("#2C2124", "#EFCDD6")
 
+  await page.getByRole("tab", { name: "General" }).click()
   await page
     .getByRole("checkbox", { name: "Open links in a new tab", exact: true })
     .press("Space")
