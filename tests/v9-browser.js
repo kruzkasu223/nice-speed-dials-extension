@@ -84,6 +84,25 @@ async function v9(page) {
   await page.locator("[data-monogram]").first().waitFor()
   await set({ responsiveGrid: true, gridColumns: 20 })
   await page.waitForFunction(() => document.documentElement.scrollWidth <= 900)
+  const toolbar = async (name) =>
+    Promise.all(
+      [name, "Open settings"].map(async (label) => {
+        const box = await button(label).boundingBox()
+        return [box.x, box.y]
+      })
+    )
+  const initial = JSON.stringify(await toolbar("Search speed dials"))
+  await click("Search speed dials")
+  await page.getByRole("combobox").waitFor()
+  check(
+    initial === JSON.stringify(await toolbar("Close")),
+    "search moved the toolbar"
+  )
+  await click("Close")
+  check(
+    initial === JSON.stringify(await toolbar("Search speed dials")),
+    "close moved the toolbar"
+  )
   await click("Open Work folder")
   await page.waitForFunction(() => scrollY === 0)
   await page.evaluate(() => scrollTo(0, 999))
