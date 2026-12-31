@@ -80,6 +80,55 @@ async function recovery(page) {
   await page.getByText(/Couldn’t delete/).waitFor()
   await unchanged()
   await click("Keep folder")
+  // Interrupt copy on the first, middle and final bookmark, then try again.
+  for (const n of [2, 26, 51]) {
+    await fault("create", n)
+    await action("Work", "Duplicate")
+    await page.getByText(/Couldn’t duplicate/).waitFor()
+    await unchanged()
+    await click("Close")
+  }
+  // An independent bookmark manager can add an item to an in-progress copy.
+  // It must survive even when the next write in our copy fails.
+  await page.evaluate(() => {
+    const api = __fixture.bookmarks
+    const create = api.create
+    let count = 0
+    api.create = async (data) => {
+      if (++count === 4) {
+        api.create = create
+        await create({
+          parentId: data.parentId,
+          title: "From another tab",
+          url: "https://external.example/",
+        })
+        throw Error("interrupted")
+      }
+      return create(data)
+    }
+  })
+  await action("Work", "Duplicate")
+  await page.getByText(/Couldn’t duplicate/).waitFor()
+  check(
+    await page.evaluate(() => {
+      const folder = __fixture.tree.children.find(
+        (n) => n.title === "Work (copy)"
+      )
+      return (
+        folder?.children.length === 1 &&
+        folder.children[0].title === "From another tab"
+      )
+    }),
+    "rollback lost an unrelated bookmark or left a partial copy"
+  )
+  await click("Close")
+  await page.evaluate(async () => {
+    const folder = __fixture.tree.children.find(
+      (n) => n.title === "Work (copy)"
+    )
+    await __fixture.bookmarks.removeTree(folder.id)
+  })
+  await unchanged()
   await action("Work", "Delete")
   await click("Delete folder")
   await fault("create", 26)
@@ -160,6 +209,6 @@ async function recovery(page) {
   return {
     elapsed,
     passed:
-      "Picker recovery, denied delete, partial restore, retry, double submit, duplicate override, successive deletions, timeout",
+      "Picker recovery, denied delete, partial copy and restore, retry, double submit, duplicate override, successive deletions, timeout",
   }
 }
