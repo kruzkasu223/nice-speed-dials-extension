@@ -5,6 +5,7 @@ import type { ColorPreference } from "~/utils/appearanceColors"
 
 // Default values for reset functionality
 export const DEFAULT_VALUES = {
+  responsiveGrid: false,
   dimming: 0,
   blur: 0,
   gridColumns: undefined,
@@ -24,6 +25,10 @@ export const DEFAULT_VALUES = {
   mainBackgroundImage: undefined,
 }
 
+export const responsiveGrid = storage.defineItem<boolean>(
+  "local:responsiveGrid",
+  { fallback: false }
+)
 export const dimming = storage.defineItem<number>("local:dimming", {
   fallback: 0,
 })
@@ -112,6 +117,7 @@ export const toggleSettingsDrawer = storage.defineItem<boolean>(
 // Reset all settings to defaults
 export const resetAllSettings = async () => {
   await Promise.all([
+    responsiveGrid.removeValue(),
     dimming.removeValue(),
     blur.removeValue(),
     gridColumns.setValue(DEFAULT_VALUES.gridColumns),
@@ -140,6 +146,8 @@ export const resetSetting = async (
 ) => {
   const defaultValue = DEFAULT_VALUES[settingName]
   switch (settingName) {
+    case "responsiveGrid":
+      return responsiveGrid.removeValue()
     case "dimming":
       return dimming.removeValue()
     case "blur":

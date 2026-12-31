@@ -11,6 +11,7 @@ import { Text } from "~/components/ui/text"
 import {
   isSettingDrawerOpen,
   setIsSettingDrawerOpen,
+  responsiveGrid,
   gridColumns,
   dialSize,
   dialRadius,
@@ -355,6 +356,12 @@ export const SettingsDrawer = () => {
                 <NumberInputIncrement />
               </NumberInputGroup>
             </NumberInput>
+            <Option
+              setting={responsiveGrid}
+              label="Fit columns to window"
+              info="Uses fewer columns when space is tight. Your chosen column count stays the maximum."
+              fallback={false}
+            />
             <Show when={layoutError()}>
               <Text role="alert" size="sm">
                 {layoutError()}
@@ -665,6 +672,25 @@ const SettingItemTitle = (props: {
         <Text size="sm">{props.subTitle}</Text>
       </Show>
     </>
+  )
+}
+
+function Option(props: {
+  setting: typeof responsiveGrid
+  label: string
+  info?: string
+  fallback: boolean
+}) {
+  const [checked] = createStoredSignal(props.setting, props.fallback)
+  return (
+    <div class="mt-4 flex items-center justify-between gap-2">
+      <SettingItemTitle title={props.label} info={props.info} />
+      <Switch
+        aria-label={props.label}
+        checked={checked()}
+        onCheckedChange={(e) => props.setting.setValue(e.checked)}
+      />
+    </div>
   )
 }
 

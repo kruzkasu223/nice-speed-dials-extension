@@ -22,6 +22,8 @@ async function v9(page) {
   await page.setViewportSize({ width: 900, height: 600 })
   await page.goto(base + "newtab.html")
   await wait("Open Work folder")
+  await set({ responsiveGrid: true, gridColumns: 20 })
+  await page.waitForFunction(() => document.documentElement.scrollWidth <= 900)
   await set({
     folderIcons: { folder: "Rocket" },
     folderLayouts: { folder: { columns: 4 } },
