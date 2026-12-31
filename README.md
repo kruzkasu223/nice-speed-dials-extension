@@ -59,7 +59,7 @@ By default, Nice Speed Dials uses this folder in your browser bookmarks:
 NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]
 ```
 
-Switch to another writable bookmark folder in **Settings → Home folder**.
+Switch to another writable bookmark folder in **Settings → General → Home folder**.
 Switching only changes the local selection. Your bookmarks stay where they
 are. The selected folder becomes the root for browsing, search and saving
 pages or links from the context menu. **Remember last opened folder** can
