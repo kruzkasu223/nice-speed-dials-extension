@@ -140,7 +140,7 @@ export const GridItem = (props: P) => {
         fallback={
           <button
             type="button"
-            class={gridItemActionClass}
+            class={gridItemActionClass + " scroll-mt-20"}
             onClick={() => props.openFolder(props.item)}
             aria-label={`Open ${props.item.title} folder`}
             title={props.showTitle ? undefined : props.item.title}
@@ -151,7 +151,7 @@ export const GridItem = (props: P) => {
       >
         {(url) => (
           <a
-            class={gridItemActionClass}
+            class={gridItemActionClass + " scroll-mt-20"}
             href={url()}
             draggable={false}
             target={target()}

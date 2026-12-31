@@ -11,7 +11,7 @@ export const FolderBreadcrumb = () => {
         class="min-w-0 max-w-full rounded-full border border-(--app-contrast-color)/10 bg-(--app-contrast-color)/4 p-0.75 backdrop-blur-md"
         aria-label="Folder path"
       >
-        <ol class="m-0 flex min-w-0 list-none flex-wrap items-center p-0">
+        <ol class="m-0 flex min-w-0 list-none flex-wrap items-center p-0 max-h-[25vh] overflow-y-auto">
           <For each={folderPath()}>
             {(folder, index) => {
               const isHome = () => index() === 0
