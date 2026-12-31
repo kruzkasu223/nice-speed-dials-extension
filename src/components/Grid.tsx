@@ -1,3 +1,4 @@
+import { fitColumns } from "~/utils/dialView"
 import { FolderOpenIcon, PlusIcon, SettingsIcon } from "lucide-solid"
 // @ts-expect-error ts(2307)
 import { dndzone } from "solid-dnd-directive"
@@ -22,6 +23,7 @@ import {
   setIsSettingDrawerOpen,
   isSpeedDialsLoaded,
   folderPath,
+  responsiveGrid,
   gridColumns,
   currentFolder,
   getFolderColumns,
@@ -110,17 +112,28 @@ export const Grid = () => {
     })
   )
 
+  const [fit] = createStoredSignal(responsiveGrid, false)
+  const [width, setWidth] = createSignal(document.documentElement.clientWidth)
+  const observer = new ResizeObserver(() =>
+    setWidth(document.documentElement.clientWidth)
+  )
+  observer.observe(document.documentElement)
+  onCleanup(() => observer.disconnect())
+
   // Folders use automatic sizing unless they have their own override.
   const gridDimensions = createMemo(() => {
     const customColumns =
       folderPath().length > 1
         ? getFolderColumns(currentFolder()?.id ?? "")
         : currentGridColumns()
-    const { gridHeight: height, gridWidth: width } = getGridDimensions(
+    const { gridWidth: preferred } = getGridDimensions(
       speedDials.length,
       customColumns
     )
-    return { height, width }
+    const columns = fit()
+      ? fitColumns(preferred, currentDialSize(), width())
+      : preferred
+    return { height: Math.ceil(speedDials.length / columns), width: columns }
   })
 
   // Apply dial size and radius to CSS variables
