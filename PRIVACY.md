@@ -21,8 +21,10 @@ Undo briefly holds the latest deleted item and its contents in tab memory.
 
 The extension stores your display settings, including your light or dark mode
 and background and text color choices, in local extension storage. Custom folder
-icons and uploaded background images are stored locally as well. Nice Speed
-Dials does not send that information to a Nice Speed Dials server.
+icons and uploaded background images are stored locally as well. The new tab
+keeps a local copy of your current colors, wallpaper and image effects so it
+can show them while settings load. Nice Speed Dials does not send that
+information to a Nice Speed Dials server.
 
 ## Website icons
 

@@ -16,7 +16,7 @@ export const createStoredSignal = <T>(item: StoredItem<T>, fallback: T) => {
     changed = true
     update(value)
   })
-  void item
+  const ready = item
     .getValue()
     .then((value) => {
       if (active && !changed) update(value)
@@ -26,5 +26,5 @@ export const createStoredSignal = <T>(item: StoredItem<T>, fallback: T) => {
     active = false
     unwatch()
   })
-  return signal
+  return [...signal, ready] as const
 }
