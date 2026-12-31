@@ -39,7 +39,7 @@ export function Toaster(props: {
               aria-hidden={!toast().visible}
               data-slot="toast"
               class={cn(
-                "relative z-(--z-index) flex w-full items-start justify-between gap-1.5 rounded-lg border bg-popover px-3.5 py-3 text-sm text-card-foreground shadow-lg/5 select-none",
+                "relative z-(--z-index) flex w-full items-start justify-between gap-1.5 rounded-xl border bg-popover px-3.5 py-3 text-sm text-card-foreground shadow-lg/5 select-none",
                 item().action && "@max-[20rem]:flex-col",
                 "translate-x-(--x) translate-y-(--y) scale-(--scale) opacity-(--opacity)",
                 "transition-[translate,scale,opacity] duration-250 ease-[cubic-bezier(0.21,1.02,0.73,1)]",
