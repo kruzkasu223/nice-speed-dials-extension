@@ -1,6 +1,7 @@
 import { createEffect, createMemo } from "solid-js"
 import {
   darkMode,
+  dimming,
   DEFAULT_VALUES,
   mainBackgroundColor,
   mainBackgroundImage,
@@ -32,6 +33,7 @@ export const useNewTabAppearance = (isDarkMode = useDarkMode()) => {
     mainBackgroundImage,
     DEFAULT_VALUES.mainBackgroundImage
   )
+  const [dim] = createStoredSignal(dimming, 0)
   const mode = () => (isDarkMode() ? "dark" : "light")
   const automaticBackgroundColor = () => defaultColors[mode()].background
   const backgroundColor = () =>
@@ -50,6 +52,7 @@ export const useNewTabAppearance = (isDarkMode = useDarkMode()) => {
     automaticTextColor()
 
   return {
+    dim,
     isDarkMode,
     mode,
     textMode,
@@ -90,6 +93,10 @@ export const useAppTheme = (options: AppThemeOptions = {}) => {
     root.style.setProperty(
       "--app-background-image",
       image ? `url(${image})` : "none"
+    )
+    root.style.setProperty(
+      "--wallpaper-dim",
+      String(1 - (appearance?.dim() ?? 0) / 100)
     )
     root.style.setProperty("--app-background-size", image ? "cover" : "auto")
     root.style.setProperty(

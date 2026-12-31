@@ -12,6 +12,8 @@ async function v9(page) {
   const click = async (name) => button(name).click()
   const set = (values) =>
     page.evaluate((data) => __fixture.storage.set(data), values)
+  const settings = () => click("Open settings")
+  const close = () => click("Close settings")
   const action = async (name, op) => {
     await click("Actions for " + name)
     await page.getByRole("menuitem", { name: op, exact: true }).click()
@@ -39,5 +41,18 @@ async function v9(page) {
     }),
     "missing metadata on duplicate"
   )
+  await set({
+    mainBackgroundImage:
+      "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%3E%3C/svg%3E",
+    dimming: 35,
+  })
+  await settings()
+  const slider = page.getByRole("slider", { name: "Dim background" })
+  await slider.waitFor()
+  await page.waitForFunction(() => {
+    const layer = document.querySelector("#root > div > div[aria-hidden] > div")
+    return layer && getComputedStyle(layer).filter.includes("brightness(0.65)")
+  })
+  await close()
   check(!errors.length, errors.join("\n"))
 }

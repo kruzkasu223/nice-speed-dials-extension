@@ -5,6 +5,7 @@ import type { ColorPreference } from "~/utils/appearanceColors"
 
 // Default values for reset functionality
 export const DEFAULT_VALUES = {
+  dimming: 0,
   gridColumns: undefined,
   dialSize: 112,
   dialRadius: "lg",
@@ -21,6 +22,10 @@ export const DEFAULT_VALUES = {
   mainTextColor: null,
   mainBackgroundImage: undefined,
 }
+
+export const dimming = storage.defineItem<number>("local:dimming", {
+  fallback: 0,
+})
 
 // Define storage items for all settings
 export const gridColumns = storage.defineItem<number | undefined>(
@@ -105,6 +110,7 @@ export const toggleSettingsDrawer = storage.defineItem<boolean>(
 // Reset all settings to defaults
 export const resetAllSettings = async () => {
   await Promise.all([
+    dimming.removeValue(),
     gridColumns.setValue(DEFAULT_VALUES.gridColumns),
     resetFolderLayouts(),
     dialSize.setValue(DEFAULT_VALUES.dialSize),
@@ -131,6 +137,8 @@ export const resetSetting = async (
 ) => {
   const defaultValue = DEFAULT_VALUES[settingName]
   switch (settingName) {
+    case "dimming":
+      return dimming.removeValue()
     case "gridColumns":
       await gridColumns.setValue(defaultValue as number)
       break
