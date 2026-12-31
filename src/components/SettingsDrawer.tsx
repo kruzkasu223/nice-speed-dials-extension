@@ -22,6 +22,7 @@ import {
   rememberLastFolder,
   disableDragAndDrop,
   darkMode,
+  dimming,
   mainBackgroundColor,
   mainBackgroundImage,
   mainTextColor,
@@ -160,6 +161,7 @@ export const SettingsDrawer = () => {
     appearance.setBackgroundImage(undefined)
     await Promise.all([
       resetSetting("mainBackgroundColor"),
+      resetSetting("dimming"),
       resetSetting("mainBackgroundImage"),
     ])
   }
@@ -262,6 +264,15 @@ export const SettingsDrawer = () => {
                 await mainBackgroundImage.setValue(undefined)
               }}
             />
+            <Show when={appearance.backgroundImage()}>
+              <ImageSlider
+                setting={dimming}
+                label="Dim background"
+                max={100}
+                suffix="%"
+                value={appearance.dim()}
+              />
+            </Show>
             {/* TODO: input field for gradients, or add a tabs for all the options [color, image, gradient, etc] */}
           </div>
 
@@ -645,5 +656,38 @@ const SettingItemTitle = (props: {
         <Text size="sm">{props.subTitle}</Text>
       </Show>
     </>
+  )
+}
+
+function ImageSlider(props: {
+  setting: typeof dimming
+  label: string
+  max: number
+  suffix: string
+  value: number
+}) {
+  return (
+    <div class="mt-4">
+      <div class="flex items-center justify-between">
+        <SettingItemTitle
+          title={props.label}
+          showReset
+          onReset={() => void props.setting.removeValue()}
+        />
+        <span class="text-sm tabular-nums">
+          {props.value}
+          {props.suffix}
+        </span>
+      </div>
+      <Slider
+        aria-label={[props.label]}
+        class="mt-2"
+        min={0}
+        max={props.max}
+        step={1}
+        value={[props.value]}
+        onValueChange={(e) => void props.setting.setValue(e.value[0] ?? 0)}
+      />
+    </div>
   )
 }
