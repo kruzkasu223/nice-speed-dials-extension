@@ -7,7 +7,7 @@ import vm from "node:vm"
 
 const worker = ".output/chrome-mv3/background.js"
 test(
-  "right-click saves distinguish links from pages and open duplicates for review",
+  "right-click saves distinguish links from pages and open duplicate or failed saves for review",
   { skip: !existsSync(worker) },
   async () => {
     const events = {},
@@ -69,5 +69,13 @@ test(
     assert.equal(saved.length, 2)
     assert.equal(Object.values(drafts)[0].duplicate, true)
     assert.ok(!tabs[0].url.includes("target.example"))
+    chrome.bookmarks.create = async () => {
+      throw new Error("intentional save failure")
+    }
+    await events.click({ ...link, linkUrl: "https://other.example/" }, page)
+    assert.equal(saved.length, 2)
+    assert.equal(Object.values(drafts)[1].duplicate, false)
+    assert.equal(Object.values(drafts)[1].url, "https://other.example/")
+    assert.ok(!tabs[1].url.includes("other.example"))
   }
 )

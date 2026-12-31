@@ -114,6 +114,8 @@ const openModal = (type: ModalTypes, data?: BookmarkDataType) => {
   )
 }
 
+const [saving, setSaving] = createSignal(false)
+const [saveError, setSaveError] = createSignal("")
 const duplicateUrl = createMemo(() => {
   const url = normalizeUrl(modalData()?.url ?? "")
   const root = folderTree()
@@ -121,6 +123,7 @@ const duplicateUrl = createMemo(() => {
 })
 
 const closeModal = () => {
+  setSaveError("")
   setIsModalOpen(false)
   setModalData()
 }
@@ -168,13 +171,18 @@ if (/^save-[0-9a-f-]{36}$/.test(pendingKey)) {
           parentId: folderTree()?.id,
           kind: "bookmark",
         })
+        if (!draft.duplicate)
+          setSaveError(
+            "Couldn’t save your changes. Check the folder and try again."
+          )
         await browser.storage.session.remove(pendingKey)
       })
       .catch(console.error)
   })
 }
 
-const handleModalOnSubmit = () => {
+const handleModalOnSubmit = async () => {
+  if (saving()) return
   const type = modalType()?.type
   if (type && isValid(type, modalData())) {
     const data = modalData()
@@ -182,19 +190,30 @@ const handleModalOnSubmit = () => {
       ? { ...data, url: normalizeUrl(data.url) ?? data.url }
       : data
 
-    if (type === "DELETE") {
-      deleteSpeedDial(values)
-    } else if (type === "EDIT") {
-      editSpeedDial(values)
-    } else if (type === "ADD") {
-      addNewSpeedDial(values)
+    if (!values) return
+    setSaving(true)
+    setSaveError("")
+    try {
+      if (type === "DELETE") await deleteSpeedDial(values)
+      else if (type === "EDIT") await editSpeedDial(values)
+      else await addNewSpeedDial(values)
+      if (modalData() === data) closeModal()
+    } catch {
+      if (modalData() === data)
+        setSaveError(
+          type === "DELETE"
+            ? "Couldn’t delete this item. Try again."
+            : "Couldn’t save your changes. Check the folder and try again."
+        )
+    } finally {
+      setSaving(false)
     }
   }
-
-  closeModal()
 }
 
 export {
+  saving,
+  saveError,
   duplicateUrl,
   modalType,
   modalData,

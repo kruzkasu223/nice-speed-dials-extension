@@ -19,20 +19,16 @@ export const getFolderIcon = (folderId: string) =>
   folderIcons()[folderId] ?? DEFAULT_FOLDER_ICON
 
 export const setFolderIcon = async (folderId: string, iconName?: string) => {
-  try {
-    const nextIcons = { ...(await folderIconsStorage.getValue()) }
+  const nextIcons = { ...(await folderIconsStorage.getValue()) }
 
-    if (!iconName || iconName === DEFAULT_FOLDER_ICON) {
-      delete nextIcons[folderId]
-    } else {
-      nextIcons[folderId] = iconName
-    }
-
-    setFolderIcons(nextIcons)
-    await folderIconsStorage.setValue(nextIcons)
-  } catch (error) {
-    console.error("Unable to save folder icon", error)
+  if (!iconName || iconName === DEFAULT_FOLDER_ICON) {
+    delete nextIcons[folderId]
+  } else {
+    nextIcons[folderId] = iconName
   }
+
+  await folderIconsStorage.setValue(nextIcons)
+  setFolderIcons(nextIcons)
 }
 
 export const removeFolderIcons = async (folderIds: string[]) => {

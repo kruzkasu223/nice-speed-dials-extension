@@ -12,7 +12,7 @@ When you choose **Add to Speed Dials** from the right-click menu, the extension
 uses temporary access to the current tab to save its title and address.
 The link menu uses the clicked link's address instead.
 
-When a right-click save needs duplicate confirmation, the
+When a right-click save needs duplicate confirmation or a retry, the
 extension temporarily holds the title and address in browser session
 storage until the editor retrieves them or the browser session ends.
 

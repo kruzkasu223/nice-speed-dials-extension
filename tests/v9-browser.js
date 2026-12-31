@@ -18,6 +18,8 @@ async function v9(page) {
     await click("Actions for " + name)
     await page.getByRole("menuitem", { name: op, exact: true }).click()
   }
+  const link = (name) =>
+    page.getByRole("link", { name: "Open " + name, exact: true })
   const title = page.locator('input[name="title"]')
   const address = page.locator('input[name="url"]')
   page.setDefaultTimeout(4500)
@@ -38,8 +40,19 @@ async function v9(page) {
   await address.fill("example.com/1")
   await wait("Add anyway")
   await address.fill("example.org/new")
-  await wait("Add speed dial")
-  await click("Cancel")
+  await page.evaluate(() => {
+    const b = __fixture.bookmarks
+    const create = b.create
+    b.create = async (data) => {
+      b.create = create
+      throw new Error("intentional")
+    }
+  })
+  await click("Add speed dial")
+  await page.getByText(/Couldn’t save/).waitFor()
+  check((await title.inputValue()) === "New", "lost data")
+  await click("Add speed dial")
+  await link("New").waitFor()
   await set({
     folderIcons: { folder: "Rocket" },
     folderLayouts: { folder: { columns: 4 } },

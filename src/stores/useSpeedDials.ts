@@ -239,50 +239,38 @@ const removeBookmarkEventListeners = () => {
   bookmarkRefresh.dispose()
 }
 
-const addNewSpeedDial = async (values?: SpeedDialValues, parentId?: string) => {
-  const title = values?.title?.trim()
-  const url = values?.url
-  const icon = values?.icon
-  if (!title) return
-
-  const root = await getDefaultSpeedDialsFolder()
-  const destinationId =
-    values?.parentId ?? parentId ?? currentFolder()?.id ?? root.id
-
-  try {
-    const created = await browser.bookmarks.create({
-      parentId: destinationId,
-      title,
-      ...(url ? { url } : {}),
-    })
-
-    if (!url) await setFolderIcon(created.id, icon)
-  } catch (error) {
-    // notify().error({ title: 'Error!!', description: error.message })
-    console.error("Unable to create speed dial", error)
+const addNewSpeedDial = async (values: SpeedDialValues) => {
+  const root = defaultSpeedDialsFolder()
+  if (!root) throw new Error("Missing speed dials folder")
+  const parentId = values.parentId ?? currentFolder()?.id ?? root.id
+  await checkDestination(parentId, root)
+  const created = await browser.bookmarks.create({
+    parentId,
+    title: values.title!.trim(),
+    ...(values.url ? { url: values.url } : {}),
+  })
+  if (!values.url && values.icon && values.icon !== DEFAULT_FOLDER_ICON) {
+    // Never prompt the user to retry a successful bookmark creation.
+    await setFolderIcon(created.id, values.icon).catch(() =>
+      setNotice("Bookmarks saved. Some folder settings couldn’t be saved.")
+    )
   }
 }
 
-const editSpeedDial = async (values?: SpeedDialValues) => {
-  const title = values?.title?.trim()
-  const id = values?.id
-  const url = values?.url
-  const icon = values?.icon
-  if (!id || !title) return
-
-  try {
-    const [current] = await browser.bookmarks.get(id)
-    await browser.bookmarks.update(id, { title, ...(url ? { url } : {}) })
-
-    if (values?.parentId && current?.parentId !== values.parentId) {
-      await browser.bookmarks.move(id, { parentId: values.parentId })
-    }
-
-    if (!url) await setFolderIcon(id, icon)
-  } catch (error) {
-    // notify().error({ title: 'Error!!', description: error.message })
-    console.error("Unable to edit speed dial", error)
-  }
+const editSpeedDial = async (values: SpeedDialValues) => {
+  const root = defaultSpeedDialsFolder()
+  if (!root) throw new Error("Missing speed dials folder")
+  const current = await checkedItem(values.id!, root)
+  const destination = values.parentId
+  const moving = destination && current.parentId !== destination
+  if (moving) await checkDestination(destination, root)
+  await browser.bookmarks.update(current.id, {
+    title: values.title!.trim(),
+    ...(values.url ? { url: values.url } : {}),
+  })
+  if (moving)
+    await browser.bookmarks.move(current.id, { parentId: destination })
+  if (!values.url) await setFolderIcon(current.id, values.icon)
 }
 
 const getFolderIds = (node?: BookmarkDataType): string[] => {
@@ -293,28 +281,19 @@ const getFolderIds = (node?: BookmarkDataType): string[] => {
   ]
 }
 
-const deleteSpeedDial = async (values?: SpeedDialValues) => {
-  const id = values?.id
-  const url = values?.url
-  if (!id) return
-
-  try {
-    const folderIds = url
-      ? []
-      : getFolderIds((await browser.bookmarks.getSubTree(id))[0])
-
-    if (url) {
-      await browser.bookmarks.remove(id)
-    } else {
-      await browser.bookmarks.removeTree(id)
-      await Promise.all([
-        removeFolderIcons(folderIds),
-        removeFolderLayouts(folderIds),
-      ])
-    }
-  } catch (error) {
-    // notify().error({ title: 'Error!!', description: error.message })
-    console.error("Unable to delete speed dial", error)
+const deleteSpeedDial = async (values: SpeedDialValues) => {
+  const root = defaultSpeedDialsFolder()
+  if (!root) throw new Error("Missing speed dials folder")
+  const item = await checkedItem(values.id!, root)
+  if (item.url) {
+    await browser.bookmarks.remove(item.id)
+  } else {
+    const ids = getFolderIds((await browser.bookmarks.getSubTree(item.id))[0])
+    await browser.bookmarks.removeTree(item.id)
+    await Promise.all([removeFolderIcons(ids), removeFolderLayouts(ids)]).catch(
+      () =>
+        setNotice("Bookmarks saved. Some folder settings couldn’t be saved.")
+    )
   }
 }
 
