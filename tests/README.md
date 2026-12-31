@@ -1,11 +1,13 @@
-# Performance regression checks
+# Browser and performance regression checks
 
 For the detailed audit, explanations of each fix, and a workflow to reuse in
 other projects, read [the performance guide](./PERFORMANCE.md).
 
-Run the focused unit tests with Node.js 22.18+:
+Build first so the context-menu test runs against the compiled service worker.
+The test runner requires Node.js 22.18 or newer.
 
 ```sh
+npm run build
 npm test
 npm run typecheck
 ```
@@ -20,7 +22,6 @@ release-notes checks verify that the page opens without contacting YouTube and
 that **Watch on YouTube** opens the selected video in a new tab.
 
 ```sh
-npm run build
 python3 -m http.server 4173 --bind 127.0.0.1 --directory .output/chrome-mv3
 ```
 
@@ -28,15 +29,25 @@ In another terminal, from the project root:
 
 ```sh
 mkdir -p output/playwright
-npx --yes --package @playwright/cli playwright-cli -s=nsdeperf open about:blank
-npx --yes --package @playwright/cli playwright-cli -s=nsdeperf run-code --filename tests/browser-checks.js
-npx --yes --package @playwright/cli playwright-cli -s=nsdeperf close
+for suite in browser-checks v9-browser recovery-browser drag-browser; do
+  npx --yes --package @playwright/cli playwright-cli -s="$suite" open about:blank
+  npx --yes --package @playwright/cli playwright-cli -s="$suite" run-code --filename "tests/$suite.js"
+  npx --yes --package @playwright/cli playwright-cli -s="$suite" close
+done
 ```
 
-Screenshots are saved under `output/playwright/`. The HTTP fixture cannot serve
-Chrome's internal favicon endpoint, so blocked favicon resource errors are
-expected; JavaScript exceptions fail the checks. A real installed-extension
-smoke test is still needed to validate native browser API behavior and favicons.
+Each suite needs a fresh session because its startup script seeds its own
+bookmark tree. Check for a Result in each run. The HTTP fixture cannot serve
+Chrome's internal favicon endpoint. Expect failed icon requests and errors from
+the deliberate missing-folder cases. Screenshots go to `output/playwright/`.
+
+- The v9 suite covers keyboard conflicts, search, source switching, missing and
+  protected folders, failed writes, undo, folder layouts and wallpaper effects.
+- The recovery suite injects failures while choosing a folder, deleting, copying
+  and restoring. It tests an unrelated bookmark added during a failed copy,
+  retries, double submits, duplicate confirmation and successive deletes. Allow
+  the full 15 seconds for the real undo timeout.
+- The drag suite uses pointer input for moving, reordering and the drag lock.
 
 ## Installed-extension tests
 
