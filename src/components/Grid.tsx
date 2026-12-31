@@ -20,6 +20,7 @@ import {
   Suspense,
 } from "solid-js"
 import {
+  navigateToParentFolder,
   duplicateSpeedDial,
   openFolder,
   openModal,
@@ -163,10 +164,40 @@ export const Grid = () => {
       document.querySelector("[role=menu][data-state=open]")
     )
       return
-    if (event.key === "Escape" && searching()) closeSearch()
-    else if (event.key === "/" && searchEnabled() && !searching())
-      setSearching(true)
-    else return
+    if (event.key === "Escape") {
+      if (searching()) closeSearch()
+      else if (folderPath().length > 1) void navigateToParentFolder()
+      else return
+    } else if (searching()) return
+    else if (event.key === "/" && searchEnabled()) setSearching(true)
+    else if (
+      (event.key.toLowerCase() === "a" ||
+        (event.code === "KeyA" && !/^[a-z]$/i.test(event.key))) &&
+      !event.repeat
+    )
+      openModal("ADD")
+    else {
+      const dir = document.dir === "rtl" ? -1 : 1
+      const delta: Record<string, number> = {
+        ArrowDown: gridDimensions().width,
+        ArrowUp: -gridDimensions().width,
+        ArrowRight: dir,
+        ArrowLeft: -dir,
+      }
+      const step = delta[event.key]
+      if (!step) return
+      const cells = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-dial-action]")
+      )
+      if (!cells.length) return
+      const index = cells.findIndex((cell) => cell.parentElement?.contains(el))
+      const next =
+        cells[
+          index < 0 ? 0 : Math.max(0, Math.min(cells.length - 1, index + step))
+        ]
+      next?.focus({ preventScroll: true })
+      next?.scrollIntoView({ block: "nearest", inline: "nearest" })
+    }
     event.preventDefault()
   }
   window.addEventListener("keydown", keyDown)

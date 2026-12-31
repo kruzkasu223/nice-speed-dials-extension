@@ -47,8 +47,9 @@ bookmark sync is enabled.
 ## Finding and organizing dials
 
 Press Tab to move focus from the address bar to the page. Use **/** to search
-your Home folder and its descendants by title or URL. Turning off quick search
-also disables its shortcut.
+your Home folder and its descendants by title or URL, **A** to add, the arrow
+keys to navigate, **Enter** to open and **Esc** to close search or go up a
+folder. Turning off quick search also disables its shortcut.
 
 ## Bookmarks and privacy
 

@@ -29,12 +29,53 @@ async function v9(page) {
   await wait("Open Work folder")
   await set({ responsiveGrid: true, gridColumns: 20 })
   await page.waitForFunction(() => document.documentElement.scrollWidth <= 900)
+  await click("Open Work folder")
+  await page.waitForFunction(() => scrollY === 0)
+  await page.evaluate(() => scrollTo(0, 999))
+  check((await button("Home").boundingBox()).y >= 0, "lost breadcrumb")
+  await key("Escape")
+  await wait("Open Work folder")
   await set({ foldersFirst: true })
   await page.waitForFunction(
     () =>
       document
-        .querySelector('[style*="--grid-width"] [aria-label^="Open "]')
+        .querySelector("[data-dial-action]")
         .getAttribute("aria-label") === "Open Work folder"
+  )
+  await button("Open Work folder").focus()
+  await key("ArrowRight")
+  check(
+    await link("Bookmark 0").evaluate((el) => document.activeElement === el),
+    "arrows"
+  )
+  // Ctrl/Command+A, Alt+Left, IME input and editable content belong to the browser.
+  check(
+    await page.evaluate(() => {
+      const press = (target, init) =>
+        target.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            bubbles: true,
+            cancelable: true,
+            ...init,
+          })
+        )
+      const editable = document.createElement("div")
+      editable.contentEditable = "true"
+      document.body.append(editable)
+      const ignored =
+        press(editable, { key: "/" }) &&
+        [
+          { key: "a", ctrlKey: true },
+          { key: "a", metaKey: true },
+          { key: "a", shiftKey: true },
+          { key: "ArrowLeft", altKey: true },
+          { key: "/", ctrlKey: true },
+          { key: "a", isComposing: true },
+        ].every((init) => press(document.activeElement, init))
+      editable.remove()
+      return ignored
+    }),
+    "intercepted browser shortcut or typing"
   )
   await page.evaluate(() =>
     document.body.dispatchEvent(
@@ -61,12 +102,12 @@ async function v9(page) {
   await search.fill("work")
   await key("Enter")
   await wait("Home")
-  await click("Home")
+  await key("Escape")
   await wait("Open Work folder")
   await set({ showSearch: false })
   await key("/")
   check(!(await search.count()), "search disabled")
-  await click("Add a speed dial or folder")
+  await key("a")
   await title.fill("New")
   await address.fill("example.com/1")
   await wait("Add anyway")
