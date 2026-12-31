@@ -251,6 +251,17 @@ async function v9(page) {
   await page.getByRole("spinbutton").waitFor()
   await tab("Layout").press("End")
   await page.getByRole("tabpanel", { name: "About" }).waitFor()
+  await page.evaluate(() => {
+    window.openedTabs = []
+    browser.tabs.create = async ({ url }) => openedTabs.push(url)
+  })
+  await click("Support development")
+  check(
+    await page.evaluate(
+      () => openedTabs[0] === "https://buymeacoffee.com/nsde"
+    ),
+    "Support did not open directly"
+  )
   await tab("About").press("ArrowUp")
   await page.getByText("Esc", { exact: true }).waitFor()
   await tab("Shortcuts").press("Home")

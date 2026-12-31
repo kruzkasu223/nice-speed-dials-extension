@@ -15,7 +15,12 @@
     "message": "概要"
   },
   "whatsNew": {
-    "message": "最新情報"
+    "message": "バージョン $value$ の新機能",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "自動"
@@ -135,7 +140,7 @@
     "message": "新しいタブの表示や動作を変更できます。"
   },
   "aboutHint": {
-    "message": "更新内容の確認、レビューの投稿、開発の支援ができます。"
+    "message": "レビューで Nice Speed Dials をもっと多くの人に広めるお手伝いをお願いします。普段の使い方をひとこと書いていただくと、使ってみようか迷っている方の参考になります。"
   },
   "review": {
     "message": "レビューを書く"
@@ -143,20 +148,8 @@
   "support": {
     "message": "開発を支援する"
   },
-  "supportTitle": {
-    "message": "開発を支援する · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "皆様のご支援が個人開発の力になります。"
-  },
-  "supportBody": {
-    "message": "Nice Speed Dials がお役に立っていれば、今後の改善に向けてご支援いただけると幸いです。"
-  },
-  "later": {
-    "message": "後で"
-  },
-  "supportProject": {
-    "message": "開発を支援する"
+    "message": "Nice Speed Dials で時間を節約できたら、コーヒー1杯分のご支援をいただけるとうれしいです。いただいたご支援は、不具合の修正や新機能の開発に役立ちます。"
   },
   "releaseNotes": {
     "message": "リリースノート"

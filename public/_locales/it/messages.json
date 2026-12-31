@@ -15,7 +15,12 @@
     "message": "Informazioni"
   },
   "whatsNew": {
-    "message": "Novità"
+    "message": "Novità della versione $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "Automatico"
@@ -135,7 +140,7 @@
     "message": "Personalizza la pagina Nuova scheda."
   },
   "aboutHint": {
-    "message": "Scopri le novità, lascia un commento o sostieni il progetto."
+    "message": "Aiuta Nice Speed Dials a crescere lasciando una recensione. Bastano poche parole su come usi l’estensione per aiutare gli altri a capire se fa per loro."
   },
   "review": {
     "message": "Lascia una recensione"
@@ -143,20 +148,8 @@
   "support": {
     "message": "Sostieni lo sviluppo"
   },
-  "supportTitle": {
-    "message": "Sostieni lo sviluppo · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "Il tuo contributo aiuta questo progetto indipendente."
-  },
-  "supportBody": {
-    "message": "Se apprezzi Nice Speed Dials, puoi contribuire ai prossimi aggiornamenti."
-  },
-  "later": {
-    "message": "Più tardi"
-  },
-  "supportProject": {
-    "message": "Sostieni lo sviluppo"
+    "message": "Se Nice Speed Dials ti fa risparmiare tempo, puoi offrirmi un caffè. Il tuo sostegno mi permette di dedicare tempo alla correzione dei bug e allo sviluppo di nuove funzioni."
   },
   "releaseNotes": {
     "message": "Note di rilascio"

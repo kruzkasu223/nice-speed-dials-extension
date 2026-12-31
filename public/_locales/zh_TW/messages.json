@@ -15,7 +15,12 @@
     "message": "關於"
   },
   "whatsNew": {
-    "message": "最新功能"
+    "message": "第 $value$ 版的新功能",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "自動"
@@ -135,7 +140,7 @@
     "message": "自訂新分頁的外觀和操作方式。"
   },
   "aboutHint": {
-    "message": "查看新功能、提供意見或支持後續開發。"
+    "message": "留下評論，讓更多人認識 Nice Speed Dials。簡單分享你平常怎麼使用這個擴充功能，就能幫助其他人判斷它是否適合自己。"
   },
   "review": {
     "message": "撰寫評論"
@@ -143,20 +148,8 @@
   "support": {
     "message": "贊助開發"
   },
-  "supportTitle": {
-    "message": "支持 Nice Speed Dials 持續開發"
-  },
   "supportHint": {
-    "message": "一點小額贊助，就能幫助這個獨立開發的專案持續改進。"
-  },
-  "supportBody": {
-    "message": "如果 Nice Speed Dials 讓你的新分頁更簡潔、操作更快速，歡迎贊助開發。每一筆贊助都會用於後續更新和功能改進。"
-  },
-  "later": {
-    "message": "稍後再說"
-  },
-  "supportProject": {
-    "message": "贊助這個專案"
+    "message": "如果 Nice Speed Dials 幫你省下了時間，可以請我喝杯咖啡。有了你的支持，我就能挪出更多時間修正問題、開發新功能。"
   },
   "releaseNotes": {
     "message": "版本資訊"

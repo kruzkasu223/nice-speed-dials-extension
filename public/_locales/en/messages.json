@@ -15,7 +15,12 @@
     "message": "About"
   },
   "whatsNew": {
-    "message": "What's new"
+    "message": "What’s new in v$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "Automatic"
@@ -135,7 +140,7 @@
     "message": "Choose how your new tab looks and works."
   },
   "aboutHint": {
-    "message": "See what changed, share feedback, or support future updates."
+    "message": "Help Nice Speed Dials grow by leaving a review. A few words about how you use it can help others decide if it’s right for them."
   },
   "review": {
     "message": "Leave a review"
@@ -143,20 +148,8 @@
   "support": {
     "message": "Support development"
   },
-  "supportTitle": {
-    "message": "Keep Nice Speed Dials moving"
-  },
   "supportHint": {
-    "message": "A small contribution gives this independent project more room to improve."
-  },
-  "supportBody": {
-    "message": "If Nice Speed Dials makes your new tab a little calmer or faster, supporting its development is a lovely way to help. Every contribution goes toward future updates and polish."
-  },
-  "later": {
-    "message": "Maybe later"
-  },
-  "supportProject": {
-    "message": "Support the project"
+    "message": "If Nice Speed Dials saves you time, you can buy me a coffee. Your support helps me fix bugs and build new features."
   },
   "releaseNotes": {
     "message": "Release notes"

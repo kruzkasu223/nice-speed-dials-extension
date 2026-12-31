@@ -15,7 +15,12 @@
     "message": "Over"
   },
   "whatsNew": {
-    "message": "Wat is er nieuw"
+    "message": "Wat is er nieuw in versie $value$?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "Auto"
@@ -135,7 +140,7 @@
     "message": "Pas je nieuwe tabblad aan."
   },
   "aboutHint": {
-    "message": "Bekijk wat er nieuw is, geef feedback of steun het project."
+    "message": "Help Nice Speed Dials groeien met een review. Een paar woorden over hoe je de extensie gebruikt, helpen anderen te bepalen of die ook bij hen past."
   },
   "review": {
     "message": "Review schrijven"
@@ -143,20 +148,8 @@
   "support": {
     "message": "Ontwikkeling steunen"
   },
-  "supportTitle": {
-    "message": "Ontwikkeling steunen · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "Je bijdrage helpt dit onafhankelijke project."
-  },
-  "supportBody": {
-    "message": "Gebruik je Nice Speed Dials graag? Met een bijdrage help je de volgende verbeteringen mogelijk te maken."
-  },
-  "later": {
-    "message": "Misschien later"
-  },
-  "supportProject": {
-    "message": "Ontwikkeling steunen"
+    "message": "Bespaar je tijd met Nice Speed Dials? Dan kun je me trakteren op een kop koffie. Dankzij je steun kan ik tijd vrijmaken om fouten op te lossen en nieuwe functies te ontwikkelen."
   },
   "releaseNotes": {
     "message": "Versieopmerkingen"

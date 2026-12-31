@@ -15,7 +15,12 @@
     "message": "정보"
   },
   "whatsNew": {
-    "message": "새로운 기능"
+    "message": "버전 $value$의 새로운 기능",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "자동"
@@ -135,7 +140,7 @@
     "message": "새 탭의 모양과 동작을 설정하세요."
   },
   "aboutHint": {
-    "message": "새로운 기능을 확인하고 의견을 남기거나 개발을 후원하세요."
+    "message": "리뷰를 남겨 더 많은 분께 Nice Speed Dials를 알려 주세요. 평소에 어떻게 쓰시는지 짧게 적어 주시면 다른 분들이 자신에게 필요한 확장 프로그램인지 판단하는 데 도움이 됩니다."
   },
   "review": {
     "message": "리뷰 작성"
@@ -143,20 +148,8 @@
   "support": {
     "message": "개발 후원하기"
   },
-  "supportTitle": {
-    "message": "개발 후원하기 · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "후원은 이 독립 프로젝트를 이어가는 데 힘이 됩니다."
-  },
-  "supportBody": {
-    "message": "Nice Speed Dials가 유용하다면 앞으로의 기능 개선을 위해 후원해 주세요."
-  },
-  "later": {
-    "message": "나중에"
-  },
-  "supportProject": {
-    "message": "개발 후원하기"
+    "message": "Nice Speed Dials 덕분에 시간을 아끼셨다면 커피 한 잔으로 응원해 주세요. 보내 주신 후원은 버그를 수정하고 새 기능을 개발하는 데 큰 도움이 됩니다."
   },
   "releaseNotes": {
     "message": "출시 노트"
