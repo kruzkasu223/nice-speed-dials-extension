@@ -1,6 +1,10 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { fitColumns, foldersFirstView } from "../src/utils/dialView.ts"
+import {
+  fitColumns,
+  foldersFirstView,
+  findDials,
+} from "../src/utils/dialView.ts"
 
 test("responsive columns honor all preferences across dial sizes and window widths", () => {
   for (let preferred = 1; preferred <= 40; preferred++) {
@@ -33,4 +37,33 @@ test("folders-first is stable and never mutates the real bookmark order", () => 
     ...entries.filter((n) => n.url),
   ])
   assert.ok(entries.every((node, index) => node.index === index))
+})
+
+test("quick search handles nested folders, URL terms, accents, separators and large libraries", () => {
+  const root = {
+    title: "Home",
+    children: [
+      {
+        title: "Café",
+        children: [
+          {
+            title: "Finance",
+            children: Array.from({ length: 10000 }, (_, i) => ({
+              title: "Ledger " + i,
+              url: "https://s.example/" + i,
+            })),
+          },
+        ],
+      },
+      { title: "家", children: [] },
+      { title: "Ledger", type: "separator" },
+    ],
+  }
+  assert.equal(findDials(root, "cafe", "Home").length, 1)
+  assert.equal(findDials(root, "家", "Home").length, 1)
+  assert.equal(findDials(root, "ledger", "Home").length, 10000)
+  const results = findDials(root, "LEDGER example/9675", "Home")
+  assert.equal(results.length, 1)
+  assert.equal(results[0].path, "Home / Café / Finance")
+  assert.equal(findDials(root, "no such dial", "Home").length, 0)
 })

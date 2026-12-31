@@ -11,6 +11,7 @@ import { Text } from "~/components/ui/text"
 import {
   isSettingDrawerOpen,
   setIsSettingDrawerOpen,
+  showSearch,
   foldersFirst,
   responsiveGrid,
   gridColumns,
@@ -505,6 +506,14 @@ export const SettingsDrawer = () => {
 
           <Divider />
 
+          <Option
+            setting={showSearch}
+            label="Show quick search"
+            fallback={true}
+          />
+
+          <Divider />
+
           <div>
             <div class="flex items-center justify-between gap-2">
               <SettingItemTitle title="Show Add button" />
@@ -683,7 +692,7 @@ const SettingItemTitle = (props: {
 }
 
 function Option(props: {
-  setting: typeof responsiveGrid
+  setting: typeof showSearch
   label: string
   info?: string
   fallback: boolean

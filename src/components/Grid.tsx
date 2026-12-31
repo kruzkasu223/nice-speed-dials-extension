@@ -1,7 +1,12 @@
 import { useDialDrag } from "./useDialDrag"
 import { DialStatus } from "./DialStatus"
 import { fitColumns } from "~/utils/dialView"
-import { FolderOpenIcon, PlusIcon, SettingsIcon } from "lucide-solid"
+import {
+  SearchIcon,
+  FolderOpenIcon,
+  PlusIcon,
+  SettingsIcon,
+} from "lucide-solid"
 // @ts-expect-error ts(2307)
 import { dndzone } from "solid-dnd-directive"
 import {
@@ -22,6 +27,7 @@ import {
   setIsSettingDrawerOpen,
   isSpeedDialsLoaded,
   folderPath,
+  showSearch,
   foldersFirst,
   responsiveGrid,
   gridColumns,
@@ -48,6 +54,9 @@ import { Button } from "./ui/button"
 import { Text } from "./ui/text"
 import { FolderBreadcrumb } from "./FolderBreadcrumb"
 
+const QuickSearch = lazy(() =>
+  import("./QuickSearch").then((m) => ({ default: m.QuickSearch }))
+)
 const InputModal = lazy(() =>
   import("./InputModal").then((m) => ({ default: m.InputModal }))
 )
@@ -112,6 +121,8 @@ export const Grid = () => {
     })
   )
 
+  const [searchEnabled] = createStoredSignal(showSearch, true)
+  const [searching, setSearching] = createSignal(false)
   const [fit] = createStoredSignal(responsiveGrid, false)
   const [first] = createStoredSignal(foldersFirst, false)
   const drag = useDialDrag(first)
@@ -121,6 +132,45 @@ export const Grid = () => {
   )
   observer.observe(document.documentElement)
   onCleanup(() => observer.disconnect())
+
+  let searchButton: HTMLButtonElement | undefined
+  const closeSearch = (restoreFocus = true) => {
+    setSearching(false)
+    if (restoreFocus)
+      queueMicrotask(() => searchButton?.focus({ preventScroll: true }))
+  }
+  createEffect(() => {
+    if (!searchEnabled() || isSettingDrawerOpen() || isModalOpen())
+      setSearching(false)
+  })
+  const keyDown = (event: KeyboardEvent) => {
+    const el = event.target as HTMLElement
+    if (
+      !(el instanceof HTMLElement) ||
+      event.defaultPrevented ||
+      event.isComposing ||
+      event.altKey ||
+      // Some layouts use Shift+7 to type a slash.
+      (event.shiftKey && event.key !== "/") ||
+      event.ctrlKey ||
+      event.metaKey ||
+      isModalOpen() ||
+      isSettingDrawerOpen() ||
+      !isSpeedDialsLoaded() ||
+      drag.dragging() ||
+      el.isContentEditable ||
+      el.closest("input,textarea,select,[role=menu],[role=dialog]") ||
+      document.querySelector("[role=menu][data-state=open]")
+    )
+      return
+    if (event.key === "Escape" && searching()) closeSearch()
+    else if (event.key === "/" && searchEnabled() && !searching())
+      setSearching(true)
+    else return
+    event.preventDefault()
+  }
+  window.addEventListener("keydown", keyDown)
+  onCleanup(() => window.removeEventListener("keydown", keyDown))
 
   // Folders use automatic sizing unless they have their own override.
   const gridDimensions = createMemo(() => {
@@ -161,9 +211,38 @@ export const Grid = () => {
 
       <DialStatus />
       <div class="sticky top-2 z-10 flex w-full min-w-0 items-start justify-between gap-3">
-        <FolderBreadcrumb target={drag.target()} />
+        <Show
+          when={searching()}
+          fallback={<FolderBreadcrumb target={drag.target()} />}
+        >
+          <Suspense>
+            <QuickSearch
+              close={closeSearch}
+              newTab={currentOpenLinksNewTab()}
+            />
+          </Suspense>
+        </Show>
 
-        <div class="ml-auto flex shrink-0 items-center gap-2">
+        <div
+          classList={{ "ms-auto": !searching() }}
+          class="flex shrink-0 items-center gap-2"
+        >
+          <Show when={searchEnabled() && !searching()}>
+            <CustomTooltip content="Search speed dials">
+              {(props) => (
+                <Button
+                  {...props()}
+                  ref={searchButton}
+                  variant="translucent"
+                  size="icon-md"
+                  aria-label="Search speed dials"
+                  onClick={() => setSearching(true)}
+                >
+                  <SearchIcon aria-hidden="true" />
+                </Button>
+              )}
+            </CustomTooltip>
+          </Show>
           <Show when={currentShowAddNew()}>
             <CustomTooltip content="Add an item">
               {(triggerProps) => (

@@ -44,6 +44,12 @@ bookmark sync is enabled.
   YouTube.
 - Use the same bookmark-backed setup in Chrome, Firefox, or Edge.
 
+## Finding and organizing dials
+
+Press Tab to move focus from the address bar to the page. Use **/** to search
+your Home folder and its descendants by title or URL. Turning off quick search
+also disables its shortcut.
+
 ## Bookmarks and privacy
 
 Nice Speed Dials creates and manages this folder in your browser bookmarks:
