@@ -1,4 +1,4 @@
-import { Show } from "solid-js"
+import { createSignal, Show } from "solid-js"
 import { Text } from "~/components/ui/text"
 import {
   Tooltip,
@@ -11,6 +11,7 @@ import {
   DEFAULT_VALUES,
   type ModalTypes,
 } from "~/stores"
+import { isGenericFavicon } from "~/utils/getFaviconUrl"
 import { getFaviconUrl } from "~/utils"
 import { ContextMenu } from "./ContextMenu"
 import { FolderIconGlyph } from "./FolderIconGlyph"
@@ -31,7 +32,20 @@ const gridItemActionClass =
 const gridItemImageClass =
   "pointer-events-none h-full w-full select-none object-contain"
 
+function monogram(title: string, url: string) {
+  let label = title.trim()
+  if (!label || label === url) {
+    try {
+      label = new URL(url).hostname.replace(/^www\./, "")
+    } catch {
+      label = ""
+    }
+  }
+  return Array.from(label || url)[0]?.toLocaleUpperCase()
+}
+
 export const GridItem = (props: P) => {
+  const [failed, setFailed] = createSignal("")
   const target = () => (props.openInNewTab ? "_blank" : "_self")
 
   const itemContent = () => (
@@ -47,7 +61,31 @@ export const GridItem = (props: P) => {
           }
         >
           {(url) => (
-            <img class={gridItemImageClass} src={getFaviconUrl(url())} alt="" />
+            <Show
+              when={failed() !== url() && getFaviconUrl(url())}
+              fallback={
+                <span
+                  data-monogram
+                  class="grid h-full place-items-center text-[calc(var(--dial-size)*0.22)] leading-none font-medium"
+                  aria-hidden="true"
+                >
+                  {monogram(props.item.title, url())}
+                </span>
+              }
+            >
+              {(src) => (
+                <img
+                  class={gridItemImageClass}
+                  src={src()}
+                  onLoad={async (e) => {
+                    const page = url()
+                    if (await isGenericFavicon(e.currentTarget)) setFailed(page)
+                  }}
+                  onError={() => setFailed(url())}
+                  alt=""
+                />
+              )}
+            </Show>
           )}
         </Show>
       </div>
