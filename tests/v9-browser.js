@@ -12,6 +12,7 @@ async function v9(page) {
   const click = async (name) => button(name).click()
   const set = (values) =>
     page.evaluate((data) => __fixture.storage.set(data), values)
+  const key = (k) => page.keyboard.press(k)
   const settings = () => click("Open settings")
   const close = () => click("Close settings")
   const action = async (name, op) => {
@@ -35,6 +36,36 @@ async function v9(page) {
         .querySelector('[style*="--grid-width"] [aria-label^="Open "]')
         .getAttribute("aria-label") === "Open Work folder"
   )
+  await page.evaluate(() =>
+    document.body.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "/",
+        code: "Digit7",
+        shiftKey: true,
+        bubbles: true,
+        cancelable: true,
+      })
+    )
+  )
+  const search = page.getByRole("combobox")
+  await search.waitFor()
+  await key("a")
+  check((await search.inputValue()) === "a", "intercepted search typing")
+  await key("Escape")
+  await search.waitFor({ state: "hidden" })
+  await key("/")
+  await search.fill("work/47")
+  await page.getByRole("option").filter({ hasText: "Work 47" }).waitFor()
+  await search.fill("not-found")
+  await page.getByText("No matches").waitFor()
+  await search.fill("work")
+  await key("Enter")
+  await wait("Home")
+  await click("Home")
+  await wait("Open Work folder")
+  await set({ showSearch: false })
+  await key("/")
+  check(!(await search.count()), "search disabled")
   await click("Add a speed dial or folder")
   await title.fill("New")
   await address.fill("example.com/1")

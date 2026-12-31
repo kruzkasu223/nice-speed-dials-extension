@@ -10,7 +10,8 @@ Speed dials and folders are saved as browser bookmarks. Your browser controls
 how those bookmarks are stored and whether they sync to other signed-in devices.
 When you choose **Add to Speed Dials** from the right-click menu, the extension
 uses temporary access to the current tab to save its title and address.
-The link menu uses the clicked link's address instead.
+The link menu uses the clicked link's address instead. Search runs locally
+within your speed dials folder.
 
 When a right-click save needs duplicate confirmation or a retry, the
 extension temporarily holds the title and address in browser session

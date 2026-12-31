@@ -5,6 +5,7 @@ import type { ColorPreference } from "~/utils/appearanceColors"
 
 // Default values for reset functionality
 export const DEFAULT_VALUES = {
+  showSearch: true,
   responsiveGrid: false,
   foldersFirst: false,
   dimming: 0,
@@ -26,6 +27,9 @@ export const DEFAULT_VALUES = {
   mainBackgroundImage: undefined,
 }
 
+export const showSearch = storage.defineItem<boolean>("local:showSearch", {
+  fallback: true,
+})
 export const responsiveGrid = storage.defineItem<boolean>(
   "local:responsiveGrid",
   { fallback: false }
@@ -121,6 +125,7 @@ export const toggleSettingsDrawer = storage.defineItem<boolean>(
 // Reset all settings to defaults
 export const resetAllSettings = async () => {
   await Promise.all([
+    showSearch.removeValue(),
     responsiveGrid.removeValue(),
     foldersFirst.removeValue(),
     dimming.removeValue(),
@@ -151,6 +156,8 @@ export const resetSetting = async (
 ) => {
   const defaultValue = DEFAULT_VALUES[settingName]
   switch (settingName) {
+    case "showSearch":
+      return showSearch.removeValue()
     case "responsiveGrid":
       return responsiveGrid.removeValue()
     case "foldersFirst":
