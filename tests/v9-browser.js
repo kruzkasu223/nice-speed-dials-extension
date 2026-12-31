@@ -24,6 +24,13 @@ async function v9(page) {
   await wait("Open Work folder")
   await set({ responsiveGrid: true, gridColumns: 20 })
   await page.waitForFunction(() => document.documentElement.scrollWidth <= 900)
+  await set({ foldersFirst: true })
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[style*="--grid-width"] [aria-label^="Open "]')
+        .getAttribute("aria-label") === "Open Work folder"
+  )
   await set({
     folderIcons: { folder: "Rocket" },
     folderLayouts: { folder: { columns: 4 } },

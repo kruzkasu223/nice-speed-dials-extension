@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { fitColumns } from "../src/utils/dialView.ts"
+import { fitColumns, foldersFirstView } from "../src/utils/dialView.ts"
 
 test("responsive columns honor all preferences across dial sizes and window widths", () => {
   for (let preferred = 1; preferred <= 40; preferred++) {
@@ -15,4 +15,22 @@ test("responsive columns honor all preferences across dial sizes and window widt
       }
     }
   }
+})
+
+test("folders-first is stable and never mutates the real bookmark order", () => {
+  const entries = Array.from({ length: 1000 }, (_, i) =>
+    Object.freeze({
+      id: String(i),
+      title: String(i),
+      index: i,
+      ...(i % 3 ? { url: "https://example.org/" + i } : {}),
+    })
+  )
+  const view = foldersFirstView(Object.freeze(entries))
+  assert.equal(view.length, entries.length)
+  assert.deepEqual(view, [
+    ...entries.filter((n) => !n.url),
+    ...entries.filter((n) => n.url),
+  ])
+  assert.ok(entries.every((node, index) => node.index === index))
 })

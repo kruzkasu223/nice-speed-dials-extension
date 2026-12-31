@@ -11,6 +11,7 @@ import { Text } from "~/components/ui/text"
 import {
   isSettingDrawerOpen,
   setIsSettingDrawerOpen,
+  foldersFirst,
   responsiveGrid,
   gridColumns,
   dialSize,
@@ -360,6 +361,12 @@ export const SettingsDrawer = () => {
               setting={responsiveGrid}
               label="Fit columns to window"
               info="Uses fewer columns when space is tight. Your chosen column count stays the maximum."
+              fallback={false}
+            />
+            <Option
+              setting={foldersFirst}
+              label="Show folders first"
+              info="Groups folders above links without changing the order in your browser bookmarks."
               fallback={false}
             />
             <Show when={layoutError()}>
