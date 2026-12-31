@@ -15,6 +15,7 @@ The link menu uses the clicked link's address instead.
 When a right-click save needs duplicate confirmation or a retry, the
 extension temporarily holds the title and address in browser session
 storage until the editor retrieves them or the browser session ends.
+Undo briefly holds the latest deleted item and its contents in tab memory.
 
 The extension stores your display settings, including your light or dark mode
 and background and text color choices, in local extension storage. Custom folder

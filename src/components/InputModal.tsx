@@ -85,7 +85,8 @@ export const InputModal = () => {
 
   const modalDescription = () => {
     if (modalType()?.type === "ADD") return "Choose what to add to this folder."
-    if (modalType()?.type === "DELETE") return "This cannot be undone."
+    if (modalType()?.type === "DELETE")
+      return "This also removes the item from your browser bookmarks."
 
     return modalItemKind() === "folder"
       ? "Change the folder name or icon."

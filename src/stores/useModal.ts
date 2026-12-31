@@ -46,7 +46,7 @@ export const MODAL_TYPES = {
     type: "DELETE",
     title: "Delete item",
     button: "Delete",
-    description: "This cannot be undone.",
+    description: "This also removes the item from your browser bookmarks.",
   },
 } as const
 

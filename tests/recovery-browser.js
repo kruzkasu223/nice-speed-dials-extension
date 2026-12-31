@@ -2,6 +2,19 @@
 async function recovery(page) {
   const base = "http://127.0.0.1:4173/"
   await page.addInitScript({ path: "tests/fixtures/browser.js" })
+  await page.addInitScript(() => {
+    const f = __fixture
+    f.tree.children = [
+      f.tree.children[0],
+      f.tree.children.at(-1),
+      f.tree.children[1],
+    ]
+    f.tree.children.forEach((item, index) => (item.index = index))
+    f.storage.set({
+      folderIcons: { folder: "Star" },
+      folderLayouts: { folder: { columns: 7 } },
+    })
+  })
   const errors = []
   page.on("pageerror", (e) => errors.push(e.message))
   page.setDefaultTimeout(5000)
@@ -46,6 +59,35 @@ async function recovery(page) {
   await page.getByText(/Couldn’t delete/).waitFor()
   await unchanged()
   await click("Keep folder")
+  await action("Work", "Delete")
+  await click("Delete folder")
+  await fault("create", 26)
+  await click("Undo")
+  await page.getByText(/Couldn’t restore/).waitFor()
+  check(
+    await page.evaluate(() => __fixture.tree.children.length === 2),
+    "partial restore left behind"
+  )
+  await click("Undo")
+  await button("Open Work folder").waitFor()
+  await button("Undo").waitFor({ state: "hidden" })
+  check(
+    await page.evaluate(async () => {
+      const [before, folder, after] = __fixture.tree.children
+      const values = await __fixture.storage.get()
+      return (
+        before.id === "b0" &&
+        after.id === "b1" &&
+        folder.children.length === 50 &&
+        folder.children.every(
+          (child, i) => child.url === "https://example.com/work/" + i
+        ) &&
+        values.folderLayouts[folder.id].columns === 7 &&
+        values.folderIcons[folder.id] === "Star"
+      )
+    }),
+    "wrong order, contents or metadata after failed undo and retry"
+  )
   // A second submit while the API is slow must create only one bookmark.
   await click("Add a speed dial or folder")
   await page.locator("[name=title]").fill("Repeat")
@@ -70,6 +112,33 @@ async function recovery(page) {
     ),
     "double save"
   )
+  // Only the newest delete can be recovered. Use the real expiration timer.
+  for (const name of ["Repeat", "Bookmark 1"]) {
+    await action(name, "Delete")
+    await click("Delete speed dial")
+    await page.getByRole("status").filter({ hasText: name }).waitFor()
+  }
+  await click("Undo")
+  await page
+    .getByRole("link", { name: "Open Bookmark 1", exact: true })
+    .waitFor()
+  check(
+    await page.evaluate(
+      () => !__fixture.tree.children.some((n) => n.title === "Repeat")
+    ),
+    "restored wrong dial"
+  )
+  await action("Bookmark 0", "Delete")
+  await click("Delete speed dial")
+  await button("Undo").waitFor()
+  const start = Date.now()
+  await button("Undo").waitFor({ state: "hidden", timeout: 19000 })
+  const elapsed = Date.now() - start
+  check(elapsed >= 14000, "Undo disappeared early")
   check(!errors.length, errors.join("\n"))
-  return "Denied delete, double submit and duplicate override passed"
+  return {
+    elapsed,
+    passed:
+      "Denied delete, partial restore, retry, double submit, duplicate override, successive deletions, timeout",
+  }
 }

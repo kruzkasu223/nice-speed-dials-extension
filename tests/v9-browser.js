@@ -53,6 +53,10 @@ async function v9(page) {
   check((await title.inputValue()) === "New", "lost data")
   await click("Add speed dial")
   await link("New").waitFor()
+  await action("New", "Delete")
+  await click("Delete speed dial")
+  await click("Undo")
+  await link("New").waitFor()
   await set({
     folderIcons: { folder: "Rocket" },
     folderLayouts: { folder: { columns: 4 } },
@@ -71,6 +75,22 @@ async function v9(page) {
       )
     }),
     "missing metadata on duplicate"
+  )
+  await action("Work", "Delete")
+  await click("Delete folder")
+  await click("Undo")
+  await wait("Open Work folder")
+  check(
+    await page.evaluate(async () => {
+      const data = await __fixture.storage.get(["folderIcons", "folderLayouts"])
+      const restored = __fixture.tree.children.find((i) => i.title === "Work")
+      return (
+        restored.children.length === 50 &&
+        data.folderIcons[restored.id] === "Rocket" &&
+        data.folderLayouts[restored.id]?.columns === 4
+      )
+    }),
+    "missing contents or metadata on undo"
   )
   await set({
     mainBackgroundImage:
