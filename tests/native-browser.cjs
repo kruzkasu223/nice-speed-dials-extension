@@ -79,6 +79,25 @@ const assert = require("node:assert/strict")
     console.log("native legacy source", fixture.home, await a.title())
     await a.getByRole("button", { name: "Open settings" }).click()
     await a.getByRole("button", { name: "Choose folder" }).click()
+    // Inert toolbar buttons can still paint over Settings even when clicks
+    // reach the drawer. Check the browser's actual paint order.
+    const cdp = await ctx.newCDPSession(a)
+    const { documents, strings } = await cdp.send(
+      "DOMSnapshot.captureSnapshot",
+      { computedStyles: [], includePaintOrder: true }
+    )
+    await cdp.detach()
+    const { nodes: domNodes, layout } = documents[0]
+    const paintOrder = (value) => {
+      const id = strings.indexOf(value)
+      const index = layout.nodeIndex.findIndex((i) =>
+        domNodes.attributes[i].includes(id)
+      )
+      assert.ok(index >= 0, "Missing rendered element: " + value)
+      return layout.paintOrders[index]
+    }
+    assert.ok(paintOrder("Open settings") < paintOrder("drawer-overlay"))
+    assert.ok(paintOrder("drawer-overlay") < paintOrder("drawer-header"))
     const picker = a.getByLabel("Home folder", { exact: true })
     const labels = await picker.locator("option").allTextContents()
     assert.equal(new Set(labels).size, labels.length)

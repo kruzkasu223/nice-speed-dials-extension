@@ -28,7 +28,7 @@ export const DrawerOverlay = (
     <ArkDrawer.Backdrop
       {...rest}
       class={cn(
-        "fixed inset-0 bg-black/32 backdrop-blur-xs",
+        "fixed inset-0 z-40 bg-black/32 backdrop-blur-xs",
         "[--drawer-overlay-opacity:calc(1-var(--drawer-swipe-progress,0))] opacity-(--drawer-overlay-opacity)",
         "data-[state=open]:animate-in data-[state=open]:fade-in-0",
         "data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
@@ -55,7 +55,7 @@ export const DrawerPositioner = (props: DrawerPositionerProps) => {
     <ArkDrawer.Positioner
       {...rest}
       class={cn(
-        "fixed inset-0 flex w-screen",
+        "fixed inset-0 z-40 flex w-screen",
         placement() === "bottom" && "items-end justify-center",
         placement() === "top" && "items-start justify-center",
         placement() === "left" && "items-stretch justify-start",
