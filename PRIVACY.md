@@ -1,6 +1,6 @@
 # Privacy policy for Nice Speed Dials
 
-Last updated: December 11, 2026
+Last updated: December 31, 2026
 
 Nice Speed Dials does not require an account and does not include analytics.
 
@@ -10,8 +10,9 @@ Speed dials and folders are saved as browser bookmarks. Your browser controls
 how those bookmarks are stored and whether they sync to other signed-in devices.
 When you choose **Add to Speed Dials** from the right-click menu, the extension
 uses temporary access to the current tab to save its title and address.
-The link menu uses the clicked link's address instead. Search runs locally
-within your speed dials folder.
+The link menu uses the clicked link's address instead. Choosing a Home
+folder reads the bookmark tree to list folders. The choice stays on this
+device. Search runs locally within that folder.
 
 When a right-click save needs duplicate confirmation or a retry, the
 extension temporarily holds the title and address in browser session
@@ -54,9 +55,9 @@ credit decisions, or purposes unrelated to the extension.
 ## Retention and deletion
 
 Removing the extension clears its local settings according to your browser's
-normal uninstall behavior. Your speed-dial bookmarks remain in the browser. To
-delete them, remove the `NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]` folder from
-the bookmark manager.
+normal uninstall behavior. Your speed-dial bookmarks remain in the browser. Changing the Home folder also leaves the original bookmarks intact.
+Removing a folder in the bookmark manager deletes its contents, including
+any bookmarks saved there before you installed Nice Speed Dials.
 
 ## Changes to this policy
 

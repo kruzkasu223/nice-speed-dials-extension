@@ -1,4 +1,5 @@
 import { browser, type Browser } from "wxt/browser"
+import { storage } from "wxt/utils/storage"
 
 type Node = Browser.bookmarks.BookmarkTreeNode
 
@@ -7,6 +8,11 @@ export const DEFAULT_SPEED_DIALS_FOLDER_NAME =
     ? "DEV_NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]"
     : "NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]"
 
+export const sourceFolderId = storage.defineItem<string | null>(
+  "local:sourceFolderId",
+  { fallback: null }
+)
+
 export const isSeparator = (node: Node) =>
   "type" in node && node.type === "separator"
 
@@ -14,15 +20,34 @@ export const isFolder = (node: Node) => node.url == null && !isSeparator(node)
 export const isWritable = (node: Node) =>
   !node.unmodifiable && node.folderType !== "managed"
 
-// Shared by the new-tab page and background worker; keep this free of UI state.
-export const findOrCreateSpeedDialsFolder = async () => {
+export const isSourceFolder = (node: Node) =>
+  !!node.parentId && isFolder(node) && isWritable(node)
+
+async function findDefault() {
   const results = await browser.bookmarks.search({
     title: DEFAULT_SPEED_DIALS_FOLDER_NAME,
   })
-  const folder = results.find((bookmark) => !bookmark.url)
-  return (
-    folder ??
-    browser.bookmarks.create({ title: DEFAULT_SPEED_DIALS_FOLDER_NAME })
+  return results.find((node) => isFolder(node) && isWritable(node))
+}
+
+// Never redirect a save to a different folder on a transient API error.
+export const findOrCreateSpeedDialsFolder = async (id: string | null) => {
+  if (id) {
+    const [node] = await browser.bookmarks.get(id)
+    if (!node || !isSourceFolder(node))
+      throw new Error("Unavailable bookmark folder")
+    return node
+  }
+  const existing = await findDefault()
+  if (existing) return existing
+
+  // Multiple new tabs (or a context menu save) can all see an empty profile.
+  // Recheck inside the same extension-wide lock before creating the v8 root.
+  return navigator.locks.request(
+    "create-speed-dials-home",
+    async () =>
+      (await findDefault()) ??
+      browser.bookmarks.create({ title: DEFAULT_SPEED_DIALS_FOLDER_NAME })
   )
 }
 

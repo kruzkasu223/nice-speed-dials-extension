@@ -53,24 +53,31 @@ folder. Turning off quick search also disables its shortcut.
 
 ## Bookmarks and privacy
 
-Nice Speed Dials creates and manages this folder in your browser bookmarks:
+By default, Nice Speed Dials uses this folder in your browser bookmarks:
 
 ```text
 NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]
 ```
 
+Switch to another writable bookmark folder in **Settings → Home folder**.
+Switching only changes the local selection. Your bookmarks stay where they
+are. The selected folder becomes the root for browsing, search and saving
+pages or links from the context menu. **Remember last opened folder** can
+start new tabs deeper inside that root. If your chosen folder disappears,
+choose another folder or restore the default from Settings.
+
 Edits and deletions change real bookmarks. After a deletion, **Undo** in
 the same tab restores the latest item and its contents for 15 seconds.
-Restored bookmarks get new IDs. Undo does not cover external edits or
-closing the tab.
+Restored bookmarks get new IDs. Undo does not cover external edits, closing
+the tab, or changing the source folder.
 
-Every bookmark and folder inside it appears on the new-tab page. Changes made
+Every bookmark and folder inside the selected folder appears on the new-tab page. Changes made
 through the browser's bookmark manager are reflected in the extension as well.
 
 > [!IMPORTANT]
 >
-> Do not delete this folder unless you also want to delete your speed dials. The
-> extension can recreate an empty folder, but it cannot undo deletions made
+> Deleting the source folder in the browser also deletes its contents. The
+> extension can recreate its default folder, but it cannot undo deletions made
 > in the browser's bookmark manager.
 
 Speed-dial bookmarks can sync through the browser's bookmark-sync feature. The

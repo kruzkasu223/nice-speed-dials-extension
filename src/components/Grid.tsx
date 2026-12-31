@@ -20,7 +20,10 @@ import {
   Suspense,
 } from "solid-js"
 import {
+  activeSource,
   navigateToParentFolder,
+  loadError,
+  handleBookmarkChange,
   duplicateSpeedDial,
   openFolder,
   openModal,
@@ -141,7 +144,12 @@ export const Grid = () => {
       queueMicrotask(() => searchButton?.focus({ preventScroll: true }))
   }
   createEffect(() => {
-    if (!searchEnabled() || isSettingDrawerOpen() || isModalOpen())
+    if (
+      !searchEnabled() ||
+      isSettingDrawerOpen() ||
+      isModalOpen() ||
+      loadError()
+    )
       setSearching(false)
   })
   const keyDown = (event: KeyboardEvent) => {
@@ -158,6 +166,7 @@ export const Grid = () => {
       isModalOpen() ||
       isSettingDrawerOpen() ||
       !isSpeedDialsLoaded() ||
+      loadError() ||
       drag.dragging() ||
       el.isContentEditable ||
       el.closest("input,textarea,select,[role=menu],[role=dialog]") ||
@@ -206,7 +215,7 @@ export const Grid = () => {
   // Folders use automatic sizing unless they have their own override.
   const gridDimensions = createMemo(() => {
     const customColumns =
-      folderPath().length > 1
+      folderPath().length > 1 || !!activeSource()
         ? getFolderColumns(currentFolder()?.id ?? "")
         : currentGridColumns()
     const { gridWidth: preferred } = getGridDimensions(
@@ -258,7 +267,7 @@ export const Grid = () => {
           classList={{ "ms-auto": !searching() }}
           class="flex shrink-0 items-center gap-2"
         >
-          <Show when={searchEnabled() && !searching()}>
+          <Show when={searchEnabled() && !searching() && !loadError()}>
             <CustomTooltip content="Search speed dials">
               {(props) => (
                 <Button
@@ -274,7 +283,7 @@ export const Grid = () => {
               )}
             </CustomTooltip>
           </Show>
-          <Show when={currentShowAddNew()}>
+          <Show when={currentShowAddNew() && !loadError()}>
             <CustomTooltip content="Add an item">
               {(triggerProps) => (
                 <Button
@@ -290,7 +299,7 @@ export const Grid = () => {
             </CustomTooltip>
           </Show>
 
-          <Show when={currentShowSettings()}>
+          <Show when={currentShowSettings() || loadError()}>
             <CustomTooltip content="Settings">
               {(triggerProps) => (
                 <Button
@@ -305,7 +314,6 @@ export const Grid = () => {
               )}
             </CustomTooltip>
           </Show>
-
           {/* <Show when={currentShowHelp()}>
             <CustomTooltip content="Help">
               <Button
@@ -320,60 +328,77 @@ export const Grid = () => {
         </div>
       </div>
 
-      <Show when={isSpeedDialsLoaded()}>
-        <Show
-          when={speedDials.length > 0}
-          fallback={
-            <div class="flex min-w-[min(420px,calc(100vw-32px))] flex-col items-center self-center gap-1.5 rounded-2xl  border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/2 px-8 py-10.5 text-center animate-[fadeInAnimation_0.45s_ease-out] border-dashed">
-              <div class="mb-1.5 grid size-13.5 place-items-center rounded-lg border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/8">
-                <FolderOpenIcon size={28} />
-              </div>
-              <Text size="lg" class="font-semibold">
-                This folder is empty
-              </Text>
-              <Text size="sm">Add a speed dial or folder to get started.</Text>
-              <Button class="mt-2" onClick={() => openModal("ADD")}>
-                <PlusIcon aria-hidden="true" />
-                Add an item
-              </Button>
-            </div>
-          }
-        >
-          <div
-            class="grid grid-cols-[repeat(var(--grid-width,3),var(--dial-size,112px))] grid-rows-[repeat(var(--grid-height,3),var(--dial-size,112px))] gap-2 animate-[fadeInAnimation_0.75s_ease-in-out]"
-            style={{
-              "--grid-width": gridDimensions().width.toString(),
-              "--grid-height": gridDimensions().height.toString(),
-            }}
-            // @ts-expect-error ts(2322)
-            use:dndzone={{
-              items: drag.items,
-              flipDurationMs: 150,
-              dragDisabled: currentDisableDragDrop,
-              centreDraggedOnCursor: true,
-              dropTargetStyle: {
-                outline: "2px dashed var(--muted-foreground)",
-                borderRadius: "8px",
-              },
-            }}
-            on:consider={drag.consider}
-            on:finalize={drag.finalize}
-          >
-            <For each={drag.items()}>
-              {(item) => (
-                <GridItem
-                  item={item}
-                  dropTarget={drag.target() === item.id}
-                  openModal={openModal}
-                  duplicateSpeedDial={duplicateSpeedDial}
-                  openFolder={openFolder}
-                  showTitle={currentShowSpeedDialTitles()}
-                  textSize={currentDialTextSize()}
-                  openInNewTab={currentOpenLinksNewTab()}
-                />
-              )}
-            </For>
+      <Show
+        when={!loadError()}
+        fallback={
+          <div class="max-w-sm space-y-3 text-center">
+            <p role="alert">
+              Can’t open your bookmarks. Try again or choose another folder in
+              Settings.
+            </p>
+            <Button variant="outline" onClick={handleBookmarkChange}>
+              Try again
+            </Button>
           </div>
+        }
+      >
+        <Show when={isSpeedDialsLoaded()}>
+          <Show
+            when={speedDials.length > 0}
+            fallback={
+              <div class="flex min-w-[min(420px,calc(100vw-32px))] flex-col items-center self-center gap-1.5 rounded-2xl  border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/2 px-8 py-10.5 text-center animate-[fadeInAnimation_0.45s_ease-out] border-dashed">
+                <div class="mb-1.5 grid size-13.5 place-items-center rounded-lg border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/8">
+                  <FolderOpenIcon size={28} />
+                </div>
+                <Text size="lg" class="font-semibold">
+                  This folder is empty
+                </Text>
+                <Text size="sm">
+                  Add a speed dial or folder to get started.
+                </Text>
+                <Button class="mt-2" onClick={() => openModal("ADD")}>
+                  <PlusIcon aria-hidden="true" />
+                  Add an item
+                </Button>
+              </div>
+            }
+          >
+            <div
+              class="grid grid-cols-[repeat(var(--grid-width,3),var(--dial-size,112px))] grid-rows-[repeat(var(--grid-height,3),var(--dial-size,112px))] gap-2 animate-[fadeInAnimation_0.75s_ease-in-out]"
+              style={{
+                "--grid-width": gridDimensions().width.toString(),
+                "--grid-height": gridDimensions().height.toString(),
+              }}
+              // @ts-expect-error ts(2322)
+              use:dndzone={{
+                items: drag.items,
+                flipDurationMs: 150,
+                dragDisabled: currentDisableDragDrop,
+                centreDraggedOnCursor: true,
+                dropTargetStyle: {
+                  outline: "2px dashed var(--muted-foreground)",
+                  borderRadius: "8px",
+                },
+              }}
+              on:consider={drag.consider}
+              on:finalize={drag.finalize}
+            >
+              <For each={drag.items()}>
+                {(item) => (
+                  <GridItem
+                    item={item}
+                    dropTarget={drag.target() === item.id}
+                    openModal={openModal}
+                    duplicateSpeedDial={duplicateSpeedDial}
+                    openFolder={openFolder}
+                    showTitle={currentShowSpeedDialTitles()}
+                    textSize={currentDialTextSize()}
+                    openInNewTab={currentOpenLinksNewTab()}
+                  />
+                )}
+              </For>
+            </div>
+          </Show>
         </Show>
       </Show>
     </>

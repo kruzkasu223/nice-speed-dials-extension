@@ -4,6 +4,7 @@ import { browser, type Browser } from "wxt/browser"
 import {
   findOrCreateSpeedDialsFolder,
   hasUrl,
+  sourceFolderId,
 } from "~/utils/speedDialBookmarks"
 
 const UNINSTALL_SURVEY_FORM_URL = "https://tally.so/r/68Bjoe"
@@ -49,11 +50,12 @@ export default defineBackground(() => {
     const title = (!link && tab?.title?.trim()) || new URL(url).hostname || url
     let duplicate = false
     try {
-      const folder = await findOrCreateSpeedDialsFolder()
+      const source = await sourceFolderId.getValue()
+      const folder = await findOrCreateSpeedDialsFolder(source)
       const [tree] = await browser.bookmarks.getSubTree(folder.id)
       if (!tree) throw new Error("Missing source")
       duplicate = hasUrl(tree, url)
-      if (!duplicate) {
+      if (!duplicate && (await sourceFolderId.getValue()) === source) {
         await browser.bookmarks.create({ parentId: folder.id, title, url })
         return
       }

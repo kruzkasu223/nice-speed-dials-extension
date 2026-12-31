@@ -17,7 +17,11 @@ even if you change devices or uninstall the extension, your speed dials will
 remain safe and accessible. Simply log in to your browser account on any device,
 and your speed dials will be there waiting for you.
 
-IMPORTANT: Please remember that your speed dials are not stored on our server,
+In Settings you can choose an existing bookmarks folder as Home. Switching
+folders leaves your bookmarks in place. Edits and deletions apply to the
+selected bookmarks.
+
+By default, please remember that your speed dials are not stored on our server,
 but in your own browser's bookmarks. So please do not delete the bookmark folder
 "NICE_SPEED_DIALS_BOOKMARKS\_[DO_NOT_DELETE]", as this is where your speed dials
 are stored. If you delete this folder, you will lose your speed dials. or any
