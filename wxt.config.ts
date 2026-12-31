@@ -24,8 +24,8 @@ export default defineConfig({
   }),
   manifest: (env) => ({
     name: "Nice Speed Dials",
-    description:
-      "A fast, calm, and customizable new-tab page powered by your browser bookmarks.",
+    default_locale: "en",
+    description: "__MSG_description__",
     version: "8",
     version_name: "oxygen (v8)",
     browser_specific_settings: {

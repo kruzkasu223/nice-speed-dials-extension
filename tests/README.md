@@ -29,7 +29,7 @@ In another terminal, from the project root:
 
 ```sh
 mkdir -p output/playwright
-for suite in browser-checks v9-browser recovery-browser drag-browser; do
+for suite in browser-checks v9-browser recovery-browser drag-browser locale-browser; do
   npx --yes --package @playwright/cli playwright-cli -s="$suite" open about:blank
   npx --yes --package @playwright/cli playwright-cli -s="$suite" run-code --filename "tests/$suite.js"
   npx --yes --package @playwright/cli playwright-cli -s="$suite" close
@@ -48,6 +48,12 @@ the deliberate missing-folder cases. Screenshots go to `output/playwright/`.
   retries, double submits, duplicate confirmation and successive deletes. Allow
   the full 15 seconds for the real undo timeout.
 - The drag suite uses pointer input for moving, reordering and the drag lock.
+- The locale suite opens all five sections at widths of 390 and 1366 px in all
+  20 languages. It checks for overflow, clipped switches, accessible icon tabs,
+  localized tooltips, labels, header separation and right-to-left layout. It
+  also checks keyboard navigation, resizing at the sidebar breakpoint, the
+  duplicate warning and search. Check translation quality separately with
+  speakers of the language.
 
 ## Installed-extension tests
 
@@ -59,12 +65,16 @@ compatible executable that allows loading unpacked extensions.
 ```sh
 node tests/native-browser.cjs
 RUNS=5 node tests/first-run-browser.cjs
+# Linux Chromium with installed locale packs
+node tests/native-locales.cjs
 npm run build:edge
 BROWSER=edge CHROMIUM_PATH=/path/to/edge node tests/native-browser.cjs
 ```
 
 Each first-run test opens eight extension pages concurrently and checks that a
-single default folder is created and all eight see a shared bookmark. Set `BROWSER=edge` and `CHROMIUM_PATH` for the
+single default folder is created and all eight see a shared bookmark. The native
+locale test checks actual Chrome UI languages, substitution values and regional
+fallbacks in fresh processes. Set `BROWSER=edge` and `CHROMIUM_PATH` for the
 Edge build of the first-run test.
 
 The native suite switches between eight folders with repeating names 24 times in

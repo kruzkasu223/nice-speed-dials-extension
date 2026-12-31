@@ -1,0 +1,557 @@
+{
+  "newTab": {
+    "message": "Tab Baru"
+  },
+  "settings": {
+    "message": "Setelan"
+  },
+  "openSettings": {
+    "message": "Buka setelan"
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "about": {
+    "message": "Tentang"
+  },
+  "whatsNew": {
+    "message": "Yang Baru"
+  },
+  "automatic": {
+    "message": "Otomatis"
+  },
+  "presets": {
+    "message": "Default"
+  },
+  "bgColor": {
+    "message": "Warna latar belakang"
+  },
+  "textColor": {
+    "message": "Warna teks"
+  },
+  "or": {
+    "message": "ATAU"
+  },
+  "upload": {
+    "message": "Upload gambar"
+  },
+  "chooseImage": {
+    "message": "Pilih file"
+  },
+  "replace": {
+    "message": "Ganti"
+  },
+  "reset": {
+    "message": "Reset ke default"
+  },
+  "resetAll": {
+    "message": "Reset setelan"
+  },
+  "columns": {
+    "message": "Kolom"
+  },
+  "none": {
+    "message": "Tidak ada"
+  },
+  "shortcuts": {
+    "message": "Pintasan"
+  },
+  "openItem": {
+    "message": "Buka"
+  },
+  "home": {
+    "message": "Beranda"
+  },
+  "search": {
+    "message": "Cari bookmark"
+  },
+  "noResults": {
+    "message": "Hasil Tidak Ditemukan"
+  },
+  "undo": {
+    "message": "Urungkan"
+  },
+  "retry": {
+    "message": "Coba lagi"
+  },
+  "folder": {
+    "message": "Folder"
+  },
+  "untitled": {
+    "message": "Tanpa Judul"
+  },
+  "empty": {
+    "message": "Folder ini kosong"
+  },
+  "duplicateWarning": {
+    "message": "Pintasan sudah ada"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "delete": {
+    "message": "Hapus"
+  },
+  "duplicate": {
+    "message": "Duplikasikan"
+  },
+  "addDial": {
+    "message": "Tambahkan pintasan"
+  },
+  "addFolder": {
+    "message": "Tambah folder"
+  },
+  "editDial": {
+    "message": "Edit pintasan"
+  },
+  "saveChanges": {
+    "message": "Simpan perubahan"
+  },
+  "discard": {
+    "message": "Buang"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Nama panggilan"
+  },
+  "description": {
+    "message": "Halaman tab baru yang cepat dan dapat disesuaikan dengan bookmark browser Anda."
+  },
+  "addPage": {
+    "message": "Tambahkan ke Speed Dials"
+  },
+  "addLink": {
+    "message": "Simpan link ke Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Tampilkan atau sembunyikan setelan"
+  },
+  "settingsIntro": {
+    "message": "Sesuaikan tampilan dan perilaku tab baru."
+  },
+  "aboutHint": {
+    "message": "Lihat perubahan, beri masukan, atau dukung proyek ini."
+  },
+  "review": {
+    "message": "Tulis ulasan"
+  },
+  "support": {
+    "message": "Dukung pengembangan"
+  },
+  "supportTitle": {
+    "message": "Dukung pengembangan · Nice Speed Dials"
+  },
+  "supportHint": {
+    "message": "Kontribusi Anda membantu pengembangan proyek independen ini."
+  },
+  "supportBody": {
+    "message": "Jika Nice Speed Dials bermanfaat, Anda dapat ikut mendukung pembaruan berikutnya."
+  },
+  "later": {
+    "message": "Nanti saja"
+  },
+  "supportProject": {
+    "message": "Dukung pengembangan"
+  },
+  "releaseNotes": {
+    "message": "Catatan rilis"
+  },
+  "isHere": {
+    "message": "$value$ telah hadir",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Lihat peningkatan terbaru pada halaman tab baru."
+  },
+  "watch": {
+    "message": "Tonton di YouTube"
+  },
+  "homeFolder": {
+    "message": "Folder awal"
+  },
+  "sourceHint": {
+    "message": "Tab baru dibuka di sini dan link yang disimpan lewat klik kanan masuk ke folder ini. Perubahan juga berlaku pada bookmark browser."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (default)"
+  },
+  "chooseFolder": {
+    "message": "Pilih folder"
+  },
+  "restoreSource": {
+    "message": "Gunakan folder default"
+  },
+  "sourceError": {
+    "message": "Folder tidak dapat dipilih. Coba lagi."
+  },
+  "loadError": {
+    "message": "Bookmark tidak dapat dibuka. Coba lagi atau pilih folder lain di setelan."
+  },
+  "mainBg": {
+    "message": "Latar belakang"
+  },
+  "bgHint": {
+    "message": "Gambar menggantikan warna latar belakang."
+  },
+  "dropImage": {
+    "message": "Letakkan gambar di sini atau pilih file."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Pratinjau latar belakang"
+  },
+  "imageActive": {
+    "message": "Gambar latar digunakan"
+  },
+  "customImage": {
+    "message": "Gambar kustom"
+  },
+  "imageHint": {
+    "message": "Gambar menggantikan warna latar belakang."
+  },
+  "removeImage": {
+    "message": "Hapus gambar latar"
+  },
+  "imageError": {
+    "message": "Gambar ini tidak dapat digunakan"
+  },
+  "oneImage": {
+    "message": "Pilih satu gambar saja."
+  },
+  "imageFile": {
+    "message": "Pilih file gambar."
+  },
+  "tooLarge": {
+    "message": "Pilih gambar berukuran kurang dari 1,5 MB."
+  },
+  "tooSmall": {
+    "message": "File kosong. Pilih file lain."
+  },
+  "badFile": {
+    "message": "Gambar tidak dapat dibaca. Pilih gambar lain."
+  },
+  "fileExists": {
+    "message": "Gambar sudah dipilih."
+  },
+  "dim": {
+    "message": "Redupkan latar belakang"
+  },
+  "blur": {
+    "message": "Keburaman latar belakang"
+  },
+  "textHint": {
+    "message": "Mengubah warna teks di tab baru."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Default",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Pilih warna dari layar"
+  },
+  "dark": {
+    "message": "Mode gelap"
+  },
+  "grid": {
+    "message": "Kisi"
+  },
+  "gridHint": {
+    "message": "Atur jumlah kolom. Baris disesuaikan otomatis."
+  },
+  "layoutError": {
+    "message": "Tata letak gagal disimpan. Coba lagi."
+  },
+  "responsive": {
+    "message": "Sesuaikan kolom dengan lebar jendela"
+  },
+  "responsiveHint": {
+    "message": "Jika ruang terbatas, jumlah kolom yang ditampilkan berkurang. Jumlah yang Anda pilih tetap menjadi batas maksimum."
+  },
+  "foldersFirst": {
+    "message": "Tampilkan folder lebih dulu"
+  },
+  "foldersFirstHint": {
+    "message": "Menampilkan folder sebelum link tanpa mengubah urutan bookmark di browser."
+  },
+  "size": {
+    "message": "Ukuran pintasan"
+  },
+  "sizeHint": {
+    "message": "Atur ruang untuk setiap pintasan."
+  },
+  "radius": {
+    "message": "Lengkung sudut"
+  },
+  "textSize": {
+    "message": "Ukuran judul"
+  },
+  "textSizeHint": {
+    "message": "Atur ukuran teks atau pilih nilai terendah untuk menyembunyikan judul."
+  },
+  "showAdd": {
+    "message": "Tampilkan tombol Tambah"
+  },
+  "showSettings": {
+    "message": "Tampilkan tombol Setelan"
+  },
+  "settingsHint": {
+    "message": "Setelan juga bisa dibuka dengan mengklik kanan halaman ini."
+  },
+  "showSearch": {
+    "message": "Tampilkan penelusuran cepat"
+  },
+  "remember": {
+    "message": "Ingat folder terakhir"
+  },
+  "rememberHint": {
+    "message": "Buka tab baru di folder yang terakhir dibuka."
+  },
+  "openNew": {
+    "message": "Buka link di tab baru"
+  },
+  "disableDrag": {
+    "message": "Nonaktifkan tarik lalu lepas"
+  },
+  "focusHint": {
+    "message": "Gunakan tombol ini saat fokus ada di halaman. Tekan Tab untuk keluar dari kolom URL."
+  },
+  "navigate": {
+    "message": "Berpindah antarpintasan"
+  },
+  "escapeHint": {
+    "message": "Tutup penelusuran atau naik satu tingkat"
+  },
+  "aboutSetting": {
+    "message": "Tentang · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Reset ke default · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Tambahkan item"
+  },
+  "addLabel": {
+    "message": "Tambahkan pintasan atau folder"
+  },
+  "getStarted": {
+    "message": "Tambahkan pintasan atau folder untuk memulai."
+  },
+  "folderPath": {
+    "message": "Jalur folder"
+  },
+  "openFolder": {
+    "message": "Buka folder “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Buka “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Tindakan untuk “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Buka semua di tab baru"
+  },
+  "copyName": {
+    "message": "$value$ (salinan)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "“$value$” dihapus",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Periksa folder asal dan coba pulihkan lagi."
+  },
+  "copyError": {
+    "message": "Item tidak dapat diduplikasi."
+  },
+  "moveError": {
+    "message": "Item tidak dapat dipindahkan."
+  },
+  "metadataError": {
+    "message": "Bookmark tersimpan, tetapi beberapa setelan folder gagal disimpan."
+  },
+  "saveError": {
+    "message": "Gagal menyimpan. Periksa folder dan coba lagi."
+  },
+  "deleteError": {
+    "message": "Gagal menghapus. Coba lagi."
+  },
+  "addAnyway": {
+    "message": "Tetap tambahkan"
+  },
+  "editFolder": {
+    "message": "Edit folder"
+  },
+  "deleteFolder": {
+    "message": "Hapus folder"
+  },
+  "deleteDial": {
+    "message": "Hapus pintasan"
+  },
+  "addHint": {
+    "message": "Pilih yang ingin ditambahkan ke folder ini."
+  },
+  "deleteHint": {
+    "message": "Item juga akan dihapus dari bookmark browser."
+  },
+  "editFolderHint": {
+    "message": "Ubah nama atau ikon folder."
+  },
+  "editDialHint": {
+    "message": "Ubah nama, alamat, atau folder."
+  },
+  "keepFolder": {
+    "message": "Pertahankan folder"
+  },
+  "keepDial": {
+    "message": "Pertahankan pintasan"
+  },
+  "confirmFolder": {
+    "message": "Hapus “$value$” dan semua isinya?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Hapus “$value$”?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Jenis item"
+  },
+  "dial": {
+    "message": "Pintasan"
+  },
+  "folderName": {
+    "message": "Nama folder"
+  },
+  "enterFolder": {
+    "message": "Masukkan nama folder."
+  },
+  "enterDial": {
+    "message": "Masukkan nama pintasan."
+  },
+  "enterAddress": {
+    "message": "Masukkan alamat web."
+  },
+  "invalidAddress": {
+    "message": "Masukkan alamat yang valid, misalnya https://example.com."
+  },
+  "folderIcon": {
+    "message": "Ikon folder"
+  },
+  "available": {
+    "message": "Tersedia: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Cari ikon"
+  },
+  "noIcons": {
+    "message": "Tidak ada ikon untuk “$value$”.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Ikon folder"
+  },
+  "more": {
+    "message": "Tampilkan $value$ lagi",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Tutup setelan"
+  },
+  "general": {
+    "message": "Umum"
+  },
+  "appearance": {
+    "message": "Tampilan"
+  },
+  "layout": {
+    "message": "Tata letak"
+  },
+  "languageCode": {
+    "message": "id"
+  }
+}

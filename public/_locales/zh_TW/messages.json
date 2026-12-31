@@ -1,0 +1,557 @@
+{
+  "newTab": {
+    "message": "新分頁"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "openSettings": {
+    "message": "開啟設定"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "about": {
+    "message": "關於"
+  },
+  "whatsNew": {
+    "message": "最新功能"
+  },
+  "automatic": {
+    "message": "自動"
+  },
+  "presets": {
+    "message": "預設配色"
+  },
+  "bgColor": {
+    "message": "背景顏色"
+  },
+  "textColor": {
+    "message": "文字顏色"
+  },
+  "or": {
+    "message": "或"
+  },
+  "upload": {
+    "message": "上傳背景圖片"
+  },
+  "chooseImage": {
+    "message": "選擇圖片"
+  },
+  "replace": {
+    "message": "更換"
+  },
+  "reset": {
+    "message": "還原預設值"
+  },
+  "resetAll": {
+    "message": "重設所有設定"
+  },
+  "columns": {
+    "message": "欄數"
+  },
+  "none": {
+    "message": "無"
+  },
+  "shortcuts": {
+    "message": "快速鍵"
+  },
+  "openItem": {
+    "message": "開啟所選項目"
+  },
+  "home": {
+    "message": "首頁"
+  },
+  "search": {
+    "message": "搜尋網站捷徑"
+  },
+  "noResults": {
+    "message": "找不到相符的項目"
+  },
+  "undo": {
+    "message": "復原"
+  },
+  "retry": {
+    "message": "再試一次"
+  },
+  "folder": {
+    "message": "資料夾"
+  },
+  "untitled": {
+    "message": "未命名"
+  },
+  "empty": {
+    "message": "這個資料夾是空的"
+  },
+  "duplicateWarning": {
+    "message": "網站捷徑中已有這個網址。"
+  },
+  "edit": {
+    "message": "編輯"
+  },
+  "delete": {
+    "message": "刪除"
+  },
+  "duplicate": {
+    "message": "建立副本"
+  },
+  "addDial": {
+    "message": "新增網站捷徑"
+  },
+  "addFolder": {
+    "message": "新增資料夾"
+  },
+  "editDial": {
+    "message": "編輯網站捷徑"
+  },
+  "saveChanges": {
+    "message": "儲存變更"
+  },
+  "discard": {
+    "message": "捨棄變更"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "webAddress": {
+    "message": "網址"
+  },
+  "dialName": {
+    "message": "捷徑名稱"
+  },
+  "description": {
+    "message": "將瀏覽器書籤變成網站捷徑，打造簡潔、快速又能自訂的新分頁。"
+  },
+  "addPage": {
+    "message": "將這個網頁加入網站捷徑"
+  },
+  "addLink": {
+    "message": "將連結加入網站捷徑"
+  },
+  "toggleSettings": {
+    "message": "開啟或關閉設定"
+  },
+  "settingsIntro": {
+    "message": "自訂新分頁的外觀和操作方式。"
+  },
+  "aboutHint": {
+    "message": "查看新功能、提供意見或支持後續開發。"
+  },
+  "review": {
+    "message": "撰寫評論"
+  },
+  "support": {
+    "message": "贊助開發"
+  },
+  "supportTitle": {
+    "message": "支持 Nice Speed Dials 持續開發"
+  },
+  "supportHint": {
+    "message": "一點小額贊助，就能幫助這個獨立開發的專案持續改進。"
+  },
+  "supportBody": {
+    "message": "如果 Nice Speed Dials 讓你的新分頁更簡潔、操作更快速，歡迎贊助開發。每一筆贊助都會用於後續更新和功能改進。"
+  },
+  "later": {
+    "message": "稍後再說"
+  },
+  "supportProject": {
+    "message": "贊助這個專案"
+  },
+  "releaseNotes": {
+    "message": "版本資訊"
+  },
+  "isHere": {
+    "message": "$value$ 推出了",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "這次更新改善了你每天都會用到的新分頁。"
+  },
+  "watch": {
+    "message": "在 YouTube 上觀看"
+  },
+  "homeFolder": {
+    "message": "首頁資料夾"
+  },
+  "sourceHint": {
+    "message": "新分頁會顯示這個資料夾的內容。透過右鍵選單儲存的捷徑也會加到這裡。在這裡所做的變更也會套用到瀏覽器書籤。"
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (預設)"
+  },
+  "chooseFolder": {
+    "message": "選擇資料夾"
+  },
+  "restoreSource": {
+    "message": "使用預設資料夾"
+  },
+  "sourceError": {
+    "message": "無法選取這個資料夾，請再試一次。"
+  },
+  "loadError": {
+    "message": "無法開啟書籤。請再試一次，或到「設定」選擇其他資料夾。"
+  },
+  "mainBg": {
+    "message": "新分頁背景"
+  },
+  "bgHint": {
+    "message": "上傳圖片後，系統會優先顯示圖片。"
+  },
+  "dropImage": {
+    "message": "將圖片拖曳到這裡，或選擇檔案。"
+  },
+  "formats": {
+    "message": "支援 PNG、JPG、WebP 或 GIF，檔案大小上限為 1.5 MB。"
+  },
+  "preview": {
+    "message": "目前的背景圖片預覽"
+  },
+  "imageActive": {
+    "message": "使用中的背景圖片"
+  },
+  "customImage": {
+    "message": "自訂圖片"
+  },
+  "imageHint": {
+    "message": "使用這張圖片時，背景顏色會被取代。"
+  },
+  "removeImage": {
+    "message": "移除背景圖片"
+  },
+  "imageError": {
+    "message": "無法使用這張圖片"
+  },
+  "oneImage": {
+    "message": "一次只能選擇一張圖片。"
+  },
+  "imageFile": {
+    "message": "請選擇圖片檔。"
+  },
+  "tooLarge": {
+    "message": "請選擇小於 1.5 MB 的圖片。"
+  },
+  "tooSmall": {
+    "message": "這個圖片檔是空的，請選擇其他檔案。"
+  },
+  "badFile": {
+    "message": "無法讀取這張圖片，請選擇其他檔案。"
+  },
+  "fileExists": {
+    "message": "已選取這張圖片。"
+  },
+  "dim": {
+    "message": "背景變暗程度"
+  },
+  "blur": {
+    "message": "背景模糊程度"
+  },
+  "textHint": {
+    "message": "變更新分頁上的文字顏色。"
+  },
+  "hex": {
+    "message": "$value$的十六進位色碼",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$的預設配色",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "從螢幕上挑選顏色"
+  },
+  "dark": {
+    "message": "深色模式"
+  },
+  "grid": {
+    "message": "格線"
+  },
+  "gridHint": {
+    "message": "設定欄數，列數會自動調整。"
+  },
+  "layoutError": {
+    "message": "無法儲存版面配置，請再試一次。"
+  },
+  "responsive": {
+    "message": "根據視窗寬度調整欄數"
+  },
+  "responsiveHint": {
+    "message": "空間不足時會減少顯示的欄數。你設定的欄數為上限。"
+  },
+  "foldersFirst": {
+    "message": "優先顯示資料夾"
+  },
+  "foldersFirstHint": {
+    "message": "將資料夾排在連結前面，不會變更瀏覽器中的書籤順序。"
+  },
+  "size": {
+    "message": "捷徑大小"
+  },
+  "sizeHint": {
+    "message": "設定每個網站捷徑佔用的空間。"
+  },
+  "radius": {
+    "message": "捷徑圓角大小"
+  },
+  "textSize": {
+    "message": "捷徑文字大小"
+  },
+  "textSizeHint": {
+    "message": "調整捷徑名稱的文字大小。選擇「無」即可隱藏名稱。"
+  },
+  "showAdd": {
+    "message": "顯示「新增」按鈕"
+  },
+  "showSettings": {
+    "message": "顯示「設定」按鈕"
+  },
+  "settingsHint": {
+    "message": "你仍可在這個頁面按一下滑鼠右鍵，從選單開啟「設定」。"
+  },
+  "showSearch": {
+    "message": "顯示快速搜尋"
+  },
+  "remember": {
+    "message": "記住上次開啟的資料夾"
+  },
+  "rememberHint": {
+    "message": "開啟新分頁時，顯示上次開啟的資料夾。"
+  },
+  "openNew": {
+    "message": "在新分頁中開啟連結"
+  },
+  "disableDrag": {
+    "message": "停用拖曳功能"
+  },
+  "focusHint": {
+    "message": "焦點在網頁上時才能使用這些快速鍵。按 Tab 鍵即可將焦點移出網址列。"
+  },
+  "navigate": {
+    "message": "在捷徑之間移動"
+  },
+  "escapeHint": {
+    "message": "關閉搜尋或回到上一層資料夾"
+  },
+  "aboutSetting": {
+    "message": "關於「$value$」",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "將「$value$」還原為預設值",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "增加"
+  },
+  "decrement": {
+    "message": "減少"
+  },
+  "addItem": {
+    "message": "新增項目"
+  },
+  "addLabel": {
+    "message": "新增網站捷徑或資料夾"
+  },
+  "getStarted": {
+    "message": "新增網站捷徑或資料夾即可開始使用。"
+  },
+  "folderPath": {
+    "message": "資料夾路徑"
+  },
+  "openFolder": {
+    "message": "開啟「$value$」資料夾",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "開啟「$value$」",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "「$value$」的操作選單",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "在新分頁中開啟所有連結"
+  },
+  "copyName": {
+    "message": "$value$ (副本)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "已刪除「$value$」",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "無法還原這個項目。請檢查原本的資料夾，然後再試一次。"
+  },
+  "copyError": {
+    "message": "無法建立這個項目的副本。"
+  },
+  "moveError": {
+    "message": "無法移動這個項目。"
+  },
+  "metadataError": {
+    "message": "已儲存書籤，但無法儲存部分資料夾設定。"
+  },
+  "saveError": {
+    "message": "無法儲存變更。請檢查資料夾，然後再試一次。"
+  },
+  "deleteError": {
+    "message": "無法刪除這個項目，請再試一次。"
+  },
+  "addAnyway": {
+    "message": "仍要新增"
+  },
+  "editFolder": {
+    "message": "編輯資料夾"
+  },
+  "deleteFolder": {
+    "message": "刪除資料夾"
+  },
+  "deleteDial": {
+    "message": "刪除網站捷徑"
+  },
+  "addHint": {
+    "message": "選擇要加入這個資料夾的項目類型。"
+  },
+  "deleteHint": {
+    "message": "這項操作也會刪除瀏覽器書籤中的對應項目。"
+  },
+  "editFolderHint": {
+    "message": "變更資料夾名稱或圖示。"
+  },
+  "editDialHint": {
+    "message": "變更捷徑名稱、網址或所在的資料夾。"
+  },
+  "keepFolder": {
+    "message": "保留資料夾"
+  },
+  "keepDial": {
+    "message": "保留網站捷徑"
+  },
+  "confirmFolder": {
+    "message": "要刪除「$value$」和其中的所有項目嗎？",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "要刪除「$value$」嗎？",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "項目類型"
+  },
+  "dial": {
+    "message": "網站捷徑"
+  },
+  "folderName": {
+    "message": "資料夾名稱"
+  },
+  "enterFolder": {
+    "message": "請輸入資料夾名稱。"
+  },
+  "enterDial": {
+    "message": "請輸入捷徑名稱。"
+  },
+  "enterAddress": {
+    "message": "請輸入網址。"
+  },
+  "invalidAddress": {
+    "message": "請輸入有效的網址，例如 https://example.com。"
+  },
+  "folderIcon": {
+    "message": "資料夾圖示"
+  },
+  "available": {
+    "message": "有 $value$ 個圖示可供選擇",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "搜尋圖示"
+  },
+  "noIcons": {
+    "message": "找不到符合「$value$」的圖示。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "資料夾圖示"
+  },
+  "more": {
+    "message": "再顯示 $value$ 個",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "關閉設定"
+  },
+  "general": {
+    "message": "一般"
+  },
+  "appearance": {
+    "message": "外觀"
+  },
+  "layout": {
+    "message": "版面配置"
+  },
+  "languageCode": {
+    "message": "zh-TW"
+  }
+}

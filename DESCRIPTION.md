@@ -48,6 +48,7 @@ Try Nice Speed Dials today and streamline your browsing experience!
 - Save links directly, drag into folders and undo a deletion
 - Fit the grid to the window and optionally show folders first
 - Dim or blur uploaded background images
+- Interface available in 20 languages
 - Choose Chrome-style background and text presets that adapt to light and dark
   mode, or set your own hex colors
 - Upload your own background image and adjust the grid, dial size, and titles
@@ -56,7 +57,6 @@ Try Nice Speed Dials today and streamline your browsing experience!
 ### Future Plan:
 
 - More options for customization
-- Language localization
 - Import and export speed dials
 - More features to come!
 

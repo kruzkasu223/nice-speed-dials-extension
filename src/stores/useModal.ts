@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import { browser } from "wxt/browser"
 import { hasUrl } from "~/utils/speedDialBookmarks"
 import { createMemo, createSignal, createEffect, on } from "solid-js"
@@ -43,17 +44,14 @@ export const getModalValidationErrors = (
   if (type !== "EDIT" && type !== "ADD") return errors
 
   if (!data?.title?.trim()) {
-    errors.title =
-      data?.kind === "folder"
-        ? "Enter a folder name."
-        : "Enter a speed dial name."
+    errors.title = data?.kind === "folder" ? t("enterFolder") : t("enterDial")
   }
 
   if (data?.kind !== "folder") {
     if (!data?.url?.trim()) {
-      errors.url = "Enter a web address."
+      errors.url = t("enterAddress")
     } else if (!isUrlValid(data.url)) {
-      errors.url = "Enter a valid web address, such as https://example.com."
+      errors.url = t("invalidAddress")
     }
   }
 
@@ -155,10 +153,7 @@ if (/^save-[0-9a-f-]{36}$/.test(pendingKey)) {
           parentId: folderTree()?.id,
           kind: "bookmark",
         })
-        if (!draft.duplicate)
-          setSaveError(
-            "Couldn’t save your changes. Check the folder and try again."
-          )
+        if (!draft.duplicate) setSaveError(t("saveError"))
         await browser.storage.session.remove(pendingKey)
       })
       .catch(console.error)
@@ -184,11 +179,7 @@ const handleModalOnSubmit = async () => {
       if (modalData() === data) closeModal()
     } catch {
       if (modalData() === data)
-        setSaveError(
-          type === "DELETE"
-            ? "Couldn’t delete this item. Try again."
-            : "Couldn’t save your changes. Check the folder and try again."
-        )
+        setSaveError(type === "DELETE" ? t("deleteError") : t("saveError"))
     } finally {
       setSaving(false)
     }

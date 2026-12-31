@@ -1,0 +1,557 @@
+{
+  "newTab": {
+    "message": "Новая вкладка"
+  },
+  "settings": {
+    "message": "Настройки"
+  },
+  "openSettings": {
+    "message": "Открыть настройки"
+  },
+  "close": {
+    "message": "Закрыть"
+  },
+  "about": {
+    "message": "О продукте"
+  },
+  "whatsNew": {
+    "message": "Что нового"
+  },
+  "automatic": {
+    "message": "Авто"
+  },
+  "presets": {
+    "message": "По умолчанию"
+  },
+  "bgColor": {
+    "message": "Цвет фона"
+  },
+  "textColor": {
+    "message": "Цвет текста"
+  },
+  "or": {
+    "message": "ИЛИ"
+  },
+  "upload": {
+    "message": "Загрузить изображение"
+  },
+  "chooseImage": {
+    "message": "Выбрать файл"
+  },
+  "replace": {
+    "message": "Заменить"
+  },
+  "reset": {
+    "message": "Сбросить"
+  },
+  "resetAll": {
+    "message": "Сбросить настройки"
+  },
+  "columns": {
+    "message": "Столбцы"
+  },
+  "none": {
+    "message": "Нет"
+  },
+  "shortcuts": {
+    "message": "Горячие клавиши"
+  },
+  "openItem": {
+    "message": "Открыть"
+  },
+  "home": {
+    "message": "Главная страница"
+  },
+  "search": {
+    "message": "Искать в закладках"
+  },
+  "noResults": {
+    "message": "Ничего не найдено."
+  },
+  "undo": {
+    "message": "Отмена"
+  },
+  "retry": {
+    "message": "Повторить"
+  },
+  "folder": {
+    "message": "Папка"
+  },
+  "untitled": {
+    "message": "Без имени"
+  },
+  "empty": {
+    "message": "Папка пуста"
+  },
+  "duplicateWarning": {
+    "message": "Ярлык уже добавлен."
+  },
+  "edit": {
+    "message": "Изменить"
+  },
+  "delete": {
+    "message": "Удалить"
+  },
+  "duplicate": {
+    "message": "Дублировать"
+  },
+  "addDial": {
+    "message": "Новый ярлык"
+  },
+  "addFolder": {
+    "message": "Добавление папки"
+  },
+  "editDial": {
+    "message": "Изменить ярлык"
+  },
+  "saveChanges": {
+    "message": "Сохранить"
+  },
+  "discard": {
+    "message": "Отменить"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Название"
+  },
+  "description": {
+    "message": "Быстрая настраиваемая страница новой вкладки с закладками браузера."
+  },
+  "addPage": {
+    "message": "Добавить в Speed Dials"
+  },
+  "addLink": {
+    "message": "Сохранить ссылку в Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Показать или скрыть настройки"
+  },
+  "settingsIntro": {
+    "message": "Настройте внешний вид и поведение новой вкладки."
+  },
+  "aboutHint": {
+    "message": "Узнайте о нововведениях, оставьте отзыв или поддержите проект."
+  },
+  "review": {
+    "message": "Оставить отзыв"
+  },
+  "support": {
+    "message": "Поддержать разработку"
+  },
+  "supportTitle": {
+    "message": "Поддержать разработку · Nice Speed Dials"
+  },
+  "supportHint": {
+    "message": "Ваша помощь позволяет развивать этот независимый проект."
+  },
+  "supportBody": {
+    "message": "Если вам нравится Nice Speed Dials, вы можете помочь с выпуском следующих обновлений."
+  },
+  "later": {
+    "message": "Позже"
+  },
+  "supportProject": {
+    "message": "Поддержать разработку"
+  },
+  "releaseNotes": {
+    "message": "История изменений"
+  },
+  "isHere": {
+    "message": "Вышла версия $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Что изменилось на странице новой вкладки."
+  },
+  "watch": {
+    "message": "Смотреть на YouTube"
+  },
+  "homeFolder": {
+    "message": "Начальная папка"
+  },
+  "sourceHint": {
+    "message": "Здесь открываются новые вкладки и сохраняются ссылки из контекстного меню. Изменения затрагивают закладки браузера."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (по умолчанию)"
+  },
+  "chooseFolder": {
+    "message": "Выбрать папку"
+  },
+  "restoreSource": {
+    "message": "Вернуть стандартную папку"
+  },
+  "sourceError": {
+    "message": "Не удалось выбрать папку. Повторите попытку."
+  },
+  "loadError": {
+    "message": "Не удалось открыть закладки. Попробуйте ещё раз или выберите другую папку в настройках."
+  },
+  "mainBg": {
+    "message": "Фон страницы"
+  },
+  "bgHint": {
+    "message": "Изображение заменяет цвет фона."
+  },
+  "dropImage": {
+    "message": "Перетащите сюда изображение или выберите файл."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Предпросмотр фона"
+  },
+  "imageActive": {
+    "message": "Фоновое изображение включено"
+  },
+  "customImage": {
+    "message": "Своё изображение"
+  },
+  "imageHint": {
+    "message": "Изображение заменяет цвет фона."
+  },
+  "removeImage": {
+    "message": "Убрать фоновое изображение"
+  },
+  "imageError": {
+    "message": "Не удалось использовать изображение"
+  },
+  "oneImage": {
+    "message": "Выберите одно изображение."
+  },
+  "imageFile": {
+    "message": "Выберите файл изображения."
+  },
+  "tooLarge": {
+    "message": "Выберите изображение меньше 1,5 МБ."
+  },
+  "tooSmall": {
+    "message": "Файл пуст. Выберите другой."
+  },
+  "badFile": {
+    "message": "Не удалось прочитать файл. Выберите другой."
+  },
+  "fileExists": {
+    "message": "Это изображение уже выбрано."
+  },
+  "dim": {
+    "message": "Затемнение фона"
+  },
+  "blur": {
+    "message": "Размытие фона"
+  },
+  "textHint": {
+    "message": "Меняет цвет текста на новой вкладке."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · По умолчанию",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Выбрать цвет на экране"
+  },
+  "dark": {
+    "message": "Тёмный режим"
+  },
+  "grid": {
+    "message": "Сетка"
+  },
+  "gridHint": {
+    "message": "Укажите число столбцов. Количество строк подбирается автоматически."
+  },
+  "layoutError": {
+    "message": "Не удалось сохранить раскладку. Повторите попытку."
+  },
+  "responsive": {
+    "message": "Подгонять столбцы под ширину окна"
+  },
+  "responsiveHint": {
+    "message": "Если места мало, столбцов будет меньше. Указанное число столбцов — максимальное."
+  },
+  "foldersFirst": {
+    "message": "Сначала показывать папки"
+  },
+  "foldersFirstHint": {
+    "message": "Папки отображаются перед ссылками. Порядок закладок в браузере не меняется."
+  },
+  "size": {
+    "message": "Размер ярлыков"
+  },
+  "sizeHint": {
+    "message": "Настройте размер каждой плитки."
+  },
+  "radius": {
+    "message": "Скругление углов"
+  },
+  "textSize": {
+    "message": "Размер подписей"
+  },
+  "textSizeHint": {
+    "message": "Выберите размер шрифта или установите минимум, чтобы скрыть подписи."
+  },
+  "showAdd": {
+    "message": "Показывать кнопку добавления"
+  },
+  "showSettings": {
+    "message": "Показывать кнопку настроек"
+  },
+  "settingsHint": {
+    "message": "Настройки также можно открыть правой кнопкой мыши на странице."
+  },
+  "showSearch": {
+    "message": "Показывать быстрый поиск"
+  },
+  "remember": {
+    "message": "Запоминать последнюю папку"
+  },
+  "rememberHint": {
+    "message": "Открывать новые вкладки в последней посещённой папке."
+  },
+  "openNew": {
+    "message": "Открывать ссылки в новой вкладке"
+  },
+  "disableDrag": {
+    "message": "Отключить перетаскивание"
+  },
+  "focusHint": {
+    "message": "Клавиши действуют, когда фокус на странице. Нажмите Tab, чтобы выйти из адресной строки."
+  },
+  "navigate": {
+    "message": "Переход между ярлыками"
+  },
+  "escapeHint": {
+    "message": "Закрыть поиск или перейти на уровень выше"
+  },
+  "aboutSetting": {
+    "message": "О продукте · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Сбросить · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Добавить элемент"
+  },
+  "addLabel": {
+    "message": "Добавить ярлык или папку"
+  },
+  "getStarted": {
+    "message": "Для начала добавьте ярлык или папку."
+  },
+  "folderPath": {
+    "message": "Путь к папке"
+  },
+  "openFolder": {
+    "message": "Открыть папку «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Открыть «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Действия с «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Открыть всё в новых вкладках"
+  },
+  "copyName": {
+    "message": "$value$ (копия)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Удалено: «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Проверьте исходную папку и повторите восстановление."
+  },
+  "copyError": {
+    "message": "Не удалось создать копию."
+  },
+  "moveError": {
+    "message": "Не удалось переместить элемент."
+  },
+  "metadataError": {
+    "message": "Закладки сохранены, но часть настроек папок сохранить не удалось."
+  },
+  "saveError": {
+    "message": "Ошибка сохранения. Проверьте папку и повторите попытку."
+  },
+  "deleteError": {
+    "message": "Не удалось удалить элемент. Повторите попытку."
+  },
+  "addAnyway": {
+    "message": "Всё равно добавить"
+  },
+  "editFolder": {
+    "message": "Изменить папку"
+  },
+  "deleteFolder": {
+    "message": "Удалить папку"
+  },
+  "deleteDial": {
+    "message": "Удалить ярлык"
+  },
+  "addHint": {
+    "message": "Выберите, что добавить в папку."
+  },
+  "deleteHint": {
+    "message": "Элемент также будет удалён из закладок браузера."
+  },
+  "editFolderHint": {
+    "message": "Измените название или значок папки."
+  },
+  "editDialHint": {
+    "message": "Измените название, адрес или папку."
+  },
+  "keepFolder": {
+    "message": "Оставить папку"
+  },
+  "keepDial": {
+    "message": "Оставить ярлык"
+  },
+  "confirmFolder": {
+    "message": "Удалить «$value$» со всем содержимым?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Удалить «$value$»?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Тип элемента"
+  },
+  "dial": {
+    "message": "Ярлык"
+  },
+  "folderName": {
+    "message": "Название папки"
+  },
+  "enterFolder": {
+    "message": "Введите название папки."
+  },
+  "enterDial": {
+    "message": "Введите название ярлыка."
+  },
+  "enterAddress": {
+    "message": "Введите веб-адрес."
+  },
+  "invalidAddress": {
+    "message": "Введите корректный адрес, например https://example.com."
+  },
+  "folderIcon": {
+    "message": "Значок папки"
+  },
+  "available": {
+    "message": "Доступно: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Поиск значков"
+  },
+  "noIcons": {
+    "message": "По запросу «$value$» значки не найдены.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Значки папок"
+  },
+  "more": {
+    "message": "Показать ещё $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Закрыть настройки"
+  },
+  "general": {
+    "message": "Общие"
+  },
+  "appearance": {
+    "message": "Внешний вид"
+  },
+  "layout": {
+    "message": "Макет"
+  },
+  "languageCode": {
+    "message": "ru"
+  }
+}

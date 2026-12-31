@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import {
   FieldLabel,
   NumberInput as ArkNumberInput,
@@ -65,7 +66,7 @@ export const NumberInputDecrement = (
     <ArkNumberInput.DecrementTrigger
       {...rest}
       asChild={(triggerProps) => (
-        <Button {...triggerProps()} aria-label="Decrement" variant="ghost">
+        <Button {...triggerProps()} aria-label={t("decrement")} variant="ghost">
           {local.children ?? <MinusIcon aria-hidden="true" />}
         </Button>
       )}
@@ -90,7 +91,7 @@ export const NumberInputIncrement = (
     <ArkNumberInput.IncrementTrigger
       {...rest}
       asChild={(triggerProps) => (
-        <Button {...triggerProps()} aria-label="Increment" variant="ghost">
+        <Button {...triggerProps()} aria-label={t("increment")} variant="ghost">
           {local.children ?? <PlusIcon aria-hidden="true" />}
         </Button>
       )}

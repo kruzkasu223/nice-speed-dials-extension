@@ -8,6 +8,7 @@ import {
   restoring,
   undoDeletion,
 } from "~/stores"
+import { t } from "~/utils/i18n"
 import { Button } from "./ui/button"
 
 export function DialStatus() {
@@ -20,7 +21,8 @@ export function DialStatus() {
     <Show when={notice() || undoEntry()}>
       <div class="fixed bottom-5 inset-x-0 z-30 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-2 rounded-lg border border-border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
         <span role="status" class="min-w-0 truncate">
-          {notice() || `Deleted “${undoEntry()?.snapshot.title || "Untitled"}”`}
+          {notice() ||
+            t("deleted", undoEntry()?.snapshot.title || t("untitled"))}
         </span>
         <Show when={undoEntry()}>
           <Button
@@ -29,14 +31,14 @@ export function DialStatus() {
             disabled={restoring()}
             onClick={undoDeletion}
           >
-            Undo
+            {t("undo")}
           </Button>
         </Show>
         <Button
           variant="ghost"
           size="icon-xs"
           disabled={restoring()}
-          aria-label="Close"
+          aria-label={t("close")}
           onClick={() => (notice() ? setNotice("") : setUndoEntry())}
         >
           <XIcon />

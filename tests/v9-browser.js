@@ -1,6 +1,10 @@
 // Serve the production build at 4173. Only the isolated bookmark fixture is used.
 async function v9(page) {
   const base = "http://127.0.0.1:4173/"
+  const messages = await (
+    await page.request.get(base + "_locales/en/messages.json")
+  ).json()
+  await page.addInitScript((data) => (window.__messages = data), messages)
   await page.addInitScript({ path: "tests/fixtures/browser.js" })
   await page.addInitScript(() => {
     const f = window.__fixture

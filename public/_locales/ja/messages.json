@@ -1,0 +1,557 @@
+{
+  "newTab": {
+    "message": "新しいタブ"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "openSettings": {
+    "message": "設定を開く"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "about": {
+    "message": "概要"
+  },
+  "whatsNew": {
+    "message": "最新情報"
+  },
+  "automatic": {
+    "message": "自動"
+  },
+  "presets": {
+    "message": "デフォルト"
+  },
+  "bgColor": {
+    "message": "背景の色"
+  },
+  "textColor": {
+    "message": "テキストの色"
+  },
+  "or": {
+    "message": "または"
+  },
+  "upload": {
+    "message": "画像をアップロード"
+  },
+  "chooseImage": {
+    "message": "ファイルを選択"
+  },
+  "replace": {
+    "message": "置換"
+  },
+  "reset": {
+    "message": "デフォルトに戻す"
+  },
+  "resetAll": {
+    "message": "設定のリセット"
+  },
+  "columns": {
+    "message": "列"
+  },
+  "none": {
+    "message": "なし"
+  },
+  "shortcuts": {
+    "message": "ショートカット"
+  },
+  "openItem": {
+    "message": "開く"
+  },
+  "home": {
+    "message": "ホームページ"
+  },
+  "search": {
+    "message": "ブックマークを検索"
+  },
+  "noResults": {
+    "message": "一致する検索結果は見つかりませんでした"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "retry": {
+    "message": "もう一度お試しください"
+  },
+  "folder": {
+    "message": "フォルダ"
+  },
+  "untitled": {
+    "message": "無題"
+  },
+  "empty": {
+    "message": "このフォルダは空です"
+  },
+  "duplicateWarning": {
+    "message": "ショートカットがすでに存在します"
+  },
+  "edit": {
+    "message": "編集"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "duplicate": {
+    "message": "タブを複製"
+  },
+  "addDial": {
+    "message": "ショートカットを追加"
+  },
+  "addFolder": {
+    "message": "フォルダの追加"
+  },
+  "editDial": {
+    "message": "ショートカットの編集"
+  },
+  "saveChanges": {
+    "message": "変更を保存"
+  },
+  "discard": {
+    "message": "破棄"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "ニックネーム"
+  },
+  "description": {
+    "message": "ブラウザのブックマークを使って、軽快で自分好みの新しいタブに。"
+  },
+  "addPage": {
+    "message": "Speed Dials に追加"
+  },
+  "addLink": {
+    "message": "リンクを Speed Dials に保存"
+  },
+  "toggleSettings": {
+    "message": "設定を表示または非表示にする"
+  },
+  "settingsIntro": {
+    "message": "新しいタブの表示や動作を変更できます。"
+  },
+  "aboutHint": {
+    "message": "更新内容の確認、レビューの投稿、開発の支援ができます。"
+  },
+  "review": {
+    "message": "レビューを書く"
+  },
+  "support": {
+    "message": "開発を支援する"
+  },
+  "supportTitle": {
+    "message": "開発を支援する · Nice Speed Dials"
+  },
+  "supportHint": {
+    "message": "皆様のご支援が個人開発の力になります。"
+  },
+  "supportBody": {
+    "message": "Nice Speed Dials がお役に立っていれば、今後の改善に向けてご支援いただけると幸いです。"
+  },
+  "later": {
+    "message": "後で"
+  },
+  "supportProject": {
+    "message": "開発を支援する"
+  },
+  "releaseNotes": {
+    "message": "リリースノート"
+  },
+  "isHere": {
+    "message": "$value$ を公開しました",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "新しいタブの改善点をご紹介します。"
+  },
+  "watch": {
+    "message": "YouTube で見る"
+  },
+  "homeFolder": {
+    "message": "開始フォルダ"
+  },
+  "sourceHint": {
+    "message": "新しいタブで開くフォルダです。右クリックで保存したリンクもここに入ります。変更はブラウザのブックマークにも反映されます。"
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials（既定）"
+  },
+  "chooseFolder": {
+    "message": "フォルダを選択"
+  },
+  "restoreSource": {
+    "message": "既定のフォルダに戻す"
+  },
+  "sourceError": {
+    "message": "このフォルダは選択できません。もう一度お試しください。"
+  },
+  "loadError": {
+    "message": "ブックマークを開けません。再試行するか、設定で別のフォルダを選んでください。"
+  },
+  "mainBg": {
+    "message": "背景"
+  },
+  "bgHint": {
+    "message": "画像を選ぶと背景色の代わりに表示されます。"
+  },
+  "dropImage": {
+    "message": "画像をここにドロップするか、ファイルを選択してください。"
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "背景のプレビュー"
+  },
+  "imageActive": {
+    "message": "背景画像を使用中"
+  },
+  "customImage": {
+    "message": "カスタム画像"
+  },
+  "imageHint": {
+    "message": "画像を選ぶと背景色の代わりに表示されます。"
+  },
+  "removeImage": {
+    "message": "背景画像を削除"
+  },
+  "imageError": {
+    "message": "この画像は使用できません"
+  },
+  "oneImage": {
+    "message": "画像は 1 枚ずつ選んでください。"
+  },
+  "imageFile": {
+    "message": "画像ファイルを選んでください。"
+  },
+  "tooLarge": {
+    "message": "1.5 MB 未満の画像を選んでください。"
+  },
+  "tooSmall": {
+    "message": "ファイルが空です。別の画像を選んでください。"
+  },
+  "badFile": {
+    "message": "画像を読み込めません。別の画像を選んでください。"
+  },
+  "fileExists": {
+    "message": "この画像はすでに選択されています。"
+  },
+  "dim": {
+    "message": "背景を暗くする"
+  },
+  "blur": {
+    "message": "背景のぼかし"
+  },
+  "textHint": {
+    "message": "新しいタブの文字色を変更します。"
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · デフォルト",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "画面から色を選択"
+  },
+  "dark": {
+    "message": "ダークモード"
+  },
+  "grid": {
+    "message": "グリッド"
+  },
+  "gridHint": {
+    "message": "列数を指定します。行数は自動で調整されます。"
+  },
+  "layoutError": {
+    "message": "レイアウトを保存できません。もう一度お試しください。"
+  },
+  "responsive": {
+    "message": "ウィンドウ幅に合わせて列数を調整"
+  },
+  "responsiveHint": {
+    "message": "ウィンドウの幅が狭いときは、列数を減らします。設定した列数が上限です。"
+  },
+  "foldersFirst": {
+    "message": "フォルダを先に表示"
+  },
+  "foldersFirstHint": {
+    "message": "フォルダをリンクより先に表示します。ブラウザのブックマークの順序は変わりません。"
+  },
+  "size": {
+    "message": "ショートカットのサイズ"
+  },
+  "sizeHint": {
+    "message": "各ショートカットの表示領域を調整します。"
+  },
+  "radius": {
+    "message": "角の丸み"
+  },
+  "textSize": {
+    "message": "タイトルの文字サイズ"
+  },
+  "textSizeHint": {
+    "message": "最小にするとタイトルが非表示になります。"
+  },
+  "showAdd": {
+    "message": "追加ボタンを表示"
+  },
+  "showSettings": {
+    "message": "設定ボタンを表示"
+  },
+  "settingsHint": {
+    "message": "ページを右クリックして設定を開くこともできます。"
+  },
+  "showSearch": {
+    "message": "クイック検索を表示"
+  },
+  "remember": {
+    "message": "最後に開いたフォルダを記憶"
+  },
+  "rememberHint": {
+    "message": "新しいタブで前回のフォルダを開きます。"
+  },
+  "openNew": {
+    "message": "リンクを新しいタブで開く"
+  },
+  "disableDrag": {
+    "message": "ドラッグ＆ドロップを無効にする"
+  },
+  "focusHint": {
+    "message": "ページにフォーカスがあるときに使えます。Tab キーでアドレスバーから移動します。"
+  },
+  "navigate": {
+    "message": "ショートカット間を移動"
+  },
+  "escapeHint": {
+    "message": "検索を閉じる、または上の階層に戻る"
+  },
+  "aboutSetting": {
+    "message": "概要 · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "デフォルトに戻す · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "項目を追加"
+  },
+  "addLabel": {
+    "message": "ショートカットまたはフォルダを追加"
+  },
+  "getStarted": {
+    "message": "ショートカットかフォルダを追加してください。"
+  },
+  "folderPath": {
+    "message": "フォルダの階層"
+  },
+  "openFolder": {
+    "message": "フォルダ「$value$」を開く",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "「$value$」を開く",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "「$value$」の操作",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "すべて新しいタブで開く"
+  },
+  "copyName": {
+    "message": "$value$（コピー）",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "「$value$」を削除しました",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "元のフォルダを確認して、もう一度復元してください。"
+  },
+  "copyError": {
+    "message": "複製できませんでした。"
+  },
+  "moveError": {
+    "message": "移動できませんでした。"
+  },
+  "metadataError": {
+    "message": "ブックマークを保存しましたが、一部のフォルダ設定を保存できませんでした。"
+  },
+  "saveError": {
+    "message": "保存できませんでした。フォルダを確認して再試行してください。"
+  },
+  "deleteError": {
+    "message": "削除できませんでした。再試行してください。"
+  },
+  "addAnyway": {
+    "message": "そのまま追加"
+  },
+  "editFolder": {
+    "message": "フォルダを編集"
+  },
+  "deleteFolder": {
+    "message": "フォルダを削除"
+  },
+  "deleteDial": {
+    "message": "ショートカットを削除"
+  },
+  "addHint": {
+    "message": "フォルダに追加する項目を選んでください。"
+  },
+  "deleteHint": {
+    "message": "ブラウザのブックマークからも削除されます。"
+  },
+  "editFolderHint": {
+    "message": "フォルダ名やアイコンを変更します。"
+  },
+  "editDialHint": {
+    "message": "名前、URL、フォルダを変更します。"
+  },
+  "keepFolder": {
+    "message": "フォルダを残す"
+  },
+  "keepDial": {
+    "message": "ショートカットを残す"
+  },
+  "confirmFolder": {
+    "message": "「$value$」とその中身をすべて削除しますか？",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "「$value$」を削除しますか？",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "項目の種類"
+  },
+  "dial": {
+    "message": "ショートカット"
+  },
+  "folderName": {
+    "message": "フォルダ名"
+  },
+  "enterFolder": {
+    "message": "フォルダ名を入力してください。"
+  },
+  "enterDial": {
+    "message": "ショートカット名を入力してください。"
+  },
+  "enterAddress": {
+    "message": "URL を入力してください。"
+  },
+  "invalidAddress": {
+    "message": "有効な URL を入力してください（例 https://example.com）。"
+  },
+  "folderIcon": {
+    "message": "フォルダのアイコン"
+  },
+  "available": {
+    "message": "$value$ 個から選択可能",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "アイコンを検索"
+  },
+  "noIcons": {
+    "message": "「$value$」に一致するアイコンはありません。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "フォルダのアイコン一覧"
+  },
+  "more": {
+    "message": "さらに $value$ 個表示",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "設定を閉じる"
+  },
+  "general": {
+    "message": "全般"
+  },
+  "appearance": {
+    "message": "デザイン"
+  },
+  "layout": {
+    "message": "レイアウト"
+  },
+  "languageCode": {
+    "message": "ja"
+  }
+}

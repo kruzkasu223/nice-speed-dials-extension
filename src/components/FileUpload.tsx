@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import {
   CircleAlertIcon,
   ImageIcon,
@@ -15,12 +16,12 @@ import { Text } from "~/components/ui/text"
 import type { FileUploadFileError } from "@ark-ui/solid/file-upload"
 
 const errorMessages: Record<FileUploadFileError, string> = {
-  TOO_MANY_FILES: "Choose one image at a time.",
-  FILE_INVALID_TYPE: "Choose an image file.",
-  FILE_TOO_LARGE: "Choose an image smaller than 1.5 MB.",
-  FILE_TOO_SMALL: "That image is empty. Choose another file.",
-  FILE_INVALID: "That image could not be read. Choose another file.",
-  FILE_EXISTS: "That image is already selected.",
+  TOO_MANY_FILES: t("oneImage"),
+  FILE_INVALID_TYPE: t("imageFile"),
+  FILE_TOO_LARGE: t("tooLarge"),
+  FILE_TOO_SMALL: t("tooSmall"),
+  FILE_INVALID: t("badFile"),
+  FILE_EXISTS: t("fileExists"),
 }
 
 export const FileUpload = (
@@ -61,23 +62,19 @@ export const FileUpload = (
           <SharkFileUpload.Dropzone class="gap-3 py-7 transition-colors duration-200">
             <SharkFileUpload.DropzoneIcon />
             <div class="space-y-1">
-              <SharkFileUpload.Title>
-                Upload a background image
-              </SharkFileUpload.Title>
+              <SharkFileUpload.Title>{t("upload")}</SharkFileUpload.Title>
               <SharkFileUpload.Description>
-                Drop an image here or choose a file.
+                {t("dropImage")}
               </SharkFileUpload.Description>
             </div>
             <SharkFileUpload.Trigger
               asChild={(triggerProps) => (
                 <Button {...triggerProps()} size="sm">
-                  <UploadIcon aria-hidden="true" /> Choose image
+                  <UploadIcon aria-hidden="true" /> {t("chooseImage")}
                 </Button>
               )}
             />
-            <SharkFileUpload.Helper>
-              PNG, JPG, WebP, or GIF, up to 1.5 MB.
-            </SharkFileUpload.Helper>
+            <SharkFileUpload.Helper>{t("formats")}</SharkFileUpload.Helper>
           </SharkFileUpload.Dropzone>
         }
       >
@@ -85,7 +82,7 @@ export const FileUpload = (
           <section class="overflow-hidden rounded-xl border bg-card fade-in-0 slide-in-from-top-3 animate-in motion-reduce:animate-none!">
             <div class="relative aspect-16/8 overflow-hidden bg-muted">
               <img
-                alt="Current background image preview"
+                alt={t("preview")}
                 class="size-full object-cover"
                 src={image()}
               />
@@ -94,29 +91,29 @@ export const FileUpload = (
                 <span class="flex size-7 items-center justify-center rounded-lg bg-background/80 text-foreground shadow-sm">
                   <ImageIcon aria-hidden="true" class="size-3.5" />
                 </span>
-                Background image in use
+                {t("imageActive")}
               </div>
             </div>
 
             <div class="flex items-center justify-between gap-3 p-3">
               <div class="min-w-0">
-                <p class="font-medium text-sm">Custom image</p>
+                <p class="font-medium text-sm">{t("customImage")}</p>
                 <p class="mt-0.5 text-muted-foreground text-xs">
-                  Replaces the background color while active.
+                  {t("imageHint")}
                 </p>
               </div>
               <div class="flex shrink-0 items-center gap-1">
                 <SharkFileUpload.Trigger
                   asChild={(triggerProps) => (
                     <Button {...triggerProps()} size="sm" variant="outline">
-                      <UploadIcon aria-hidden="true" /> Replace
+                      <UploadIcon aria-hidden="true" /> {t("replace")}
                     </Button>
                   )}
                 />
                 <SharkFileUpload.Context>
                   {(fileUpload) => (
                     <Button
-                      aria-label="Remove background image"
+                      aria-label={t("removeImage")}
                       class="hover:bg-destructive/10 hover:text-destructive dark:hover:bg-destructive-foreground/10 dark:hover:text-destructive-foreground"
                       onClick={() => {
                         fileUpload().clearFiles()
@@ -141,12 +138,9 @@ export const FileUpload = (
             {(error) => (
               <Alert.Root role="alert" variant="destructive">
                 <CircleAlertIcon aria-hidden="true" />
-                <Alert.Title>Couldn’t use that image</Alert.Title>
+                <Alert.Title>{t("imageError")}</Alert.Title>
                 <Alert.Description>
-                  <Text size="sm">
-                    {errorMessages[error] ||
-                      "That image could not be read. Choose another file."}
-                  </Text>
+                  <Text size="sm">{errorMessages[error] || t("badFile")}</Text>
                 </Alert.Description>
               </Alert.Root>
             )}

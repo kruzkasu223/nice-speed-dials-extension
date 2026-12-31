@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import { For, createMemo, splitProps } from "solid-js"
 import {
   ColorPicker as ParkColorPicker,
@@ -88,7 +89,11 @@ export const ColorPicker = (props: ColorPickerProps) => {
           channel="hex"
           class="max-w-40"
           asChild={(inputProps) => (
-            <Input {...inputProps()} aria-label={`${local.label} hex code`} />
+            <Input
+              {...inputProps()}
+              dir="ltr"
+              aria-label={t("hex", local.label)}
+            />
           )}
         />
         <ParkColorPicker.Trigger
@@ -105,7 +110,7 @@ export const ColorPicker = (props: ColorPickerProps) => {
         />
         {automatic() && (
           <Text size="xs" class="text-muted-foreground">
-            Automatic
+            {t("automatic")}
           </Text>
         )}
       </ParkColorPicker.Control>
@@ -116,12 +121,12 @@ export const ColorPicker = (props: ColorPickerProps) => {
       >
         <div class="flex flex-col gap-1.5">
           <Text size="xs" class="font-medium text-foreground">
-            Presets
+            {t("presets")}
           </Text>
           <ParkColorPicker.Context>
             {(picker) => (
               <ParkColorPicker.SwatchGroup
-                aria-label={`${local.label} presets`}
+                aria-label={t("palette", local.label)}
                 class="grid grid-cols-6 justify-items-center gap-1"
               >
                 <For each={local.presets}>

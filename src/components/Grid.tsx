@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import { useDialDrag } from "./useDialDrag"
 import { DialStatus } from "./DialStatus"
 import { fitColumns } from "~/utils/dialView"
@@ -267,14 +268,14 @@ export const Grid = () => {
           class="flex shrink-0 items-center gap-2"
         >
           <Show when={searchEnabled() && !searching() && !loadError()}>
-            <CustomTooltip content="Search speed dials">
+            <CustomTooltip content={t("search")}>
               {(props) => (
                 <Button
                   {...props()}
                   ref={searchButton}
                   variant="translucent"
                   size="icon-md"
-                  aria-label="Search speed dials"
+                  aria-label={t("search")}
                   onClick={() => setSearching(true)}
                 >
                   <SearchIcon aria-hidden="true" />
@@ -283,11 +284,11 @@ export const Grid = () => {
             </CustomTooltip>
           </Show>
           <Show when={currentShowAddNew() && !loadError()}>
-            <CustomTooltip content="Add an item">
+            <CustomTooltip content={t("addItem")}>
               {(triggerProps) => (
                 <Button
                   {...triggerProps()}
-                  aria-label="Add a speed dial or folder"
+                  aria-label={t("addLabel")}
                   size="icon-md"
                   variant="translucent"
                   onClick={() => openModal("ADD")}
@@ -299,11 +300,11 @@ export const Grid = () => {
           </Show>
 
           <Show when={currentShowSettings() || loadError()}>
-            <CustomTooltip content="Settings">
+            <CustomTooltip content={t("settings")}>
               {(triggerProps) => (
                 <Button
                   {...triggerProps()}
-                  aria-label="Open settings"
+                  aria-label={t("openSettings")}
                   size="icon-md"
                   variant="translucent"
                   onClick={() => setIsSettingDrawerOpen(true)}
@@ -320,12 +321,9 @@ export const Grid = () => {
         when={!loadError()}
         fallback={
           <div class="max-w-sm space-y-3 text-center">
-            <p role="alert">
-              Can’t open your bookmarks. Try again or choose another folder in
-              Settings.
-            </p>
+            <p role="alert">{t("loadError")}</p>
             <Button variant="outline" onClick={handleBookmarkChange}>
-              Try again
+              {t("retry")}
             </Button>
           </div>
         }
@@ -339,14 +337,12 @@ export const Grid = () => {
                   <FolderOpenIcon size={28} />
                 </div>
                 <Text size="lg" class="font-semibold">
-                  This folder is empty
+                  {t("empty")}
                 </Text>
-                <Text size="sm">
-                  Add a speed dial or folder to get started.
-                </Text>
+                <Text size="sm">{t("getStarted")}</Text>
                 <Button class="mt-2" onClick={() => openModal("ADD")}>
                   <PlusIcon aria-hidden="true" />
-                  Add an item
+                  {t("addItem")}
                 </Button>
               </div>
             }

@@ -11,6 +11,7 @@ import {
   isSourceFolder,
   sourceFolderId,
 } from "~/utils/speedDialBookmarks"
+import { t } from "~/utils/i18n"
 import { Button } from "./ui/button"
 import { Text } from "./ui/text"
 
@@ -30,8 +31,8 @@ export function BookmarkSource() {
         if (!isSourceFolder(node)) return
         const label =
           node.title === DEFAULT_SPEED_DIALS_FOLDER_NAME
-            ? "Nice Speed Dials (default)"
-            : node.title || "Untitled"
+            ? t("defaultSource")
+            : node.title || t("untitled")
         const names = [...path, label]
         if (
           node.title !== DEFAULT_SPEED_DIALS_FOLDER_NAME ||
@@ -76,20 +77,17 @@ export function BookmarkSource() {
   return (
     <section class="space-y-2">
       <Text size="lg" class="font-bold">
-        Home folder
+        {t("homeFolder")}
       </Text>
-      <Text size="sm">
-        New tabs and right-click saves use this folder. Changes here also change
-        your browser bookmarks.
-      </Text>
+      <Text size="sm">{t("sourceHint")}</Text>
       <Show
         when={choices()}
         fallback={
           <div class="flex items-center justify-between gap-2 max-sm:flex-col max-sm:items-start">
             <span dir="auto" class="max-w-full truncate text-sm">
               {activeSource()
-                ? folderTree()?.title || "Untitled"
-                : "Nice Speed Dials (default)"}
+                ? folderTree()?.title || t("untitled")
+                : t("defaultSource")}
             </span>
             <Button
               size="sm"
@@ -97,20 +95,20 @@ export function BookmarkSource() {
               disabled={pending()}
               onClick={load}
             >
-              Choose folder
+              {t("chooseFolder")}
             </Button>
           </div>
         }
       >
         {(list) => (
           <select
-            aria-label="Home folder"
+            aria-label={t("homeFolder")}
             class="h-9 w-full truncate rounded-md border border-input bg-background px-2 text-sm"
             disabled={pending()}
             onChange={(event) => void choose(event.currentTarget.value)}
           >
             <option value="" selected={!activeSource()}>
-              Nice Speed Dials (default)
+              {t("defaultSource")}
             </option>
             <For each={list()}>
               {(item) => (
@@ -130,12 +128,12 @@ export function BookmarkSource() {
           disabled={pending()}
           onClick={() => void choose("")}
         >
-          Use the default folder
+          {t("restoreSource")}
         </Button>
       </Show>
       <Show when={error()}>
         <Text role="alert" size="sm">
-          Couldn’t select this folder. Try again.
+          {t("sourceError")}
         </Text>
       </Show>
     </section>
