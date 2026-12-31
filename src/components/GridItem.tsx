@@ -21,6 +21,7 @@ interface P {
   openModal: (type: ModalTypes, item?: BookmarkDataType) => void
   duplicateSpeedDial: (item: Partial<BookmarkDataType>) => void
   openFolder: (folder: BookmarkDataType) => void
+  dropTarget: boolean
   showTitle: boolean
   textSize: number
   openInNewTab: boolean
@@ -128,7 +129,10 @@ export const GridItem = (props: P) => {
   )
 
   return (
-    <div class="group/gridItem relative h-full w-full cursor-pointer overflow-hidden rounded-(--dial-radius,4px) border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/4 transition-[background-color,border-color] duration-200 ease-out hover:border-(--app-contrast-color)/20 hover:bg-(--app-contrast-color)/10 focus-within:border-ring focus-within:bg-(--app-contrast-color)/10">
+    <div
+      classList={{ "ring-2 ring-current": props.dropTarget }}
+      class="group/gridItem relative h-full w-full cursor-pointer overflow-hidden rounded-(--dial-radius,4px) border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/4 transition-[background-color,border-color] duration-200 ease-out hover:border-(--app-contrast-color)/20 hover:bg-(--app-contrast-color)/10 focus-within:border-ring focus-within:bg-(--app-contrast-color)/10"
+    >
       <ContextMenu
         item={props.item}
         openModal={props.openModal}

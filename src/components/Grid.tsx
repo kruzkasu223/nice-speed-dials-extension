@@ -1,4 +1,5 @@
 import { useDialDrag } from "./useDialDrag"
+import { DialStatus } from "./DialStatus"
 import { fitColumns } from "~/utils/dialView"
 import { FolderOpenIcon, PlusIcon, SettingsIcon } from "lucide-solid"
 // @ts-expect-error ts(2307)
@@ -158,8 +159,9 @@ export const Grid = () => {
         </Show>
       </Suspense>
 
+      <DialStatus />
       <div class="sticky top-2 z-10 flex w-full min-w-0 items-start justify-between gap-3">
-        <FolderBreadcrumb />
+        <FolderBreadcrumb target={drag.target()} />
 
         <div class="ml-auto flex shrink-0 items-center gap-2">
           <Show when={currentShowAddNew()}>
@@ -251,6 +253,7 @@ export const Grid = () => {
               {(item) => (
                 <GridItem
                   item={item}
+                  dropTarget={drag.target() === item.id}
                   openModal={openModal}
                   duplicateSpeedDial={duplicateSpeedDial}
                   openFolder={openFolder}
