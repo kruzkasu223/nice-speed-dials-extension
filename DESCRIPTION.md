@@ -44,7 +44,10 @@ Try Nice Speed Dials today and streamline your browsing experience!
 - Sync speed dials across multiple devices (if your browser sync is on)
 - Reorder speed dials via drag and drop
 - Set the number of grid columns for each folder
-- Keyboard accessibility
+- Quick search across folders and keyboard navigation
+- Save links directly, drag into folders and undo a deletion
+- Fit the grid to the window and optionally show folders first
+- Dim or blur uploaded background images
 - Choose Chrome-style background and text presets that adapt to light and dark
   mode, or set your own hex colors
 - Upload your own background image and adjust the grid, dial size, and titles

@@ -51,6 +51,11 @@ your Home folder and its descendants by title or URL, **A** to add, the arrow
 keys to navigate, **Enter** to open and **Esc** to close search or go up a
 folder. Turning off quick search also disables its shortcut.
 
+Drag onto the center of a folder to move an item into it, or onto a parent
+in the path to move it back out. The **Show folders first** setting changes
+the display order without sorting the underlying bookmarks. **Fit columns to
+window** keeps the configured column count as an upper limit.
+
 ## Bookmarks and privacy
 
 By default, Nice Speed Dials uses this folder in your browser bookmarks:
