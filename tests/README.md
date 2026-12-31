@@ -59,7 +59,8 @@ Edge build of the first-run test.
 The native suite switches between eight folders with repeating names 24 times in
 two tabs. It checks reloads, stale editors, the destination of a new bookmark,
 external folder deletion, recovery and the original collection. It also tests
-external moves during an edit, a burst of 80 source changes and resetting preferences without
+external moves during an edit, recursive duplication and undo with nested
+metadata, a burst of 80 source changes and resetting preferences without
 altering the bookmark tree.
 
 ## Historical measurements

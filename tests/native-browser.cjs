@@ -156,7 +156,89 @@ const assert = require("node:assert/strict")
       fixture
     )
     await link(a, "Legacy").waitFor()
+    // Real recursive copy, delete and undo. Inspect browser IDs and metadata,
+    // including the descendants that are not visible without opening folders.
+    const original = await worker.evaluate(async (home) => {
+      const top = await chrome.bookmarks.create({
+        parentId: home,
+        title: "Projects",
+      })
+      let parent = top
+      const layouts = {},
+        icons = {}
+      for (let depth = 0; depth < 8; depth++) {
+        layouts[parent.id] = { columns: depth + 2 }
+        icons[parent.id] = depth % 2 ? "Star" : "Rocket"
+        for (let j = 0; j < 8; j++)
+          await chrome.bookmarks.create({
+            parentId: parent.id,
+            title: "Café 工作 " + depth + "-" + j,
+            url: "https://example.org/" + depth + "/" + j,
+          })
+        if (depth < 7)
+          parent = await chrome.bookmarks.create({
+            parentId: parent.id,
+            title: "Level " + (depth + 1),
+          })
+      }
+      await chrome.storage.local.set({
+        folderLayouts: layouts,
+        folderIcons: icons,
+      })
+      return (await chrome.bookmarks.getSubTree(top.id))[0]
+    }, fixture.home)
     const shape = (node) => [node.title, node.url, node.children?.map(shape)]
+    const verifyTree = async (name) => {
+      const deadline = Date.now() + 15000
+      while (
+        !(await worker.evaluate(async (name) => {
+          const [top] = await chrome.bookmarks.search({ title: name })
+          if (!top) return false
+          let [node] = await chrome.bookmarks.getSubTree(top.id)
+          const { folderLayouts, folderIcons } = await chrome.storage.local.get(
+            ["folderLayouts", "folderIcons"]
+          )
+          for (let depth = 0; depth < 8; depth++) {
+            if (
+              !node ||
+              folderLayouts?.[node.id]?.columns !== depth + 2 ||
+              folderIcons?.[node.id] !== (depth % 2 ? "Star" : "Rocket")
+            )
+              return false
+            node = node.children[8]
+          }
+          return true
+        }, name))
+      ) {
+        assert.ok(
+          Date.now() < deadline,
+          "Incomplete folder and metadata: " + name
+        )
+        await new Promise((resolve) => setTimeout(resolve, 50))
+      }
+      const tree = await worker.evaluate(async (name) => {
+        const [top] = await chrome.bookmarks.search({ title: name })
+        return (await chrome.bookmarks.getSubTree(top.id))[0]
+      }, name)
+      assert.notEqual(tree.id, original.id)
+      assert.equal(tree.parentId, fixture.home)
+      assert.deepEqual(shape(tree), shape({ ...original, title: name }))
+      return tree
+    }
+    await action("Projects", "Duplicate")
+    const copied = await verifyTree("Projects (copy)")
+    await action("Projects", "Delete")
+    await button("Delete folder").click()
+    await button("Undo").click()
+    const restored = await verifyTree("Projects")
+    assert.equal(restored.index, original.index)
+    assert.notEqual(restored.id, copied.id)
+    await b
+      .getByRole("button", { name: "Open Projects folder", exact: true })
+      .click()
+    await link(b, "Café 工作 0-0").waitFor()
+    await b.reload()
+    await link(b, "Café 工作 0-0").waitFor()
     // Simulate a rapid burst of source changes, then exercise a
     // full reset. Neither operation may move, copy or delete bookmarks.
     const snapshot = () => worker.evaluate(() => chrome.bookmarks.getTree())

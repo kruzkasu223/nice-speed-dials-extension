@@ -476,13 +476,11 @@ const undoDeletion = async () => {
   }
 }
 
-const duplicateSpeedDial = async (values?: Partial<BookmarkDataType>) => {
-  if (!values?.id || !values.title) return
-
+const duplicateSpeedDial = async (values: Partial<BookmarkDataType>) => {
   bookmarkRefresh.pause()
   try {
     const root = await requireRoot()
-    const item = await checkedItem(values.id, root)
+    const item = await checkedItem(values.id!, root)
     const [source] = await browser.bookmarks.getSubTree(item.id)
     if (!source) throw new Error("Missing bookmark")
     checkProtectedTree(source)
@@ -492,8 +490,8 @@ const duplicateSpeedDial = async (values?: Partial<BookmarkDataType>) => {
       captureMetadata(source),
       `${source.title} (copy)`
     )
-  } catch (error) {
-    console.error("Unable to duplicate speed dial", error)
+  } catch {
+    setNotice("Couldn’t duplicate the item.")
   } finally {
     bookmarkRefresh.resume()
   }
