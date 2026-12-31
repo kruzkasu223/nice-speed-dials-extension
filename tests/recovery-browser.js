@@ -10,6 +10,14 @@ async function recovery(page) {
       f.tree.children[1],
     ]
     f.tree.children.forEach((item, index) => (item.index = index))
+    f.tree.parentId = "0"
+    f.tree.index = 0
+    f.root.children.push({
+      id: "outer",
+      parentId: "0",
+      title: "Outside",
+      children: [],
+    })
     f.storage.set({
       folderIcons: { folder: "Star" },
       folderLayouts: { folder: { columns: 7 } },
@@ -52,6 +60,19 @@ async function recovery(page) {
       },
       { op, n }
     )
+  // Fail while reading options. Retry must still show all available choices.
+  await click("Open settings")
+  await fault("getTree")
+  await click("Choose folder")
+  await page.getByText(/Couldn’t select/).waitFor()
+  await click("Choose folder")
+  const select = page.getByLabel("Home folder", { exact: true })
+  await select.waitFor()
+  await page.evaluate(() => __fixture.bookmarks.removeTree("outer"))
+  await select.selectOption("outer")
+  await page.getByText(/Couldn’t select/).waitFor()
+  await click("Close settings")
+  await unchanged()
   // A denied delete must keep the confirmation open and preserve the tree.
   await action("Work", "Delete")
   await fault("removeTree")
@@ -139,6 +160,6 @@ async function recovery(page) {
   return {
     elapsed,
     passed:
-      "Denied delete, partial restore, retry, double submit, duplicate override, successive deletions, timeout",
+      "Picker recovery, denied delete, partial restore, retry, double submit, duplicate override, successive deletions, timeout",
   }
 }

@@ -1,3 +1,4 @@
+import { BookmarkSource } from "./BookmarkSource"
 import {
   FolderIcon,
   InfoIcon,
@@ -9,6 +10,7 @@ import { Button } from "~/components/ui/button"
 import { Drawer } from "~/components/ui/drawer"
 import { Text } from "~/components/ui/text"
 import {
+  activeSource,
   isSettingDrawerOpen,
   setIsSettingDrawerOpen,
   showSearch,
@@ -139,7 +141,7 @@ export const SettingsDrawer = () => {
     return getGridDimensions(speedDials.length).gridWidth
   })
 
-  const isInsideFolder = () => folderPath().length > 1
+  const isInsideFolder = () => folderPath().length > 1 || !!activeSource()
   const layoutColumns = () =>
     isInsideFolder()
       ? getFolderColumns(currentFolder()?.id ?? "")
@@ -205,6 +207,9 @@ export const SettingsDrawer = () => {
         />
 
         <Drawer.Body>
+          <BookmarkSource />
+          <Divider />
+
           <section aria-labelledby="about-heading" class="space-y-3">
             <div>
               <Text id="about-heading" size="lg" class="font-bold">

@@ -38,6 +38,32 @@ Chrome's internal favicon endpoint, so blocked favicon resource errors are
 expected; JavaScript exceptions fail the checks. A real installed-extension
 smoke test is still needed to validate native browser API behavior and favicons.
 
+## Installed-extension tests
+
+These use disposable profiles. Make the Playwright Node package available to
+Node, for example by setting `NODE_PATH` to a separate test installation's
+`node_modules`. Install Playwright's Chromium or set `CHROMIUM_PATH` to a
+compatible executable that allows loading unpacked extensions.
+
+```sh
+node tests/native-browser.cjs
+RUNS=5 node tests/first-run-browser.cjs
+npm run build:edge
+BROWSER=edge CHROMIUM_PATH=/path/to/edge node tests/native-browser.cjs
+```
+
+Each first-run test opens eight extension pages concurrently and checks that a
+single default folder is created and all eight see a shared bookmark. Set `BROWSER=edge` and `CHROMIUM_PATH` for the
+Edge build of the first-run test.
+
+The native suite switches between eight folders with repeating names 24 times in
+two tabs. It checks reloads, stale editors, the destination of a new bookmark,
+external folder deletion, recovery and the original collection. It also tests
+external moves during an edit, a burst of 80 source changes and resetting preferences without
+altering the bookmark tree.
+
+## Historical measurements
+
 The v7 performance measurements used the fixture with 100 root bookmarks and one
 folder containing 50 bookmarks.
 

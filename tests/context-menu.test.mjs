@@ -7,15 +7,16 @@ import vm from "node:vm"
 
 const worker = ".output/chrome-mv3/background.js"
 test(
-  "right-click saves distinguish links from pages and open duplicate or failed saves for review",
+  "right-click saves honor the chosen source and distinguish link, page, duplicate and failed saves",
   { skip: !existsSync(worker) },
   async () => {
+    const values = { sourceFolderId: "selected" }
     const events = {},
       saved = [],
       drafts = {},
       tabs = [],
       menus = []
-    const root = { id: "old", parentId: "1", title: "Work", children: [] }
+    const root = { id: "selected", parentId: "1", title: "Work", children: [] }
     const chrome = {
       runtime: {
         id: "mock",
@@ -29,12 +30,13 @@ test(
       },
       storage: {
         onChanged: { addListener() {} },
-        local: { get: async () => ({}) },
+        local: { get: async () => values },
         session: { set: async (data) => Object.assign(drafts, data) },
       },
       bookmarks: {
+        get: async (id) => (id === root.id ? [root] : []),
         getSubTree: async () => [root],
-        search: async () => [root],
+        search: async () => [{ id: "old", parentId: "1", title: "default" }],
         create: async (item) => {
           saved.push(item)
           root.children.push({ ...item, id: String(saved.length) })
@@ -69,13 +71,12 @@ test(
     assert.equal(saved.length, 2)
     assert.equal(Object.values(drafts)[0].duplicate, true)
     assert.ok(!tabs[0].url.includes("target.example"))
-    chrome.bookmarks.create = async () => {
-      throw new Error("intentional save failure")
-    }
-    await events.click({ ...link, linkUrl: "https://other.example/" }, page)
+    values.sourceFolderId = "missing"
+    await events.click(link, page)
     assert.equal(saved.length, 2)
     assert.equal(Object.values(drafts)[1].duplicate, false)
-    assert.equal(Object.values(drafts)[1].url, "https://other.example/")
-    assert.ok(!tabs[1].url.includes("other.example"))
+    delete values.sourceFolderId
+    await events.click({ ...link, linkUrl: "https://other.example/" }, page)
+    assert.equal(saved.at(-1).parentId, "old")
   }
 )

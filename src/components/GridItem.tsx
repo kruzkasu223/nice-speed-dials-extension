@@ -1,3 +1,7 @@
+import {
+  DEFAULT_SPEED_DIALS_FOLDER_NAME,
+  isWritable,
+} from "~/utils/speedDialBookmarks"
 import { createSignal, Show } from "solid-js"
 import { Text } from "~/components/ui/text"
 import {
@@ -133,11 +137,20 @@ export const GridItem = (props: P) => {
       classList={{ "ring-2 ring-current": props.dropTarget }}
       class="group/gridItem relative h-full w-full cursor-pointer overflow-hidden rounded-(--dial-radius,4px) border border-(--app-contrast-color)/15 bg-(--app-contrast-color)/4 transition-[background-color,border-color] duration-200 ease-out hover:border-(--app-contrast-color)/20 hover:bg-(--app-contrast-color)/10 focus-within:border-ring focus-within:bg-(--app-contrast-color)/10"
     >
-      <ContextMenu
-        item={props.item}
-        openModal={props.openModal}
-        duplicateSpeedDial={props.duplicateSpeedDial}
-      />
+      <Show
+        when={
+          isWritable(props.item) &&
+          !props.item.folderType &&
+          (props.item.url ||
+            props.item.title !== DEFAULT_SPEED_DIALS_FOLDER_NAME)
+        }
+      >
+        <ContextMenu
+          item={props.item}
+          openModal={props.openModal}
+          duplicateSpeedDial={props.duplicateSpeedDial}
+        />
+      </Show>
 
       <Show
         when={props.item.url}

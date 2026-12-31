@@ -1,13 +1,15 @@
 import { browser } from "wxt/browser"
 import { hasUrl } from "~/utils/speedDialBookmarks"
-import { createMemo, createSignal, createEffect } from "solid-js"
+import { createMemo, createSignal, createEffect, on } from "solid-js"
 import { isUrlValid, normalizeUrl } from "~/utils"
 import {
   addNewSpeedDial,
   type BookmarkDataType,
   currentFolder,
   folderTree,
+  activeSource,
   isSpeedDialsLoaded,
+  loadError,
   DEFAULT_FOLDER_ICON,
   deleteSpeedDial,
   editSpeedDial,
@@ -151,11 +153,13 @@ const setModalParentFolder = (parentId: string) => {
   setModalData((data) => ({ ...data, parentId }))
 }
 
+createEffect(on(activeSource, closeModal, { defer: true }))
+
 const pendingKey = location.hash.slice(1)
 if (/^save-[0-9a-f-]{36}$/.test(pendingKey)) {
   let consumed = false
   createEffect(() => {
-    if (consumed || !isSpeedDialsLoaded() || !folderTree()) return
+    if (consumed || !isSpeedDialsLoaded() || loadError()) return
     consumed = true
     void browser.storage.session
       .get(pendingKey)

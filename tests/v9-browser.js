@@ -2,6 +2,56 @@
 async function v9(page) {
   const base = "http://127.0.0.1:4173/"
   await page.addInitScript({ path: "tests/fixtures/browser.js" })
+  await page.addInitScript(() => {
+    const f = window.__fixture
+    const other = {
+      id: "bar",
+      parentId: "0",
+      folderType: "bookmarks-bar",
+      title: "Bookmarks bar",
+      children: [
+        {
+          id: "external",
+          title: "Other",
+          index: 0,
+          parentId: "bar",
+          url: "https://other.org/",
+        },
+        {
+          id: "sub",
+          title: "Work",
+          index: 1,
+          parentId: "bar",
+          children: [
+            {
+              id: "external2",
+              title: "Deep",
+              parentId: "sub",
+              index: 0,
+              url: "https://example.com/1",
+            },
+          ],
+        },
+        {
+          id: "empty",
+          title: "Empty",
+          index: 2,
+          parentId: "bar",
+          children: [],
+        },
+      ],
+    }
+    const managed = {
+      id: "managed",
+      parentId: "0",
+      folderType: "managed",
+      title: "Managed",
+      unmodifiable: "managed",
+      children: [],
+    }
+    f.tree.parentId = "0"
+    f.root.children.push(other, managed)
+  })
   const errors = []
   page.on("pageerror", (e) => errors.push(e.message))
   const check = (ok, msg) => {
@@ -130,6 +180,7 @@ async function v9(page) {
   await click("Undo")
   await link("New").waitFor()
   await set({
+    rememberLastFolder: true,
     folderIcons: { folder: "Rocket" },
     folderLayouts: { folder: { columns: 4 } },
   })
@@ -164,6 +215,59 @@ async function v9(page) {
     }),
     "missing contents or metadata on undo"
   )
+  await click("Open Work folder")
+  const before = await page.evaluate(() =>
+    JSON.stringify(__fixture.tree.children.filter((n) => !n.folderType))
+  )
+  await settings()
+  await click("Choose folder")
+  const selector = page.getByLabel("Home folder", { exact: true })
+  check(
+    (await selector.locator("option").count()) === 6,
+    "wrong source choices"
+  )
+  await selector.selectOption("bar")
+  await close()
+  await link("Other").waitFor()
+  await click("Open Empty folder")
+  await page.getByText("This folder is empty").waitFor()
+  await click("Home")
+  await click("Open Work folder")
+  await link("Deep").waitFor()
+  await page.goBack()
+  await link("Other").waitFor()
+  await page.goForward()
+  await link("Deep").waitFor()
+  await key("a")
+  await title.fill("External addition")
+  await address.fill("example.org/new")
+  await click("Add speed dial")
+  await link("External addition").waitFor()
+  await page.evaluate(() =>
+    __fixture.bookmarks.update("bar", { title: "Renamed" })
+  )
+  await set({ sourceFolderId: "sub" })
+  await link("Deep").waitFor()
+  await page.waitForFunction(() => !document.querySelector("nav"))
+  await set({ sourceFolderId: "bar" })
+  await link("Other").waitFor()
+  await action("Work", "Delete")
+  await click("Delete folder")
+  await click("Undo")
+  await wait("Open Work folder")
+  await click("Open Work folder")
+  await link("External addition").waitFor()
+  check(
+    before ===
+      (await page.evaluate(() =>
+        JSON.stringify(__fixture.tree.children.filter((n) => !n.folderType))
+      )),
+    "altered default bookmarks"
+  )
+  await settings()
+  await click("Use the default folder")
+  await close()
+  await link("Bookmark 0").waitFor()
   await set({
     mainBackgroundImage:
       "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%3E%3C/svg%3E",
@@ -183,5 +287,39 @@ async function v9(page) {
     )
   })
   await close()
+  await set({ sourceFolderId: "missing" })
+  await page.getByText(/Can’t open your bookmarks/).waitFor()
+  await set({ sourceFolderId: "external" })
+  await set({ sourceFolderId: "managed" })
+  await page.getByText(/Can’t open your bookmarks/).waitFor()
+  await set({ sourceFolderId: "bar" })
+  await link("Other").waitFor()
+  await page.evaluate(() => __fixture.bookmarks.removeTree("bar"))
+  await page.getByText(/Can’t open your bookmarks/).waitFor()
+  await page.evaluate(() => __fixture.storage.remove("sourceFolderId"))
+  await link("Bookmark 0").waitFor()
+  // Even if the v8 root has been moved, its ancestors must not be
+  // recursively deleted through another Home.
+  await page.evaluate(async () => {
+    const { bookmarks } = __fixture
+    const outside = await bookmarks.create({ parentId: "0", title: "Outside" })
+    const parent = await bookmarks.create({
+      parentId: outside.id,
+      title: "Container",
+    })
+    await bookmarks.move("root", { parentId: parent.id })
+    await __fixture.storage.set({ sourceFolderId: outside.id })
+  })
+  await wait("Open Container folder")
+  await action("Container", "Delete")
+  await click("Delete folder")
+  await page.getByText(/Couldn’t delete/).waitFor()
+  check(
+    await page.evaluate(
+      async () => (await __fixture.bookmarks.get("root")).length === 1
+    ),
+    "deleted v8 root"
+  )
   check(!errors.length, errors.join("\n"))
+  return "v9 grid, keyboard, search, failure retry, duplicate detection, nested undo, copy and source isolation passed"
 }

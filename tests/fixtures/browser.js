@@ -40,7 +40,8 @@
       })),
     }),
   }
-  const find = (id, node = tree) =>
+  const root = { id: "0", title: "", children: [tree] }
+  const find = (id, node = root) =>
     node.id === id
       ? node
       : node.children?.map((child) => find(id, child)).find(Boolean)
@@ -63,6 +64,10 @@
     ].map((name) => [name, events()])
   )
   Object.assign(bookmarks, {
+    async getTree() {
+      count("getTree")
+      return [clone(root)]
+    },
     async search() {
       count("search")
       return [shallow(tree)]
@@ -176,6 +181,7 @@
   window.chrome = Object.assign(window.chrome ?? {}, api)
   window.__fixture = {
     tree,
+    root,
     calls,
     listeners: changed.count,
     bookmarks,

@@ -18,8 +18,9 @@ link directly.
 
 Nice Speed Dials saves preferences in local extension storage, including grid
 layout, dial size, light or dark mode, background and text color choices, and
-uploaded background images. These preferences stay on the device. Browser
-session storage passes duplicate or failed saves to the editor for review.
+uploaded background images and the selected folder ID. These preferences stay
+on the device. Browser session storage passes duplicate or failed saves to
+the editor for review.
 
 ## activeTab
 

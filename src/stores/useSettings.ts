@@ -1,3 +1,4 @@
+import { sourceFolderId } from "~/utils/speedDialBookmarks"
 import { resetFolderLayouts } from "./useFolderLayout"
 import { createSignal } from "solid-js"
 import { storage } from "wxt/utils/storage"
@@ -125,6 +126,7 @@ export const toggleSettingsDrawer = storage.defineItem<boolean>(
 // Reset all settings to defaults
 export const resetAllSettings = async () => {
   await Promise.all([
+    sourceFolderId.removeValue(),
     showSearch.removeValue(),
     responsiveGrid.removeValue(),
     foldersFirst.removeValue(),
