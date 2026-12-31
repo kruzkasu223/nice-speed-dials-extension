@@ -1,9 +1,13 @@
-import { createMemo, createSignal } from "solid-js"
+import { browser } from "wxt/browser"
+import { hasUrl } from "~/utils/speedDialBookmarks"
+import { createMemo, createSignal, createEffect } from "solid-js"
 import { isUrlValid, normalizeUrl } from "~/utils"
 import {
   addNewSpeedDial,
   type BookmarkDataType,
   currentFolder,
+  folderTree,
+  isSpeedDialsLoaded,
   DEFAULT_FOLDER_ICON,
   deleteSpeedDial,
   editSpeedDial,
@@ -110,6 +114,12 @@ const openModal = (type: ModalTypes, data?: BookmarkDataType) => {
   )
 }
 
+const duplicateUrl = createMemo(() => {
+  const url = normalizeUrl(modalData()?.url ?? "")
+  const root = folderTree()
+  return modalType()?.type === "ADD" && !!url && !!root && hasUrl(root, url)
+})
+
 const closeModal = () => {
   setIsModalOpen(false)
   setModalData()
@@ -138,6 +148,32 @@ const setModalParentFolder = (parentId: string) => {
   setModalData((data) => ({ ...data, parentId }))
 }
 
+const pendingKey = location.hash.slice(1)
+if (/^save-[0-9a-f-]{36}$/.test(pendingKey)) {
+  let consumed = false
+  createEffect(() => {
+    if (consumed || !isSpeedDialsLoaded() || !folderTree()) return
+    consumed = true
+    void browser.storage.session
+      .get(pendingKey)
+      .then(async (items) => {
+        const draft = items[pendingKey] as
+          { title: string; url: string; duplicate: boolean } | undefined
+        if (!draft) return
+        history.replaceState(history.state, "", location.pathname)
+        openModal("ADD")
+        setModalData({
+          title: draft.title,
+          url: draft.url,
+          parentId: folderTree()?.id,
+          kind: "bookmark",
+        })
+        await browser.storage.session.remove(pendingKey)
+      })
+      .catch(console.error)
+  })
+}
+
 const handleModalOnSubmit = () => {
   const type = modalType()?.type
   if (type && isValid(type, modalData())) {
@@ -159,6 +195,7 @@ const handleModalOnSubmit = () => {
 }
 
 export {
+  duplicateUrl,
   modalType,
   modalData,
   modalItemKind,

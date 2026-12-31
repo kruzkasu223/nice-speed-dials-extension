@@ -12,6 +12,7 @@ import { Input } from "~/components/ui/input"
 import { Text } from "~/components/ui/text"
 import {
   closeModal,
+  duplicateUrl,
   folderTree,
   getModalValidationErrors,
   handleModalDataChange,
@@ -90,6 +91,7 @@ export const InputModal = () => {
   }
 
   const submitLabel = () => {
+    if (duplicateUrl()) return "Add anyway"
     const item = modalItemKind() === "folder" ? "folder" : "speed dial"
     if (modalType()?.type === "ADD") return `Add ${item}`
     if (modalType()?.type === "DELETE") return `Delete ${item}`
@@ -239,6 +241,11 @@ export const InputModal = () => {
                 </>
               )}
             </div>
+            <Show when={duplicateUrl()}>
+              <Text role="status" size="sm">
+                This address is already saved in your speed dials.
+              </Text>
+            </Show>
           </Dialog.Body>
 
           <Dialog.Footer>

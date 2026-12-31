@@ -1,7 +1,10 @@
 import { defineBackground } from "wxt/utils/define-background"
 import { storage } from "wxt/utils/storage"
 import { browser, type Browser } from "wxt/browser"
-import { findOrCreateSpeedDialsFolder } from "~/utils/speedDialBookmarks"
+import {
+  findOrCreateSpeedDialsFolder,
+  hasUrl,
+} from "~/utils/speedDialBookmarks"
 
 const UNINSTALL_SURVEY_FORM_URL = "https://tally.so/r/68Bjoe"
 
@@ -45,7 +48,20 @@ export default defineBackground(() => {
     if (!url) return
     const title = (!link && tab?.title?.trim()) || new URL(url).hostname || url
     const folder = await findOrCreateSpeedDialsFolder()
-    await browser.bookmarks.create({ parentId: folder.id, title, url })
+    const [tree] = await browser.bookmarks.getSubTree(folder.id)
+    if (!tree) throw new Error("Missing source")
+    const duplicate = hasUrl(tree, url)
+    if (!duplicate) {
+      await browser.bookmarks.create({ parentId: folder.id, title, url })
+      return
+    }
+    // Keep private addresses out of the extension URL and persistent storage.
+    const key = "save-" + crypto.randomUUID()
+    await browser.storage.session.set({ [key]: { title, url, duplicate } })
+    await browser.tabs.create({
+      // @ts-expect-error - getURL is defined per-project, but not inside the package
+      url: browser.runtime.getURL("/newtab.html") + "#" + key,
+    })
   }
 
   browser.contextMenus.onClicked.addListener(contextMenuHandler)
