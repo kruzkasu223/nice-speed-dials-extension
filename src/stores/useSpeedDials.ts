@@ -263,7 +263,13 @@ const removeBookmarkEventListeners = () => {
   bookmarkRefresh.dispose()
 }
 
-const [notice, setNotice] = createSignal("")
+const [noticeKey, setNotice] = createSignal<
+  "metadataError" | "undoError" | "copyError" | "moveError" | ""
+>("")
+const notice = () => {
+  const key = noticeKey()
+  return key && t(key)
+}
 const [undoEntry, setUndoEntry] = createSignal<{
   snapshot: BookmarkDataType
   metadata: Metadata
@@ -318,7 +324,7 @@ const addNewSpeedDial = async (values: SpeedDialValues) => {
   if (!values.url && values.icon && values.icon !== DEFAULT_FOLDER_ICON) {
     // Never prompt the user to retry a successful bookmark creation.
     await setFolderIcon(created.id, values.icon).catch(() =>
-      setNotice(t("metadataError"))
+      setNotice("metadataError")
     )
   }
 }
@@ -379,7 +385,7 @@ const deleteSpeedDial = async (values: SpeedDialValues) => {
   const ids = [...metadata.keys()]
   if (ids.length)
     await Promise.all([removeFolderIcons(ids), removeFolderLayouts(ids)]).catch(
-      () => setNotice(t("metadataError"))
+      () => setNotice("metadataError")
     )
 }
 
@@ -436,7 +442,7 @@ async function copyBookmarkTree(
       if (settings?.columns) await setFolderColumns(newId, settings.columns)
     }
   } catch {
-    setNotice(t("metadataError"))
+    setNotice("metadataError")
   }
 }
 
@@ -460,9 +466,9 @@ const undoDeletion = async () => {
       Math.min(snapshot.index ?? siblings.length, siblings.length)
     )
     if (undoEntry() === entry) setUndoEntry()
-    if (notice() === t("undoError")) setNotice("")
+    if (noticeKey() === "undoError") setNotice("")
   } catch {
-    setNotice(t("undoError"))
+    setNotice("undoError")
   } finally {
     setRestoring(false)
     bookmarkRefresh.resume()
@@ -484,7 +490,7 @@ const duplicateSpeedDial = async (values: Partial<BookmarkDataType>) => {
       t("copyName", source.title)
     )
   } catch {
-    setNotice(t("copyError"))
+    setNotice("copyError")
   } finally {
     bookmarkRefresh.resume()
   }
@@ -501,7 +507,7 @@ const moveSpeedDial = async (
     if (destination.parentId) await checkDestination(destination.parentId, root)
     await browser.bookmarks.move(item.id, destination)
   } catch {
-    setNotice(t("moveError"))
+    setNotice("moveError")
     handleBookmarkChange()
   }
 }

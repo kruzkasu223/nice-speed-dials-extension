@@ -5,6 +5,15 @@
   "settings": {
     "message": "Nastavení"
   },
+  "language": {
+    "message": "Jazyk"
+  },
+  "browserLanguage": {
+    "message": "Podle prohlížeče"
+  },
+  "languageError": {
+    "message": "Jazyk se nepodařilo změnit. Zkuste to znovu."
+  },
   "openSettings": {
     "message": "Otevřít Nastavení"
   },

@@ -1,4 +1,5 @@
 import { t } from "~/utils/i18n"
+import type { MessageKey } from "~/utils/language"
 import {
   CircleAlertIcon,
   ImageIcon,
@@ -15,13 +16,13 @@ import { Show, splitProps } from "solid-js"
 import { Text } from "~/components/ui/text"
 import type { FileUploadFileError } from "@ark-ui/solid/file-upload"
 
-const errorMessages: Record<FileUploadFileError, string> = {
-  TOO_MANY_FILES: t("oneImage"),
-  FILE_INVALID_TYPE: t("imageFile"),
-  FILE_TOO_LARGE: t("tooLarge"),
-  FILE_TOO_SMALL: t("tooSmall"),
-  FILE_INVALID: t("badFile"),
-  FILE_EXISTS: t("fileExists"),
+const errorMessages: Record<FileUploadFileError, MessageKey> = {
+  TOO_MANY_FILES: "oneImage",
+  FILE_INVALID_TYPE: "imageFile",
+  FILE_TOO_LARGE: "tooLarge",
+  FILE_TOO_SMALL: "tooSmall",
+  FILE_INVALID: "badFile",
+  FILE_EXISTS: "fileExists",
 }
 
 export const FileUpload = (
@@ -140,7 +141,7 @@ export const FileUpload = (
                 <CircleAlertIcon aria-hidden="true" />
                 <Alert.Title>{t("imageError")}</Alert.Title>
                 <Alert.Description>
-                  <Text size="sm">{errorMessages[error] || t("badFile")}</Text>
+                  <Text size="sm">{t(errorMessages[error] ?? "badFile")}</Text>
                 </Alert.Description>
               </Alert.Root>
             )}

@@ -5,6 +5,15 @@
   "settings": {
     "message": "設定"
   },
+  "language": {
+    "message": "言語"
+  },
+  "browserLanguage": {
+    "message": "ブラウザの言語を使用"
+  },
+  "languageError": {
+    "message": "言語を変更できませんでした。もう一度お試しください。"
+  },
   "openSettings": {
     "message": "設定を開く"
   },

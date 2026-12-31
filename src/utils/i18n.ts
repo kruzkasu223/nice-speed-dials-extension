@@ -1,13 +1,25 @@
-import { browser } from "wxt/browser"
-import type messages from "../../public/_locales/en/messages.json"
+import { createSignal } from "solid-js"
+import {
+  translate,
+  type Dictionary,
+  type MessageKey,
+  isLanguage,
+} from "./language"
 
-export const t = (key: keyof typeof messages, value?: string) =>
-  browser.i18n.getMessage(key, value)
+const [dictionary, setDictionary] = createSignal<Dictionary>()
 
-export function setPageLanguage() {
-  // An unsupported browser language can have a different writing direction
-  // than the English fallback. Use the language of the actual messages.
-  const language = t("languageCode")
+export const t = (key: MessageKey, value?: string) =>
+  translate(dictionary(), key, value)
+
+export const selectedLanguage = () => {
+  const code = dictionary()?.languageCode.message.replace("-", "_") ?? ""
+  return isLanguage(code) ? code : ""
+}
+
+export function setPageLanguage(messages: Dictionary | undefined) {
+  // Use the resolved messages for direction, including English fallback.
+  const language = translate(messages, "languageCode")
   document.documentElement.lang = language
   document.documentElement.dir = language === "ar" ? "rtl" : "ltr"
+  setDictionary(messages)
 }

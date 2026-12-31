@@ -1,7 +1,7 @@
 import { defineBackground } from "wxt/utils/define-background"
 import { storage } from "wxt/utils/storage"
 import { browser, type Browser } from "wxt/browser"
-import { t } from "~/utils/i18n"
+import { translate, watchLanguage } from "~/utils/language"
 import {
   findOrCreateSpeedDialsFolder,
   hasUrl,
@@ -71,12 +71,13 @@ export default defineBackground(() => {
 
   browser.contextMenus.onClicked.addListener(contextMenuHandler)
 
-  try {
-    browser.contextMenus
-      .removeAll()
-      .then(() => {
+  let menuUpdates = Promise.resolve()
+  watchLanguage((messages) => {
+    menuUpdates = menuUpdates
+      .then(async () => {
+        await browser.contextMenus.removeAll()
         browser.contextMenus.create({
-          title: t("toggleSettings"),
+          title: translate(messages, "toggleSettings"),
           id: "toggleSettings",
           contexts: ["all"],
           documentUrlPatterns: [
@@ -86,20 +87,18 @@ export default defineBackground(() => {
         })
 
         browser.contextMenus.create({
-          title: t("addPage"),
+          title: translate(messages, "addPage"),
           id: "addToSpeedDials",
           contexts: ["page", "selection", "image", "video", "audio", "frame"],
           documentUrlPatterns: ["<all_urls>"],
         })
         browser.contextMenus.create({
-          title: t("addLink"),
+          title: translate(messages, "addLink"),
           id: "addLink",
           contexts: ["link"],
           targetUrlPatterns: ["http://*/*", "https://*/*", "ftp://*/*"],
         })
       })
       .catch(console.error)
-  } catch (error) {
-    console.error(error)
-  }
+  })
 })

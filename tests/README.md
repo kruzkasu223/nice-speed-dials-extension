@@ -64,6 +64,7 @@ compatible executable that allows loading unpacked extensions.
 
 ```sh
 node tests/native-browser.cjs
+node tests/native-language.cjs
 RUNS=5 node tests/first-run-browser.cjs
 # Linux Chromium with installed locale packs
 node tests/native-locales.cjs
@@ -74,7 +75,9 @@ BROWSER=edge CHROMIUM_PATH=/path/to/edge node tests/native-browser.cjs
 Each first-run test opens eight extension pages concurrently and checks that a
 single default folder is created and all eight see a shared bookmark. The native
 locale test checks actual Chrome UI languages, substitution values and regional
-fallbacks in fresh processes. Set `BROWSER=edge` and `CHROMIUM_PATH` for the
+fallbacks in fresh processes. The language selector test switches all 20
+languages with two open tabs and an unsaved draft, then checks persistence
+and both reset controls. Set `BROWSER=edge` and `CHROMIUM_PATH` for the
 Edge build of the first-run test.
 
 The native suite switches between eight folders with repeating names 24 times in

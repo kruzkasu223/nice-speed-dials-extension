@@ -5,6 +5,15 @@
   "settings": {
     "message": "Настройки"
   },
+  "language": {
+    "message": "Язык"
+  },
+  "browserLanguage": {
+    "message": "Язык браузера"
+  },
+  "languageError": {
+    "message": "Не удалось изменить язык. Попробуйте ещё раз."
+  },
   "openSettings": {
     "message": "Открыть настройки"
   },

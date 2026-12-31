@@ -1,6 +1,6 @@
 import { t } from "~/utils/i18n"
 import { ExternalLinkIcon } from "lucide-solid"
-import { For, onMount, Show, type JSX } from "solid-js"
+import { For, Show, type JSX } from "solid-js"
 import changelog from "../CHANGELOG.md?raw"
 import { AppreciationActions } from "~/components/AppreciationActions"
 import { buttonVariants } from "~/components/ui/button"
@@ -61,10 +61,6 @@ const releaseVideos: Record<string, string> = {
 
 export const UpdateApp = () => {
   const latestRelease = releases[0]
-
-  onMount(() => {
-    document.title = `${t("releaseNotes")} | Nice Speed Dials`
-  })
 
   return (
     <div class="min-h-screen w-full bg-(--app-background-color,var(--background)) bg-no-repeat p-4 text-foreground [background-image:var(--app-background-image,none)] bg-position-(--app-background-position,auto) bg-size-(--app-background-size,auto) sm:p-8">

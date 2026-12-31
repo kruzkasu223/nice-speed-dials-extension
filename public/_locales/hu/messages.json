@@ -5,6 +5,15 @@
   "settings": {
     "message": "Beállítások"
   },
+  "language": {
+    "message": "Nyelv"
+  },
+  "browserLanguage": {
+    "message": "A böngésző nyelve"
+  },
+  "languageError": {
+    "message": "Nem sikerült megváltoztatni a nyelvet. Próbáld újra."
+  },
   "openSettings": {
     "message": "Beállítások megnyitása"
   },

@@ -5,6 +5,15 @@
   "settings": {
     "message": "الإعدادات"
   },
+  "language": {
+    "message": "اللغة"
+  },
+  "browserLanguage": {
+    "message": "لغة المتصفح تلقائيًا"
+  },
+  "languageError": {
+    "message": "تعذّر تغيير اللغة. يُرجى إعادة المحاولة."
+  },
   "openSettings": {
     "message": "فتح الإعدادات"
   },

@@ -125,6 +125,24 @@ async function recovery(page) {
 
   // Fail while reading options. Retry must still show all available choices.
   await click("Open settings")
+  const language = page.getByRole("combobox", { name: "Language" })
+  await fault("set")
+  await language.click()
+  await page.getByRole("option", { name: "Deutsch", exact: true }).click()
+  await page.getByText(messages.languageError.message).waitFor()
+  check(
+    (await language.innerText()) === messages.browserLanguage.message,
+    "failed language change persisted"
+  )
+  await language.click()
+  await page.getByRole("option", { name: "Deutsch", exact: true }).click()
+  await page.waitForFunction(() => document.documentElement.lang === "de")
+  await dialog.getByRole("combobox").click()
+  await page.locator('[role="option"][data-value="auto"]').click()
+  await page.waitForFunction(() => document.documentElement.lang === "en")
+  await page
+    .getByText(messages.languageError.message)
+    .waitFor({ state: "hidden" })
   await fault("getTree")
   await click("Choose folder")
   await page.getByText(/Couldn’t select/).waitFor()
