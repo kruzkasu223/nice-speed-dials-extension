@@ -28,10 +28,7 @@ export default defineBackground(() => {
       return
     }
 
-    await browser.tabs.create({
-      // @ts-expect-error - getURL is defined per-project, but not inside the package
-      url: browser.runtime.getURL("/update.html"),
-    })
+    await browser.tabs.create({ url: browser.runtime.getURL("/update.html") })
   })
 
   const contextMenuHandler = async (
@@ -67,7 +64,6 @@ export default defineBackground(() => {
     const key = "save-" + crypto.randomUUID()
     await browser.storage.session.set({ [key]: { title, url, duplicate } })
     await browser.tabs.create({
-      // @ts-expect-error - getURL is defined per-project, but not inside the package
       url: browser.runtime.getURL("/newtab.html") + "#" + key,
     })
   }
@@ -81,9 +77,7 @@ export default defineBackground(() => {
         id: "toggleSettings",
         contexts: ["all"],
         documentUrlPatterns: [
-          // @ts-expect-error - getURL is defined per-project, but not inside the package
           browser.runtime.getURL("/newtab.html"),
-          // @ts-expect-error - getURL is defined per-project, but not inside the package
           browser.runtime.getURL("/"),
         ],
       })
