@@ -39,13 +39,13 @@ export default defineBackground(() => {
       await toggleSettingsDrawer.setValue(!currentValue)
     }
 
-    if (info.menuItemId === "addToSpeedDials") {
-      const url = tab?.url ?? info.pageUrl
-      if (!url) return
-      const title = tab?.title?.trim() || new URL(url).hostname || url
-      const folder = await findOrCreateSpeedDialsFolder()
-      await browser.bookmarks.create({ parentId: folder.id, title, url })
-    }
+    const link = info.menuItemId === "addLink"
+    if (!link && info.menuItemId !== "addToSpeedDials") return
+    const url = link ? info.linkUrl : (tab?.url ?? info.pageUrl)
+    if (!url) return
+    const title = (!link && tab?.title?.trim()) || new URL(url).hostname || url
+    const folder = await findOrCreateSpeedDialsFolder()
+    await browser.bookmarks.create({ parentId: folder.id, title, url })
   }
 
   browser.contextMenus.onClicked.addListener(contextMenuHandler)
@@ -67,19 +67,14 @@ export default defineBackground(() => {
       browser.contextMenus.create({
         title: "Add to Speed Dials",
         id: "addToSpeedDials",
-        contexts: ["all"],
-        documentUrlPatterns: [
-          "<all_urls>",
-          // not working in firefox
-          // "http://*/*",
-          // "https://*/*",
-          // "file:///*",
-          // "ftp://*/*",
-          // "mailto:*",
-          // "tel:*",
-          // "ws://*/*",
-          // "wss://*/*",
-        ],
+        contexts: ["page", "selection", "image", "video", "audio", "frame"],
+        documentUrlPatterns: ["<all_urls>"],
+      })
+      browser.contextMenus.create({
+        title: "Save link to Speed Dials",
+        id: "addLink",
+        contexts: ["link"],
+        targetUrlPatterns: ["http://*/*", "https://*/*", "ftp://*/*"],
       })
     })
   } catch {}
