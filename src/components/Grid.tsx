@@ -4,6 +4,7 @@ import { DialStatus } from "./DialStatus"
 import { fitColumns } from "~/utils/dialView"
 import {
   SearchIcon,
+  XIcon,
   FolderOpenIcon,
   PlusIcon,
   SettingsIcon,
@@ -250,35 +251,47 @@ export const Grid = () => {
       </Suspense>
 
       <DialStatus />
-      <div class="sticky top-2 z-10 flex w-full min-w-0 items-start justify-between gap-3">
-        <Show
-          when={searching()}
-          fallback={<FolderBreadcrumb target={drag.target()} />}
-        >
-          <Suspense>
-            <QuickSearch
-              close={closeSearch}
-              newTab={currentOpenLinksNewTab()}
-            />
-          </Suspense>
-        </Show>
+      <div class="sticky top-2 z-10 flex w-full min-w-0 items-start gap-2">
+        <div class="grid min-w-0 flex-1 items-start">
+          <div
+            class="min-w-0 w-fit max-w-full [grid-area:1/1]"
+            inert={searching()}
+            classList={{ invisible: searching() }}
+          >
+            <FolderBreadcrumb target={drag.target()} />
+          </div>
+          <Show when={searching()}>
+            <Suspense>
+              <QuickSearch
+                close={closeSearch}
+                newTab={currentOpenLinksNewTab()}
+              />
+            </Suspense>
+          </Show>
+        </div>
 
-        <div
-          classList={{ "ms-auto": !searching() }}
-          class="flex shrink-0 items-center gap-2"
-        >
-          <Show when={searchEnabled() && !searching() && !loadError()}>
-            <CustomTooltip content={t("search")}>
+        <div class="flex shrink-0 items-center gap-2">
+          <Show when={searchEnabled() && !loadError()}>
+            <CustomTooltip content={searching() ? t("close") : t("search")}>
               {(props) => (
                 <Button
                   {...props()}
                   ref={searchButton}
+                  clickEffect={false}
                   variant="translucent"
                   size="icon-md"
-                  aria-label={t("search")}
-                  onClick={() => setSearching(true)}
+                  aria-label={searching() ? t("close") : t("search")}
+                  aria-expanded={searching()}
+                  onClick={() =>
+                    searching() ? closeSearch() : setSearching(true)
+                  }
                 >
-                  <SearchIcon aria-hidden="true" />
+                  <Show
+                    when={searching()}
+                    fallback={<SearchIcon aria-hidden="true" />}
+                  >
+                    <XIcon aria-hidden="true" />
+                  </Show>
                 </Button>
               )}
             </CustomTooltip>

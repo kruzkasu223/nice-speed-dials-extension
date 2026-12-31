@@ -1,9 +1,7 @@
 import { createMemo, createSignal, For, onMount, Show } from "solid-js"
-import { XIcon } from "lucide-solid"
 import { folderTree, openFolder } from "~/stores"
 import { findDials } from "~/utils/dialView"
 import { t } from "~/utils/i18n"
-import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 
 export function QuickSearch(props: {
@@ -19,7 +17,7 @@ export function QuickSearch(props: {
     const tree = folderTree()
     return tree && query().trim() ? findDials(tree, query(), t("home")) : []
   })
-  onMount(() => input.focus())
+  onMount(() => input.focus({ preventScroll: true }))
   const onKey = (event: KeyboardEvent) => {
     if (
       event.isComposing ||
@@ -53,38 +51,31 @@ export function QuickSearch(props: {
       ?.scrollIntoView({ block: "nearest" })
   }
   return (
-    <div class="relative ms-auto min-w-0 w-full max-w-sm" on:keydown={onKey}>
-      <div class="flex items-center gap-1">
-        <Input
-          type="text"
-          inputMode="search"
-          ref={input}
-          autocomplete="off"
-          role="combobox"
-          aria-controls="dial-matches"
-          aria-expanded={!!query().trim()}
-          aria-autocomplete="list"
-          aria-activedescendant={
-            matches()[selected()] ? "match-" + selected() : undefined
-          }
-          placeholder={t("search")}
-          aria-label={t("search")}
-          class="min-w-0 bg-background text-foreground dark:bg-background"
-          onInput={(e) => {
-            setQuery(e.currentTarget.value)
-            setSelected(0)
-            setLimit(50)
-          }}
-        />
-        <Button
-          variant="translucent"
-          size="icon-md"
-          aria-label={t("close")}
-          onClick={() => props.close()}
-        >
-          <XIcon />
-        </Button>
-      </div>
+    <div
+      class="relative z-10 min-w-0 w-full max-w-sm justify-self-end [grid-area:1/1]"
+      on:keydown={onKey}
+    >
+      <Input
+        type="text"
+        inputMode="search"
+        ref={input}
+        autocomplete="off"
+        role="combobox"
+        aria-controls="dial-matches"
+        aria-expanded={!!query().trim()}
+        aria-autocomplete="list"
+        aria-activedescendant={
+          matches()[selected()] ? "match-" + selected() : undefined
+        }
+        placeholder={t("search")}
+        aria-label={t("search")}
+        class="border-foreground/15 bg-foreground/4 text-foreground shadow-sm/5 placeholder:text-foreground/65 hover:border-foreground/20 hover:bg-foreground/10 focus-visible:border-ring focus-visible:ring-ring/15 dark:bg-foreground/4 dark:hover:bg-foreground/10"
+        onInput={(e) => {
+          setQuery(e.currentTarget.value)
+          setSelected(0)
+          setLimit(50)
+        }}
+      />
       <Show when={query().trim()}>
         <div
           ref={list}
