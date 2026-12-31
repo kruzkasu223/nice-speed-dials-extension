@@ -20,7 +20,6 @@ import {
   onCleanup,
 } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
-// import { notify } from '~/components/Toast'
 import { getGridDimensions } from "~/utils"
 import { createRefreshScheduler } from "~/utils/createRefreshScheduler"
 import { type Browser, browser } from "wxt/browser"

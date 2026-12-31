@@ -1,6 +1,14 @@
 import { Tabs } from "@ark-ui/solid/tabs"
 import { BookmarkSource } from "./BookmarkSource"
 import {
+  showSearch,
+  foldersFirst,
+  responsiveGrid,
+  dimming,
+  blur,
+  activeSource,
+} from "~/stores"
+import {
   HouseIcon,
   PaletteIcon,
   LayoutGridIcon,
@@ -15,12 +23,8 @@ import { Button } from "~/components/ui/button"
 import { Drawer } from "~/components/ui/drawer"
 import { Text } from "~/components/ui/text"
 import {
-  activeSource,
   isSettingDrawerOpen,
   setIsSettingDrawerOpen,
-  showSearch,
-  foldersFirst,
-  responsiveGrid,
   gridColumns,
   dialSize,
   dialRadius,
@@ -32,8 +36,6 @@ import {
   rememberLastFolder,
   disableDragAndDrop,
   darkMode,
-  dimming,
-  blur,
   mainBackgroundColor,
   mainBackgroundImage,
   mainTextColor,

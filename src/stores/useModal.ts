@@ -17,12 +17,7 @@ import {
   type SpeedDialValues,
 } from "./"
 
-export type ModalType = {
-  type: keyof typeof MODAL_TYPES
-  title: string
-  button: string
-  description: string
-}
+export type ModalType = { type: keyof typeof MODAL_TYPES }
 
 export type SpeedDialKind = "bookmark" | "folder"
 
@@ -32,24 +27,9 @@ export type ModalField = "title" | "url"
 export type ModalValidationErrors = Partial<Record<ModalField, string>>
 
 export const MODAL_TYPES = {
-  ADD: {
-    type: "ADD",
-    title: "Add an item",
-    button: "Add",
-    description: "Choose what to add to this folder.",
-  },
-  EDIT: {
-    type: "EDIT",
-    title: "Edit item",
-    button: "Save changes",
-    description: "Change this item's details.",
-  },
-  DELETE: {
-    type: "DELETE",
-    title: "Delete item",
-    button: "Delete",
-    description: "This also removes the item from your browser bookmarks.",
-  },
+  ADD: { type: "ADD" },
+  EDIT: { type: "EDIT" },
+  DELETE: { type: "DELETE" },
 } as const
 
 export type ModalTypes = keyof typeof MODAL_TYPES
