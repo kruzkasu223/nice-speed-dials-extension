@@ -1,3 +1,4 @@
+import { useDialDrag } from "./useDialDrag"
 import { fitColumns } from "~/utils/dialView"
 import { FolderOpenIcon, PlusIcon, SettingsIcon } from "lucide-solid"
 // @ts-expect-error ts(2307)
@@ -13,16 +14,14 @@ import {
   Suspense,
 } from "solid-js"
 import {
-  type BookmarkDataType,
   duplicateSpeedDial,
   openFolder,
-  moveSpeedDial,
   openModal,
-  setSpeedDials,
   speedDials,
   setIsSettingDrawerOpen,
   isSpeedDialsLoaded,
   folderPath,
+  foldersFirst,
   responsiveGrid,
   gridColumns,
   currentFolder,
@@ -113,6 +112,8 @@ export const Grid = () => {
   )
 
   const [fit] = createStoredSignal(responsiveGrid, false)
+  const [first] = createStoredSignal(foldersFirst, false)
+  const drag = useDialDrag(first)
   const [width, setWidth] = createSignal(document.documentElement.clientWidth)
   const observer = new ResizeObserver(() =>
     setWidth(document.documentElement.clientWidth)
@@ -145,40 +146,6 @@ export const Grid = () => {
     document.documentElement.style.setProperty("--dial-size", `${size}px`)
     document.documentElement.style.setProperty("--dial-radius", radiusToken)
   })
-
-  const onDrag = (e: any, isFinalize = false) => {
-    if (isFinalize) {
-      const newItems = (e.detail.items as BookmarkDataType[]).filter(
-        (item) => item.id !== "ADD" && item.id !== "SETTINGS"
-      )
-      setSpeedDials(newItems)
-      return
-    }
-    const newItems = e.detail.items as BookmarkDataType[]
-    setSpeedDials(newItems)
-  }
-
-  const onDragConsider = (e: any) => {
-    onDrag(e)
-  }
-
-  const onDragFinalize = (e: any) => {
-    onDrag(e, true)
-
-    if (e.detail.info.id === "ADD" || e.detail.info.id === "SETTINGS") return
-
-    const itemId = e.detail.info.id
-    const item = speedDials.find((item) => item.id === itemId)
-    const itemNewIndex = speedDials.findIndex((item) => item.id === itemId)
-
-    if (item && String(itemNewIndex) && item.index !== itemNewIndex)
-      moveSpeedDial(
-        item,
-        itemNewIndex > (item.index ?? itemNewIndex)
-          ? itemNewIndex + 1
-          : itemNewIndex
-      )
-  }
 
   return (
     <>
@@ -268,7 +235,7 @@ export const Grid = () => {
             }}
             // @ts-expect-error ts(2322)
             use:dndzone={{
-              items: () => speedDials,
+              items: drag.items,
               flipDurationMs: 150,
               dragDisabled: currentDisableDragDrop,
               centreDraggedOnCursor: true,
@@ -277,10 +244,10 @@ export const Grid = () => {
                 borderRadius: "8px",
               },
             }}
-            on:consider={onDragConsider}
-            on:finalize={onDragFinalize}
+            on:consider={drag.consider}
+            on:finalize={drag.finalize}
           >
-            <For each={speedDials}>
+            <For each={drag.items()}>
               {(item) => (
                 <GridItem
                   item={item}
