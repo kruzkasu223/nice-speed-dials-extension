@@ -71,29 +71,34 @@ export default defineBackground(() => {
   browser.contextMenus.onClicked.addListener(contextMenuHandler)
 
   try {
-    browser.contextMenus.removeAll().then(() => {
-      browser.contextMenus.create({
-        title: "Toggle Settings",
-        id: "toggleSettings",
-        contexts: ["all"],
-        documentUrlPatterns: [
-          browser.runtime.getURL("/newtab.html"),
-          browser.runtime.getURL("/"),
-        ],
-      })
+    browser.contextMenus
+      .removeAll()
+      .then(() => {
+        browser.contextMenus.create({
+          title: "Toggle Settings",
+          id: "toggleSettings",
+          contexts: ["all"],
+          documentUrlPatterns: [
+            browser.runtime.getURL("/newtab.html"),
+            browser.runtime.getURL("/"),
+          ],
+        })
 
-      browser.contextMenus.create({
-        title: "Add to Speed Dials",
-        id: "addToSpeedDials",
-        contexts: ["page", "selection", "image", "video", "audio", "frame"],
-        documentUrlPatterns: ["<all_urls>"],
+        browser.contextMenus.create({
+          title: "Add to Speed Dials",
+          id: "addToSpeedDials",
+          contexts: ["page", "selection", "image", "video", "audio", "frame"],
+          documentUrlPatterns: ["<all_urls>"],
+        })
+        browser.contextMenus.create({
+          title: "Save link to Speed Dials",
+          id: "addLink",
+          contexts: ["link"],
+          targetUrlPatterns: ["http://*/*", "https://*/*", "ftp://*/*"],
+        })
       })
-      browser.contextMenus.create({
-        title: "Save link to Speed Dials",
-        id: "addLink",
-        contexts: ["link"],
-        targetUrlPatterns: ["http://*/*", "https://*/*", "ftp://*/*"],
-      })
-    })
-  } catch {}
+      .catch(console.error)
+  } catch (error) {
+    console.error(error)
+  }
 })
