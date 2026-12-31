@@ -154,6 +154,30 @@ async function locales(page) {
             if (bounds.left < track.left - 1 || bounds.right > track.right + 1)
               out.push(thumb)
           }
+          for (const group of d.querySelectorAll(
+            "[data-slot=slider-marker-group]"
+          )) {
+            const marks = Array.from(
+              group.querySelectorAll(
+                "[data-slot=slider-marker] > span:last-child"
+              )
+            )
+              .filter(
+                (el) =>
+                  el.clientWidth &&
+                  getComputedStyle(el).visibility === "visible"
+              )
+              .sort(
+                (a, b) =>
+                  a.getBoundingClientRect().x - b.getBoundingClientRect().x
+              )
+            let end = -Infinity
+            for (const mark of marks) {
+              const rect = mark.getBoundingClientRect()
+              if (rect.height > 18 || rect.left < end) out.push(mark)
+              end = rect.right
+            }
+          }
           const labels = d.querySelectorAll("[role=tab] > span")
           const sidebar = d.querySelector("[role=tablist]")
           const rect = sidebar.getBoundingClientRect()
