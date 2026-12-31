@@ -35,3 +35,11 @@ export function findDials(root: Node, query: string, home: string) {
   visit(root, home)
   return matches
 }
+
+// Coordinates are fractions of the tile. Keep the entire perimeter available
+// for sorting, including the corners of a rounded folder.
+export function dropZone(x: number, y: number, folder: boolean, rtl: boolean) {
+  if (folder && Math.abs(x - 0.5) < 0.24 && Math.abs(y - 0.5) < 0.24)
+    return "inside"
+  return x > 0.5 !== rtl ? "after" : "before"
+}

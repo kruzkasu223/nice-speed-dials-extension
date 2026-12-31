@@ -111,7 +111,11 @@
       const oldParent = node(item.parentId)
       oldParent.children = oldParent.children.filter((child) => child.id !== id)
       const parent = node(data.parentId ?? item.parentId)
-      parent.children.splice(data.index ?? parent.children.length, 0, item)
+      const before = data.index ?? parent.children.length
+      const index =
+        parent === oldParent && data.index > item.index ? before - 1 : before
+      parent.children.splice(index, 0, item)
+      oldParent.children.forEach((child, index) => (child.index = index))
       item.parentId = parent.id
       parent.children.forEach((child, index) => {
         child.index = index
