@@ -101,9 +101,9 @@ export const DrawerContent = (props: DrawerContentProps) => {
             placement() === "top" &&
               "max-h-[80vh] w-full rounded-b-2xl data-[state=closed]:animate-out data-[state=closed]:slide-out-to-top data-[state=open]:animate-in data-[state=open]:slide-in-from-top",
             placement() === "left" &&
-              "h-full w-[calc(100%-(--spacing(12)))] max-w-md rounded-e-2xl border-e data-[state=closed]:animate-out data-[state=closed]:slide-out-to-left data-[state=open]:animate-in data-[state=open]:slide-in-from-left",
+              "h-full w-[calc(100%-(--spacing(12)))] max-w-md rounded-e-2xl border-e data-[state=closed]:animate-out data-[state=closed]:slide-out-to-start data-[state=open]:animate-in data-[state=open]:slide-in-from-start",
             placement() === "right" &&
-              "h-full w-[calc(100%-(--spacing(12)))] max-w-md rounded-s-2xl border-s data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right",
+              "h-full w-[calc(100%-(--spacing(12)))] max-w-md rounded-s-2xl border-s data-[state=closed]:animate-out data-[state=closed]:slide-out-to-end data-[state=open]:animate-in data-[state=open]:slide-in-from-end",
             local.variant === "inset" &&
               "sm:rounded-2xl sm:border sm:**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)]",
             local.class

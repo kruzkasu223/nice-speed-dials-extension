@@ -1,5 +1,4 @@
-import { XIcon } from "lucide-solid"
-import { Show, createEffect, onCleanup } from "solid-js"
+import { createEffect, createUniqueId, onCleanup } from "solid-js"
 import {
   notice,
   setNotice,
@@ -9,45 +8,49 @@ import {
   undoDeletion,
 } from "~/stores"
 import { t } from "~/utils/i18n"
-import { Button } from "./ui/button"
+import { createToaster, Toaster } from "./ui/toast"
 
 export function DialStatus() {
+  const toaster = createToaster({
+    placement: "bottom-end",
+    duration: Infinity,
+    removeDelay: 300,
+    // Ark matches an empty shortcut on every key. Leave Alt+T to the browser.
+    hotkey: ["Disabled"],
+  })
+
+  // Only the newest deletion can be restored. Keep its lifetime independent
+  // of toast updates, including a language change in another tab.
   createEffect(() => {
     if (!undoEntry() || restoring() || notice()) return
     const timer = setTimeout(() => setUndoEntry(), 15000)
     onCleanup(() => clearTimeout(timer))
   })
+
+  let id: string | undefined
+  createEffect(() => {
+    const error = notice()
+    const entry = undoEntry()
+    if (!error && !entry) {
+      if (id) toaster.dismiss(id)
+      id = undefined
+      return
+    }
+    id ??= createUniqueId()
+    toaster.create({
+      id,
+      type: error ? "error" : "success",
+      title: error || t("deleted", entry?.snapshot.title || t("untitled")),
+      action: entry ? { label: t("undo"), onClick: undoDeletion } : undefined,
+      onStatusChange({ status, src }) {
+        if (status !== "dismissing" || src === "programmatic") return
+        id = undefined
+        if (error) setNotice("")
+        else setUndoEntry()
+      },
+    })
+  })
   return (
-    <Show when={notice() || undoEntry()}>
-      <div class="fixed bottom-5 inset-x-0 z-30 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-2 rounded-lg border border-border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
-        <span
-          role="status"
-          class="min-w-0"
-          classList={{ truncate: !notice(), "wrap-anywhere": !!notice() }}
-        >
-          {notice() ||
-            t("deleted", undoEntry()?.snapshot.title || t("untitled"))}
-        </span>
-        <Show when={undoEntry()}>
-          <Button
-            variant="link"
-            size="sm"
-            disabled={restoring()}
-            onClick={undoDeletion}
-          >
-            {t("undo")}
-          </Button>
-        </Show>
-        <Button
-          variant="ghost"
-          size="icon-xs"
-          disabled={restoring()}
-          aria-label={t("close")}
-          onClick={() => (notice() ? setNotice("") : setUndoEntry())}
-        >
-          <XIcon />
-        </Button>
-      </div>
-    </Show>
+    <Toaster toaster={toaster} closeLabel={t("close")} busy={restoring()} />
   )
 }
