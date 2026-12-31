@@ -1,5 +1,13 @@
-import { removeFolderLayouts } from "./useFolderLayout"
-import { findOrCreateSpeedDialsFolder } from "~/utils/speedDialBookmarks"
+import {
+  getFolderColumns,
+  setFolderColumns,
+  removeFolderLayouts,
+} from "./useFolderLayout"
+import {
+  findOrCreateSpeedDialsFolder,
+  isFolder,
+  isSeparator,
+} from "~/utils/speedDialBookmarks"
 import {
   batch,
   createEffect,
@@ -14,6 +22,7 @@ import { createRefreshScheduler } from "~/utils/createRefreshScheduler"
 import { type Browser, browser } from "wxt/browser"
 import { lastOpenedFolderId, rememberLastFolder } from "./useSettings"
 import {
+  DEFAULT_FOLDER_ICON,
   getFolderIcon,
   removeFolderIcons,
   setFolderIcon,
@@ -306,25 +315,45 @@ const deleteSpeedDial = async (values?: SpeedDialValues) => {
   }
 }
 
-const copyBookmarkTree = async (
+type Metadata = Map<string, { icon: string; columns?: number }>
+function captureMetadata(
+  node: BookmarkDataType,
+  metadata: Metadata = new Map()
+) {
+  if (isFolder(node)) {
+    metadata.set(node.id, {
+      icon: getFolderIcon(node.id),
+      columns: getFolderColumns(node.id),
+    })
+    for (const child of node.children ?? []) captureMetadata(child, metadata)
+  }
+  return metadata
+}
+
+async function copyBookmarkTree(
   source: BookmarkDataType,
   parentId: string,
-  title = source.title
-) => {
-  const copy = await browser.bookmarks.create({
-    parentId,
-    title,
-    ...(source.url ? { url: source.url } : {}),
-  })
-
-  if (!source.url) {
-    await setFolderIcon(copy.id, getFolderIcon(source.id))
-    for (const child of source.children ?? []) {
-      await copyBookmarkTree(child, copy.id)
-    }
+  metadata: Metadata,
+  title: string
+) {
+  const mapped = new Map<string, string>()
+  const copy = async (item: BookmarkDataType, parent: string) => {
+    const created = await browser.bookmarks.create({
+      parentId: parent,
+      title: item === source ? title : item.title,
+      ...(item.url ? { url: item.url } : {}),
+      ...(isSeparator(item) ? { type: "separator" as const } : {}),
+    })
+    if (isFolder(item)) mapped.set(item.id, created.id)
+    for (const child of item.children ?? []) await copy(child, created.id)
   }
-
-  return copy
+  await copy(source, parentId)
+  for (const [oldId, newId] of mapped) {
+    const settings = metadata.get(oldId)
+    if (settings && settings.icon !== DEFAULT_FOLDER_ICON)
+      await setFolderIcon(newId, settings.icon)
+    if (settings?.columns) await setFolderColumns(newId, settings.columns)
+  }
 }
 
 const duplicateSpeedDial = async (values?: Partial<BookmarkDataType>) => {
@@ -337,7 +366,12 @@ const duplicateSpeedDial = async (values?: Partial<BookmarkDataType>) => {
   try {
     const [source] = await browser.bookmarks.getSubTree(values.id)
     if (source) {
-      await copyBookmarkTree(source, destinationId, `${source.title} (copy)`)
+      await copyBookmarkTree(
+        source,
+        destinationId,
+        captureMetadata(source),
+        `${source.title} (copy)`
+      )
     }
   } catch (error) {
     console.error("Unable to duplicate speed dial", error)
