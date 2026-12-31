@@ -98,10 +98,12 @@ const assert = require("node:assert/strict")
     }
     assert.ok(paintOrder("Open settings") < paintOrder("drawer-overlay"))
     assert.ok(paintOrder("drawer-overlay") < paintOrder("drawer-header"))
-    const picker = a.getByLabel("Home folder", { exact: true })
-    const labels = await picker.locator("option").allTextContents()
+    const picker = a.getByRole("tree", { name: "Home folder", exact: true })
+    const labels = await picker.locator("[data-folder-id]").allTextContents()
     assert.equal(new Set(labels).size, labels.length)
-    await picker.selectOption(fixture.folders[0])
+    await picker
+      .locator('[data-folder-id="' + fixture.folders[0] + '"]')
+      .click()
     await a.getByRole("button", { name: "Close settings" }).click()
     await link(b, "Test 0").waitFor()
     for (let i = 0; i < 24; i++) {

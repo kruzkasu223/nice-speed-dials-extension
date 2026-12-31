@@ -255,12 +255,24 @@ async function v9(page) {
   await page.getByText("Esc", { exact: true }).waitFor()
   await tab("Shortcuts").press("Home")
   await click("Choose folder")
-  const selector = page.getByLabel("Home folder", { exact: true })
+  const selector = page.getByRole("tree", { name: "Home folder", exact: true })
   check(
-    (await selector.locator("option").count()) === 6,
+    (await selector.locator("[data-folder-id]").count()) === 6,
     "wrong source choices"
   )
-  await selector.selectOption("bar")
+  await page.waitForFunction(() =>
+    document.activeElement.matches("[data-folder-id][data-selected]")
+  )
+  await key("Escape")
+  await selector.waitFor({ state: "hidden" })
+  await click("Choose folder")
+  await selector.locator('[data-folder-id="empty"]').click()
+  await selector.waitFor({ state: "hidden" })
+  await click("Choose folder")
+  await page.waitForFunction(
+    () => document.activeElement.getAttribute("data-folder-id") === "empty"
+  )
+  await selector.locator('[data-folder-id="bar"]').click()
   await close()
   await link("Other").waitFor()
   await click("Open Empty folder")
@@ -299,7 +311,9 @@ async function v9(page) {
     "altered default bookmarks"
   )
   await settings()
-  await click("Use the default folder")
+  const resetHome = button("Reset Home folder to default")
+  await resetHome.click()
+  await resetHome.waitFor({ state: "detached" })
   await close()
   await link("Bookmark 0").waitFor()
   await set({

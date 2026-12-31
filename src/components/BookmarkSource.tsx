@@ -1,4 +1,10 @@
-import { createSignal, For, Show } from "solid-js"
+import {
+  createEffect,
+  createMemo,
+  createSignal,
+  onCleanup,
+  Show,
+} from "solid-js"
 import { browser } from "wxt/browser"
 import {
   activeSource,
@@ -12,44 +18,96 @@ import {
   sourceFolderId,
 } from "~/utils/speedDialBookmarks"
 import { t } from "~/utils/i18n"
+import { ChevronDownIcon, FolderOpenIcon } from "lucide-solid"
+import { FolderSelector, type FolderChoice } from "./FolderSelector"
+import { SettingItemTitle } from "./SettingItemTitle"
+import { InlineError } from "./InlineError"
 import { Button } from "./ui/button"
 import { Text } from "./ui/text"
 
-type Choice = { id: string; label: string }
+const DEFAULT_ID = "__default-home__"
+
+function folderChoices(root: BookmarkDataType) {
+  let home: FolderChoice | undefined
+  const visit = (parent: BookmarkDataType): FolderChoice[] => {
+    const occurrences = new Map<string, number>()
+    const children: FolderChoice[] = []
+    for (const node of parent.children ?? []) {
+      if (!isSourceFolder(node)) continue
+      if (
+        node.title === DEFAULT_SPEED_DIALS_FOLDER_NAME &&
+        !home &&
+        node.id !== activeSource()
+      ) {
+        home = { id: DEFAULT_ID, title: t("defaultSource"), children: [] }
+        home.children = visit(node)
+        continue
+      }
+      const name =
+        node.title === DEFAULT_SPEED_DIALS_FOLDER_NAME
+          ? t("defaultSource")
+          : node.title || t("untitled")
+      const count = (occurrences.get(name) ?? 0) + 1
+      occurrences.set(name, count)
+      children.push({
+        id: node.id,
+        title: count > 1 ? name + " (" + count + ")" : name,
+        children: visit(node),
+      })
+    }
+    return children
+  }
+  const roots = visit(root)
+  return [home ?? { id: DEFAULT_ID, title: t("defaultSource") }, ...roots]
+}
+
 export function BookmarkSource() {
-  const [choices, setChoices] = createSignal<Choice[]>()
+  const [tree, setTree] = createSignal<BookmarkDataType>()
+  const choices = createMemo(() => {
+    const root = tree()
+    return root && folderChoices(root)
+  })
+  let trigger!: HTMLButtonElement
+  let picker: HTMLDivElement | undefined
+  const selected = () =>
+    activeSource() ? folderTree()?.title || t("untitled") : t("defaultSource")
+  const close = () => {
+    setTree(undefined)
+    queueMicrotask(() => trigger?.focus({ preventScroll: true }))
+  }
   const [pending, setPending] = createSignal(false)
   const [error, setError] = createSignal(false)
+  // Handle the inner tree before the drawer's document-level Escape handler.
+  createEffect(() => {
+    if (!choices()) return
+    const dismiss = (event: KeyboardEvent) => {
+      if (
+        event.key !== "Escape" ||
+        event.isComposing ||
+        !picker?.contains(document.activeElement)
+      )
+        return
+      event.stopPropagation()
+      event.preventDefault()
+      close()
+    }
+    window.addEventListener("keydown", dismiss, true)
+    onCleanup(() => window.removeEventListener("keydown", dismiss, true))
+  })
   const load = async () => {
     setError(false)
     setPending(true)
     try {
       const [root] = await browser.bookmarks.getTree()
       if (!root) throw new Error("No bookmark tree")
-      const list: Choice[] = []
-      const visit = (node: BookmarkDataType, path: string[]) => {
-        if (!isSourceFolder(node)) return
-        const label =
-          node.title === DEFAULT_SPEED_DIALS_FOLDER_NAME
-            ? t("defaultSource")
-            : node.title || t("untitled")
-        const names = [...path, label]
-        if (
-          node.title !== DEFAULT_SPEED_DIALS_FOLDER_NAME ||
-          node.id === activeSource()
+      setTree(root)
+      requestAnimationFrame(() => {
+        const selected = picker?.querySelector<HTMLElement>(
+          "[data-folder-id][data-selected]"
         )
-          list.push({ id: node.id, label: names.join(" / ") })
-        for (const child of node.children ?? []) visit(child, names)
-      }
-      for (const node of root.children ?? []) visit(node, [])
-      // Keep identical paths distinguishable in browser bookmark order.
-      const occurrences = new Map<string, number>()
-      for (const item of list) {
-        const count = (occurrences.get(item.label) ?? 0) + 1
-        occurrences.set(item.label, count)
-        if (count > 1) item.label += " (" + count + ")"
-      }
-      setChoices(list)
+        selected?.focus({ preventScroll: true })
+        selected?.scrollIntoView({ block: "nearest" })
+      })
     } catch {
       setError(true)
     } finally {
@@ -57,6 +115,7 @@ export function BookmarkSource() {
     }
   }
   const choose = async (id: string) => {
+    if (pending()) return
     setError(false)
     setPending(true)
     try {
@@ -67,7 +126,7 @@ export function BookmarkSource() {
       await lastOpenedFolderId.removeValue()
       if (id) await sourceFolderId.setValue(id)
       else await sourceFolderId.removeValue()
-      setChoices(undefined)
+      close()
     } catch {
       setError(true)
     } finally {
@@ -76,66 +135,59 @@ export function BookmarkSource() {
   }
   return (
     <section class="space-y-2">
-      <Text size="lg" class="font-bold">
-        {t("homeFolder")}
-      </Text>
-      <Text size="sm">{t("sourceHint")}</Text>
-      <Show
-        when={choices()}
-        fallback={
-          <div class="flex items-center justify-between gap-2 max-sm:flex-col max-sm:items-start">
-            <span dir="auto" class="max-w-full truncate text-sm">
-              {activeSource()
-                ? folderTree()?.title || t("untitled")
-                : t("defaultSource")}
-            </span>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={pending()}
-              onClick={load}
-            >
-              {t("chooseFolder")}
-            </Button>
-          </div>
+      <SettingItemTitle
+        title={t("homeFolder")}
+        showReset={!!activeSource()}
+        resetHint={t("restoreSource")}
+        resetDisabled={pending()}
+        onReset={() => void choose("")}
+      />
+      <Button
+        ref={trigger}
+        variant="outline"
+        class="h-auto w-full justify-start gap-3 rounded-xl px-3 py-3 text-start aria-expanded:border-primary"
+        disabled={pending()}
+        aria-expanded={!!choices()}
+        aria-label={t("chooseFolder")}
+        aria-describedby={
+          error() ? "home-folder-name home-folder-error" : "home-folder-name"
         }
+        onClick={() => (choices() ? close() : void load())}
       >
-        {(list) => (
-          <select
-            aria-label={t("homeFolder")}
-            class="h-9 w-full truncate rounded-md border border-input bg-background px-2 text-sm"
-            disabled={pending()}
-            onChange={(event) => void choose(event.currentTarget.value)}
+        <FolderOpenIcon class="size-6 text-primary" aria-hidden="true" />
+        <span class="min-w-0 flex-1">
+          <span
+            id="home-folder-name"
+            dir="auto"
+            class="line-clamp-2 whitespace-normal wrap-anywhere font-semibold"
           >
-            <option value="" selected={!activeSource()}>
-              {t("defaultSource")}
-            </option>
-            <For each={list()}>
-              {(item) => (
-                <option value={item.id} selected={activeSource() === item.id}>
-                  {item.label}
-                </option>
-              )}
-            </For>
-          </select>
+            {selected()}
+          </span>
+          <span class="block whitespace-normal text-xs text-muted-foreground">
+            {t("chooseFolder")}
+          </span>
+        </span>
+        <ChevronDownIcon
+          classList={{ "rotate-180": !!choices() }}
+          aria-hidden="true"
+        />
+      </Button>
+      <Show when={choices()}>
+        {(list) => (
+          <div ref={picker} inert={pending()}>
+            <FolderSelector
+              roots={list()}
+              value={activeSource() ?? DEFAULT_ID}
+              label={t("homeFolder")}
+              onChange={(id) => void choose(id === DEFAULT_ID ? "" : id)}
+            />
+          </div>
         )}
       </Show>
-      <Show when={activeSource()}>
-        <Button
-          variant="link"
-          class="h-auto whitespace-normal px-0 py-1 text-start"
-          size="sm"
-          disabled={pending()}
-          onClick={() => void choose("")}
-        >
-          {t("restoreSource")}
-        </Button>
-      </Show>
       <Show when={error()}>
-        <Text role="alert" size="sm">
-          {t("sourceError")}
-        </Text>
+        <InlineError id="home-folder-error">{t("sourceError")}</InlineError>
       </Show>
+      <Text size="sm">{t("sourceHint")}</Text>
     </section>
   )
 }

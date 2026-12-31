@@ -20,7 +20,11 @@ export function DialStatus() {
   return (
     <Show when={notice() || undoEntry()}>
       <div class="fixed bottom-5 inset-x-0 z-30 mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-2 rounded-lg border border-border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md">
-        <span role="status" class="min-w-0 truncate">
+        <span
+          role="status"
+          class="min-w-0"
+          classList={{ truncate: !notice(), "wrap-anywhere": !!notice() }}
+        >
           {notice() ||
             t("deleted", undoEntry()?.snapshot.title || t("untitled"))}
         </span>

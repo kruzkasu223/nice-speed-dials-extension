@@ -97,8 +97,10 @@ export const IconSelector = (props: IconSelectorProps) => {
       <Show
         when={visibleIcons().length > 0}
         fallback={
-          <div class="grid h-52 place-items-center rounded-md border border-dashed border-border p-4 text-center text-sm text-muted-foreground">
-            {t("noIcons", query().trim())}
+          <div class="grid h-52 overflow-y-auto rounded-md border border-dashed border-border p-4 text-center text-sm text-muted-foreground">
+            <span class="my-auto wrap-anywhere">
+              {t("noIcons", query().trim())}
+            </span>
           </div>
         }
       >

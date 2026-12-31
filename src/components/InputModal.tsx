@@ -1,4 +1,6 @@
 import { t } from "~/utils/i18n"
+import { FieldHelperText } from "@ark-ui/solid"
+import { CircleAlertIcon } from "lucide-solid"
 import { createEffect, createSignal, lazy, Show, Suspense } from "solid-js"
 import { Button } from "~/components/ui/button"
 import { Dialog } from "~/components/ui/dialog"
@@ -31,6 +33,7 @@ import {
   setIsModalOpen,
 } from "~/stores"
 import { FolderSelector } from "./FolderSelector"
+import { InlineError } from "./InlineError"
 const IconSelector = lazy(() => import("./IconSelector"))
 
 export const InputModal = () => {
@@ -78,6 +81,10 @@ export const InputModal = () => {
   }
 
   const folder = () => modalItemKind() === "folder"
+  // Avoid blur validation moving the selected button before the click lands.
+  const keepFieldFocus = (event: MouseEvent) => {
+    if (event.button === 0) event.preventDefault()
+  }
   const modalTitle = () => {
     if (modalType()?.type === "ADD") return t("addItem")
     if (modalType()?.type === "DELETE")
@@ -113,15 +120,15 @@ export const InputModal = () => {
       }}
       onExitComplete={closeModal}
     >
-      <Dialog.Content>
+      <Dialog.Content class="[&_[data-slot=scroll-area-content]]:min-w-0!">
         <Dialog.Header title={modalTitle()} description={modalDescription()} />
 
         <form class="contents" noValidate onSubmit={handleSubmit}>
-          <Dialog.Body>
+          <Dialog.Body class={saveError() ? "pb-0" : undefined}>
             <fieldset disabled={saving()} class="min-w-0">
               <div class="flex flex-col gap-4">
                 {modalType()?.type === "DELETE" ? (
-                  <Text size="lg" class="self-start">
+                  <Text size="lg" class="wrap-anywhere">
                     {t(
                       folder() ? "confirmFolder" : "confirmDial",
                       modalData()?.title ?? ""
@@ -135,6 +142,7 @@ export const InputModal = () => {
                           class="flex w-full items-center gap-2"
                           role="group"
                           aria-label={t("itemType")}
+                          onMouseDown={keepFieldFocus}
                         >
                           <Button
                             type="button"
@@ -213,6 +221,18 @@ export const InputModal = () => {
                           <Show when={errors().url}>
                             {(error) => <FieldError>{error()}</FieldError>}
                           </Show>
+                          <Show when={duplicateUrl()}>
+                            <FieldHelperText
+                              role="status"
+                              class="flex items-start gap-1.5 text-sm leading-5 text-warning-foreground"
+                            >
+                              <CircleAlertIcon
+                                class="mt-0.5 size-4 shrink-0"
+                                aria-hidden="true"
+                              />
+                              {t("duplicateWarning")}
+                            </FieldHelperText>
+                          </Show>
                         </Field>
                       </Show>
                       <Show
@@ -243,28 +263,22 @@ export const InputModal = () => {
                 )}
               </div>
             </fieldset>
-            <Show when={duplicateUrl()}>
-              <Text role="status" size="sm">
-                {t("duplicateWarning")}
-              </Text>
-            </Show>
-            <Show when={saveError()}>
-              <Text role="alert" size="sm" class="text-destructive">
-                {saveError()}
-              </Text>
-            </Show>
           </Dialog.Body>
 
+          <Show when={saveError()}>
+            {(error) => (
+              <InlineError class="max-h-[30svh] shrink-0 overflow-y-auto px-(--space) pt-3 pb-4">
+                {error()}
+              </InlineError>
+            )}
+          </Show>
           <Dialog.Footer>
             <Dialog.Close
               asChild={(closeProps) => (
                 <Button
                   {...closeProps()}
                   ref={(element) => (cancelButtonRef = element)}
-                  onMouseDown={(event) => {
-                    // Keep blur validation from moving Cancel before the click lands.
-                    if (event.button === 0) event.preventDefault()
-                  }}
+                  onMouseDown={keepFieldFocus}
                   disabled={saving()}
                   variant="outline"
                 >

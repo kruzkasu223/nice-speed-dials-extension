@@ -14,6 +14,8 @@ async function recovery(page) {
       f.tree.children[1],
     ]
     f.tree.children.forEach((item, index) => (item.index = index))
+    f.tree.children[0].title =
+      "IMG_20250914_183022_HDR_portrait_edited_edited.HEIC"
     f.tree.parentId = "0"
     f.tree.index = 0
     f.root.children.push({
@@ -52,7 +54,7 @@ async function recovery(page) {
   const fault = (op, n = 1) =>
     page.evaluate(
       ({ op, n }) => {
-        const api = __fixture.bookmarks
+        const api = op === "set" ? __fixture.storage : __fixture.bookmarks
         const method = api[op]
         api[op] = async (...args) => {
           if (--n === 0) {
@@ -77,17 +79,77 @@ async function recovery(page) {
   await dialog.waitFor({ state: "hidden" })
   await unchanged()
 
+  // The empty name field must not shift the type switch on the first click.
+  const desktop = page.viewportSize()
+  await page.setViewportSize({ width: 320, height: 800 })
+  await click("Add a speed dial or folder")
+  await page.locator('input[name="title"]:focus').waitFor()
+  await click("Folder")
+  await page
+    .locator("#folder-icon-search")
+    .fill("InternationalProjectManagementAndDocumentation")
+  const checkDialogWidth = async () =>
+    check(
+      await dialog
+        .locator("[data-slot=scroll-area-viewport]")
+        .first()
+        .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
+      "dialog requires horizontal scrolling"
+    )
+  await checkDialogWidth()
+  await page.locator("[name=title]").fill("Documents")
+  await page.setViewportSize({ width: 360, height: 490 })
+  await fault("create")
+  await click("Add folder")
+  const saveError = dialog.getByRole("alert")
+  await saveError.waitFor()
+  check(
+    await saveError.evaluate((el) => {
+      const rect = el.getBoundingClientRect()
+      const footer = document.querySelector("[data-slot=dialog-footer]")
+      return (
+        rect.top >= 0 &&
+        rect.bottom <= footer.getBoundingClientRect().top + 1 &&
+        rect.bottom <= innerHeight &&
+        document
+          .elementFromPoint(rect.left + 8, rect.top + rect.height / 2)
+          ?.closest("[role=alert]") === el
+      )
+    }),
+    "save error hidden in a short dialog"
+  )
+  await click("Cancel")
+  await dialog.waitFor({ state: "hidden" })
+  await page.setViewportSize(desktop)
+  await unchanged()
+
   // Fail while reading options. Retry must still show all available choices.
   await click("Open settings")
   await fault("getTree")
   await click("Choose folder")
   await page.getByText(/Couldn’t select/).waitFor()
+  check(
+    (await button("Choose folder").getAttribute("aria-describedby"))?.includes(
+      "home-folder-error"
+    ),
+    "home folder error not associated with the picker"
+  )
   await click("Choose folder")
-  const select = page.getByLabel("Home folder", { exact: true })
+  const select = page.getByRole("tree", { name: "Home folder", exact: true })
   await select.waitFor()
   await page.evaluate(() => __fixture.bookmarks.removeTree("outer"))
-  await select.selectOption("outer")
+  await select.locator('[data-folder-id="outer"]').click()
   await page.getByText(/Couldn’t select/).waitFor()
+  await page.getByRole("tab", { name: "Layout", exact: true }).click()
+  const columns = page.getByRole("spinbutton")
+  await columns.waitFor()
+  await fault("set")
+  await columns.press("ArrowUp")
+  await page.getByText(/save the layout/).waitFor()
+  check(
+    (await columns.getAttribute("aria-describedby")) === "columns-error",
+    "layout error not associated with Columns"
+  )
   await click("Close settings")
   await unchanged()
   // A denied delete must keep the confirmation open and preserve the tree.
@@ -149,8 +211,15 @@ async function recovery(page) {
   await action("Work", "Delete")
   await click("Delete folder")
   await fault("create", 26)
+  await page.setViewportSize({ width: 320, height: 800 })
   await click("Undo")
-  await page.getByText(/Couldn’t restore/).waitFor()
+  const undoError = page.getByText(/Couldn’t restore/)
+  await undoError.waitFor()
+  check(
+    await undoError.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    "undo error truncated"
+  )
+  await page.setViewportSize(desktop)
   check(
     await page.evaluate(() => __fixture.tree.children.length === 2),
     "partial restore left behind"
@@ -215,7 +284,11 @@ async function recovery(page) {
     ),
     "restored wrong dial"
   )
-  await action("Bookmark 0", "Delete")
+  await action(
+    await page.evaluate(() => __fixture.tree.children[0].title),
+    "Delete"
+  )
+  await checkDialogWidth()
   await click("Delete speed dial")
   await button("Undo").waitFor()
   const start = Date.now()
