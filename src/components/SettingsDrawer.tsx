@@ -722,10 +722,7 @@ export const SettingsDrawer = () => {
             </div>
           </SettingsPanel>
           <SettingsPanel section="about">
-            <div class="space-y-3">
-              <Text size="sm">{t("aboutHint")}</Text>
-              <AppreciationActions showChangelog />
-            </div>
+            <AppreciationActions />
           </SettingsPanel>
         </Tabs.Root>
 

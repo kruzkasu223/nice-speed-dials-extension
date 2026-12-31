@@ -15,7 +15,12 @@
     "message": "Tentang"
   },
   "whatsNew": {
-    "message": "Yang Baru"
+    "message": "Yang baru di versi $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "Otomatis"
@@ -135,7 +140,7 @@
     "message": "Sesuaikan tampilan dan perilaku tab baru."
   },
   "aboutHint": {
-    "message": "Lihat perubahan, beri masukan, atau dukung proyek ini."
+    "message": "Bantu Nice Speed Dials berkembang dengan menulis ulasan. Ceritakan secara singkat cara Anda menggunakannya agar orang lain bisa menilai apakah ekstensi ini cocok untuk mereka."
   },
   "review": {
     "message": "Tulis ulasan"
@@ -143,20 +148,8 @@
   "support": {
     "message": "Dukung pengembangan"
   },
-  "supportTitle": {
-    "message": "Dukung pengembangan · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "Kontribusi Anda membantu pengembangan proyek independen ini."
-  },
-  "supportBody": {
-    "message": "Jika Nice Speed Dials bermanfaat, Anda dapat ikut mendukung pembaruan berikutnya."
-  },
-  "later": {
-    "message": "Nanti saja"
-  },
-  "supportProject": {
-    "message": "Dukung pengembangan"
+    "message": "Jika Nice Speed Dials menghemat waktu Anda, Anda bisa mentraktir saya secangkir kopi. Dukungan Anda membantu saya meluangkan waktu untuk memperbaiki bug dan mengembangkan fitur baru."
   },
   "releaseNotes": {
     "message": "Catatan rilis"

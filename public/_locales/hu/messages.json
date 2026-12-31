@@ -15,7 +15,12 @@
     "message": "Névjegy"
   },
   "whatsNew": {
-    "message": "Újdonságok"
+    "message": "Újdonságok (v$value$)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "Automatikus"
@@ -135,7 +140,7 @@
     "message": "Az új lap megjelenésének és működésének beállítása."
   },
   "aboutHint": {
-    "message": "Nézd meg az újdonságokat, írj véleményt vagy támogasd a projektet."
+    "message": "Segíts másoknak is megismerni a Nice Speed Dialst egy értékeléssel! Ha pár szóban leírod, hogyan használod a bővítményt, könnyebben eldönthetik, hogy nekik is hasznos lenne-e."
   },
   "review": {
     "message": "Vélemény írása"
@@ -143,20 +148,8 @@
   "support": {
     "message": "A fejlesztés támogatása"
   },
-  "supportTitle": {
-    "message": "A fejlesztés támogatása · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "Hozzájárulásoddal ezt a független projektet segíted."
-  },
-  "supportBody": {
-    "message": "Ha szereted a Nice Speed Dials bővítményt, támogathatod a további fejlesztéseket."
-  },
-  "later": {
-    "message": "Talán később"
-  },
-  "supportProject": {
-    "message": "A fejlesztés támogatása"
+    "message": "Ha időt spórolsz a Nice Speed Dials használatával, meghívhatsz egy kávéra. A támogatásodnak köszönhetően több időt fordíthatok a hibák javítására és új funkciók fejlesztésére."
   },
   "releaseNotes": {
     "message": "Kiadási megjegyzések"

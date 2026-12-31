@@ -15,7 +15,12 @@
     "message": "لمحة"
   },
   "whatsNew": {
-    "message": "الميزات الجديدة"
+    "message": "ما الجديد في الإصدار $value$؟",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "تلقائي"
@@ -135,7 +140,7 @@
     "message": "خصِّص مظهر علامة التبويب الجديدة وطريقة عملها."
   },
   "aboutHint": {
-    "message": "اطّلِع على التغييرات أو شارِك رأيك أو ادعم المشروع."
+    "message": "ساعدنا في نشر Nice Speed Dials بكتابة مراجعة. بضع كلمات عن طريقة استخدامك للإضافة قد تساعد الآخرين على معرفة ما إذا كانت تناسبهم."
   },
   "review": {
     "message": "كتابة مراجعة"
@@ -143,20 +148,8 @@
   "support": {
     "message": "دعم التطوير"
   },
-  "supportTitle": {
-    "message": "دعم التطوير · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "تساعد مساهمتك في تطوير هذا المشروع المستقل."
-  },
-  "supportBody": {
-    "message": "إذا أعجبك Nice Speed Dials، يمكنك المساهمة في تحسين الإصدارات القادمة."
-  },
-  "later": {
-    "message": "لاحقًا"
-  },
-  "supportProject": {
-    "message": "دعم التطوير"
+    "message": "إذا كان Nice Speed Dials يوفّر عليك الوقت، يمكنك دعوتي إلى فنجان قهوة. يساعدني دعمك على إصلاح الأخطاء وإضافة ميزات جديدة."
   },
   "releaseNotes": {
     "message": "ملاحظات الإصدار"

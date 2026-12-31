@@ -15,7 +15,12 @@
     "message": "Giới thiệu"
   },
   "whatsNew": {
-    "message": "Tính năng mới"
+    "message": "Có gì mới trong phiên bản $value$?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "Tự động"
@@ -135,7 +140,7 @@
     "message": "Tuỳ chỉnh giao diện và cách hoạt động của thẻ mới."
   },
   "aboutHint": {
-    "message": "Xem thay đổi, gửi ý kiến hoặc ủng hộ dự án."
+    "message": "Hãy viết bài đánh giá để nhiều người biết đến Nice Speed Dials hơn. Vài dòng về cách bạn sử dụng tiện ích sẽ giúp người khác biết liệu nó có phù hợp với họ không."
   },
   "review": {
     "message": "Viết bài đánh giá"
@@ -143,20 +148,8 @@
   "support": {
     "message": "Hỗ trợ phát triển"
   },
-  "supportTitle": {
-    "message": "Hỗ trợ phát triển · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "Sự đóng góp của bạn giúp duy trì dự án độc lập này."
-  },
-  "supportBody": {
-    "message": "Nếu thấy Nice Speed Dials hữu ích, bạn có thể góp sức cho những bản cập nhật tiếp theo."
-  },
-  "later": {
-    "message": "Để sau"
-  },
-  "supportProject": {
-    "message": "Hỗ trợ phát triển"
+    "message": "Nếu Nice Speed Dials giúp bạn tiết kiệm thời gian, bạn có thể mời tôi một ly cà phê. Sự ủng hộ của bạn giúp tôi dành thời gian sửa lỗi và phát triển các tính năng mới."
   },
   "releaseNotes": {
     "message": "Ghi chú phát hành"

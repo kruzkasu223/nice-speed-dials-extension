@@ -15,7 +15,12 @@
     "message": "关于"
   },
   "whatsNew": {
-    "message": "新变化"
+    "message": "版本 $value$ 的更新内容",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "自动"
@@ -135,7 +140,7 @@
     "message": "自定义新标签页的外观和使用方式。"
   },
   "aboutHint": {
-    "message": "查看更新、提供反馈或支持项目。"
+    "message": "写下评价，让更多人了解 Nice Speed Dials。简单说说你平时怎么用这款扩展，就能帮其他人判断它是否适合自己。"
   },
   "review": {
     "message": "撰写评价"
@@ -143,20 +148,8 @@
   "support": {
     "message": "支持开发"
   },
-  "supportTitle": {
-    "message": "支持开发 · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "你的支持能帮助这个独立项目持续改进。"
-  },
-  "supportBody": {
-    "message": "如果你喜欢 Nice Speed Dials，欢迎为后续更新提供支持。"
-  },
-  "later": {
-    "message": "以后再说"
-  },
-  "supportProject": {
-    "message": "支持开发"
+    "message": "如果 Nice Speed Dials 帮你节省了时间，可以请我喝杯咖啡。有了你的支持，我就能抽出更多时间修复问题、开发新功能。"
   },
   "releaseNotes": {
     "message": "版本说明"

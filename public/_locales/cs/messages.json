@@ -15,7 +15,12 @@
     "message": "Informace"
   },
   "whatsNew": {
-    "message": "Novinky"
+    "message": "Novinky ve verzi $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "Automaticky"
@@ -135,7 +140,7 @@
     "message": "Upravte vzhled a chování nové karty."
   },
   "aboutHint": {
-    "message": "Prohlédněte si novinky, napište recenzi nebo podpořte projekt."
+    "message": "Pomozte Nice Speed Dials růst a napište recenzi. Stačí pár slov o tom, jak rozšíření používáte. Ostatním tak usnadníte rozhodování, jestli se jim bude hodit."
   },
   "review": {
     "message": "Napsat recenzi"
@@ -143,20 +148,8 @@
   "support": {
     "message": "Podpořit vývoj"
   },
-  "supportTitle": {
-    "message": "Podpořit vývoj · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "Váš příspěvek pomáhá rozvíjet nezávislý projekt."
-  },
-  "supportBody": {
-    "message": "Pokud vám Nice Speed Dials vyhovuje, můžete přispět na další vylepšení."
-  },
-  "later": {
-    "message": "Možná později"
-  },
-  "supportProject": {
-    "message": "Podpořit vývoj"
+    "message": "Pokud vám Nice Speed Dials šetří čas, můžete mě pozvat na kávu. Díky vaší podpoře se můžu věnovat opravám chyb a vývoji nových funkcí."
   },
   "releaseNotes": {
     "message": "Poznámky k vydání"

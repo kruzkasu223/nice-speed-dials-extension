@@ -15,7 +15,12 @@
     "message": "Hakkında"
   },
   "whatsNew": {
-    "message": "Yenilikler"
+    "message": "$value$ sürümündeki yenilikler",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "automatic": {
     "message": "Auto"
@@ -135,7 +140,7 @@
     "message": "Yeni sekmenin görünümünü ve davranışını ayarlayın."
   },
   "aboutHint": {
-    "message": "Yeniliklere göz atın, yorum yapın veya projeyi destekleyin."
+    "message": "Yorum yazarak Nice Speed Dials’ın daha fazla kişiye ulaşmasına yardımcı olun. Uzantıyı nasıl kullandığınızı kısaca anlatmanız, başkalarının kendilerine uygun olup olmadığına karar vermesini kolaylaştırır."
   },
   "review": {
     "message": "Yorum yaz"
@@ -143,20 +148,8 @@
   "support": {
     "message": "Geliştirmeyi destekle"
   },
-  "supportTitle": {
-    "message": "Geliştirmeyi destekle · Nice Speed Dials"
-  },
   "supportHint": {
-    "message": "Katkınız bu bağımsız projeye destek olur."
-  },
-  "supportBody": {
-    "message": "Nice Speed Dials’ı seviyorsanız gelecek güncellemelere katkıda bulunabilirsiniz."
-  },
-  "later": {
-    "message": "Daha sonra"
-  },
-  "supportProject": {
-    "message": "Geliştirmeyi destekle"
+    "message": "Nice Speed Dials size zaman kazandırıyorsa bana bir kahve ısmarlayabilirsiniz. Desteğiniz sayesinde hataları düzeltmeye ve yeni özellikler geliştirmeye zaman ayırabiliyorum."
   },
   "releaseNotes": {
     "message": "Sürüm notları"
