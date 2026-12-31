@@ -1,6 +1,7 @@
 import { defineBackground } from "wxt/utils/define-background"
 import { storage } from "wxt/utils/storage"
 import { browser, type Browser } from "wxt/browser"
+import { t } from "~/utils/i18n"
 import {
   findOrCreateSpeedDialsFolder,
   hasUrl,
@@ -75,7 +76,7 @@ export default defineBackground(() => {
       .removeAll()
       .then(() => {
         browser.contextMenus.create({
-          title: "Toggle Settings",
+          title: t("toggleSettings"),
           id: "toggleSettings",
           contexts: ["all"],
           documentUrlPatterns: [
@@ -85,13 +86,13 @@ export default defineBackground(() => {
         })
 
         browser.contextMenus.create({
-          title: "Add to Speed Dials",
+          title: t("addPage"),
           id: "addToSpeedDials",
           contexts: ["page", "selection", "image", "video", "audio", "frame"],
           documentUrlPatterns: ["<all_urls>"],
         })
         browser.contextMenus.create({
-          title: "Save link to Speed Dials",
+          title: t("addLink"),
           id: "addLink",
           contexts: ["link"],
           targetUrlPatterns: ["http://*/*", "https://*/*", "ftp://*/*"],

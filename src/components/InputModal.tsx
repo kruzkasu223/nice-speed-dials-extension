@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import { createEffect, createSignal, lazy, Show, Suspense } from "solid-js"
 import { Button } from "~/components/ui/button"
 import { Dialog } from "~/components/ui/dialog"
@@ -76,36 +77,28 @@ export const InputModal = () => {
     handleModalOnSubmit()
   }
 
+  const folder = () => modalItemKind() === "folder"
   const modalTitle = () => {
-    if (modalType()?.type === "ADD") return "Add an item"
-
-    const item = modalItemKind() === "folder" ? "folder" : "speed dial"
-    return modalType()?.type === "DELETE" ? `Delete ${item}` : `Edit ${item}`
-  }
-
-  const modalDescription = () => {
-    if (modalType()?.type === "ADD") return "Choose what to add to this folder."
+    if (modalType()?.type === "ADD") return t("addItem")
     if (modalType()?.type === "DELETE")
-      return "This also removes the item from your browser bookmarks."
-
-    return modalItemKind() === "folder"
-      ? "Change the folder name or icon."
-      : "Change the name, web address, or folder."
+      return folder() ? t("deleteFolder") : t("deleteDial")
+    return folder() ? t("editFolder") : t("editDial")
   }
-
+  const modalDescription = () => {
+    if (modalType()?.type === "ADD") return t("addHint")
+    if (modalType()?.type === "DELETE") return t("deleteHint")
+    return folder() ? t("editFolderHint") : t("editDialHint")
+  }
   const submitLabel = () => {
-    if (duplicateUrl()) return "Add anyway"
-    const item = modalItemKind() === "folder" ? "folder" : "speed dial"
-    if (modalType()?.type === "ADD") return `Add ${item}`
-    if (modalType()?.type === "DELETE") return `Delete ${item}`
-    return "Save changes"
+    if (modalType()?.type === "DELETE") return modalTitle()
+    if (modalType()?.type === "EDIT") return t("saveChanges")
+    if (duplicateUrl()) return t("addAnyway")
+    return folder() ? t("addFolder") : t("addDial")
   }
-
   const cancelLabel = () => {
-    if (modalType()?.type === "DELETE") {
-      return modalItemKind() === "folder" ? "Keep folder" : "Keep speed dial"
-    }
-    return modalType()?.type === "EDIT" ? "Discard changes" : "Cancel"
+    if (modalType()?.type === "DELETE")
+      return folder() ? t("keepFolder") : t("keepDial")
+    return modalType()?.type === "EDIT" ? t("discard") : t("cancel")
   }
 
   return (
@@ -129,9 +122,10 @@ export const InputModal = () => {
               <div class="flex flex-col gap-4">
                 {modalType()?.type === "DELETE" ? (
                   <Text size="lg" class="self-start">
-                    {modalItemKind() === "folder"
-                      ? `Delete "${modalData()?.title}" and everything inside it?`
-                      : `Delete "${modalData()?.title}"?`}
+                    {t(
+                      folder() ? "confirmFolder" : "confirmDial",
+                      modalData()?.title ?? ""
+                    )}
                   </Text>
                 ) : (
                   <>
@@ -140,7 +134,7 @@ export const InputModal = () => {
                         <div
                           class="flex w-full items-center gap-2"
                           role="group"
-                          aria-label="Item type"
+                          aria-label={t("itemType")}
                         >
                           <Button
                             type="button"
@@ -156,7 +150,7 @@ export const InputModal = () => {
                               setErrors({})
                             }}
                           >
-                            Speed dial
+                            {t("dial")}
                           </Button>
                           <Button
                             type="button"
@@ -172,7 +166,7 @@ export const InputModal = () => {
                               setErrors({})
                             }}
                           >
-                            Folder
+                            {t("folder")}
                           </Button>
                         </div>
                       </div>
@@ -182,8 +176,8 @@ export const InputModal = () => {
                       <Field required invalid={!!errors().title}>
                         <FieldLabel>
                           {modalItemKind() === "folder"
-                            ? "Folder name"
-                            : "Speed dial name"}
+                            ? t("folderName")
+                            : t("dialName")}
                           <FieldRequiredIndicator />
                         </FieldLabel>
                         <Input
@@ -202,13 +196,14 @@ export const InputModal = () => {
                       <Show when={modalItemKind() === "bookmark"}>
                         <Field required invalid={!!errors().url}>
                           <FieldLabel>
-                            Web address
+                            {t("webAddress")}
                             <FieldRequiredIndicator />
                           </FieldLabel>
                           <Input
                             ref={(element) => (urlInputRef = element)}
                             name="url"
                             inputMode="url"
+                            dir="ltr"
                             type="url"
                             placeholder="https://example.com"
                             value={modalData()?.url || ""}
@@ -250,7 +245,7 @@ export const InputModal = () => {
             </fieldset>
             <Show when={duplicateUrl()}>
               <Text role="status" size="sm">
-                This address is already saved in your speed dials.
+                {t("duplicateWarning")}
               </Text>
             </Show>
             <Show when={saveError()}>

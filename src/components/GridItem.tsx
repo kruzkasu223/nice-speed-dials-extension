@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import {
   DEFAULT_SPEED_DIALS_FOLDER_NAME,
   isWritable,
@@ -160,7 +161,7 @@ export const GridItem = (props: P) => {
             data-dial-action=""
             class={gridItemActionClass + " scroll-mt-20"}
             onClick={() => props.openFolder(props.item)}
-            aria-label={`Open ${props.item.title} folder`}
+            aria-label={t("openFolder", props.item.title)}
             title={props.showTitle ? undefined : props.item.title}
           >
             {itemContent()}
@@ -175,7 +176,7 @@ export const GridItem = (props: P) => {
             draggable={false}
             target={target()}
             rel={target() === "_blank" ? "noreferrer" : undefined}
-            aria-label={`Open ${props.item.title}`}
+            aria-label={t("openDial", props.item.title)}
             title={props.showTitle ? undefined : props.item.title}
           >
             {itemContent()}

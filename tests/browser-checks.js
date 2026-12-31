@@ -7,6 +7,10 @@ async function runChecks(page) {
   const errors = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 900 })
+  const messages = await (
+    await page.request.get("http://127.0.0.1:4173/_locales/en/messages.json")
+  ).json()
+  await page.addInitScript((data) => (window.__messages = data), messages)
   await page.addInitScript({ path: "tests/fixtures/browser.js" })
   await page.goto("http://127.0.0.1:4173/newtab.html")
   await page

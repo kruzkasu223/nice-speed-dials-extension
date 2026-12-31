@@ -1,0 +1,557 @@
+{
+  "newTab": {
+    "message": "Yeni Sekme"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "openSettings": {
+    "message": "Ayarları aç"
+  },
+  "close": {
+    "message": "Kapat"
+  },
+  "about": {
+    "message": "Hakkında"
+  },
+  "whatsNew": {
+    "message": "Yenilikler"
+  },
+  "automatic": {
+    "message": "Auto"
+  },
+  "presets": {
+    "message": "Varsayılan"
+  },
+  "bgColor": {
+    "message": "Arka plan rengi"
+  },
+  "textColor": {
+    "message": "Metin rengi"
+  },
+  "or": {
+    "message": "VEYA"
+  },
+  "upload": {
+    "message": "Resim yükle"
+  },
+  "chooseImage": {
+    "message": "Dosyayı seç"
+  },
+  "replace": {
+    "message": "Değiştir"
+  },
+  "reset": {
+    "message": "Varsayılana sıfırla"
+  },
+  "resetAll": {
+    "message": "Ayarları sıfırla"
+  },
+  "columns": {
+    "message": "Sütunlar"
+  },
+  "none": {
+    "message": "Yok"
+  },
+  "shortcuts": {
+    "message": "Kısayollar"
+  },
+  "openItem": {
+    "message": "Aç"
+  },
+  "home": {
+    "message": "Ana sayfa"
+  },
+  "search": {
+    "message": "Yer işaretlerinde arayın"
+  },
+  "noResults": {
+    "message": "Sonuç Bulunamadı"
+  },
+  "undo": {
+    "message": "Geri al"
+  },
+  "retry": {
+    "message": "Tekrar deneyin"
+  },
+  "folder": {
+    "message": "Klasör"
+  },
+  "untitled": {
+    "message": "Adsız"
+  },
+  "empty": {
+    "message": "Bu klasör boş"
+  },
+  "duplicateWarning": {
+    "message": "Kısayol zaten mevcut"
+  },
+  "edit": {
+    "message": "Düzenle"
+  },
+  "delete": {
+    "message": "Sil"
+  },
+  "duplicate": {
+    "message": "Yinele"
+  },
+  "addDial": {
+    "message": "Kısayol ekle"
+  },
+  "addFolder": {
+    "message": "Klasör ekleyin"
+  },
+  "editDial": {
+    "message": "Kısayolu düzenle"
+  },
+  "saveChanges": {
+    "message": "Değişiklikleri kaydet"
+  },
+  "discard": {
+    "message": "Kapat"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Takma ad"
+  },
+  "description": {
+    "message": "Tarayıcı yer işaretlerinizi kullanan hızlı, özelleştirilebilir bir yeni sekme sayfası."
+  },
+  "addPage": {
+    "message": "Speed Dials’a ekle"
+  },
+  "addLink": {
+    "message": "Bağlantıyı Speed Dials’a kaydet"
+  },
+  "toggleSettings": {
+    "message": "Ayarları göster veya gizle"
+  },
+  "settingsIntro": {
+    "message": "Yeni sekmenin görünümünü ve davranışını ayarlayın."
+  },
+  "aboutHint": {
+    "message": "Yeniliklere göz atın, yorum yapın veya projeyi destekleyin."
+  },
+  "review": {
+    "message": "Yorum yaz"
+  },
+  "support": {
+    "message": "Geliştirmeyi destekle"
+  },
+  "supportTitle": {
+    "message": "Geliştirmeyi destekle · Nice Speed Dials"
+  },
+  "supportHint": {
+    "message": "Katkınız bu bağımsız projeye destek olur."
+  },
+  "supportBody": {
+    "message": "Nice Speed Dials’ı seviyorsanız gelecek güncellemelere katkıda bulunabilirsiniz."
+  },
+  "later": {
+    "message": "Daha sonra"
+  },
+  "supportProject": {
+    "message": "Geliştirmeyi destekle"
+  },
+  "releaseNotes": {
+    "message": "Sürüm notları"
+  },
+  "isHere": {
+    "message": "$value$ çıktı",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Yeni sekme sayfasındaki yenilikleri keşfedin."
+  },
+  "watch": {
+    "message": "YouTube’da izle"
+  },
+  "homeFolder": {
+    "message": "Başlangıç klasörü"
+  },
+  "sourceHint": {
+    "message": "Yeni sekmeler bu klasörde açılır. Sağ tıklayarak kaydettiğiniz bağlantılar buraya eklenir. Değişiklikler yer işaretlerinize de uygulanır."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (varsayılan)"
+  },
+  "chooseFolder": {
+    "message": "Klasör seç"
+  },
+  "restoreSource": {
+    "message": "Varsayılan klasörü kullan"
+  },
+  "sourceError": {
+    "message": "Klasör seçilemedi. Tekrar deneyin."
+  },
+  "loadError": {
+    "message": "Yer işaretleri açılamadı. Tekrar deneyin veya ayarlardan başka bir klasör seçin."
+  },
+  "mainBg": {
+    "message": "Arka plan"
+  },
+  "bgHint": {
+    "message": "Resim, arka plan renginin yerini alır."
+  },
+  "dropImage": {
+    "message": "Buraya bir resim bırakın veya dosya seçin."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Arka plan önizlemesi"
+  },
+  "imageActive": {
+    "message": "Arka plan resmi etkin"
+  },
+  "customImage": {
+    "message": "Özel resim"
+  },
+  "imageHint": {
+    "message": "Resim, arka plan renginin yerini alır."
+  },
+  "removeImage": {
+    "message": "Arka plan resmini kaldır"
+  },
+  "imageError": {
+    "message": "Bu resim kullanılamadı"
+  },
+  "oneImage": {
+    "message": "Tek bir resim seçin."
+  },
+  "imageFile": {
+    "message": "Bir resim dosyası seçin."
+  },
+  "tooLarge": {
+    "message": "1,5 MB’tan küçük bir resim seçin."
+  },
+  "tooSmall": {
+    "message": "Dosya boş. Başka bir dosya seçin."
+  },
+  "badFile": {
+    "message": "Resim okunamadı. Başka bir resim seçin."
+  },
+  "fileExists": {
+    "message": "Bu resim zaten seçili."
+  },
+  "dim": {
+    "message": "Arka planı karart"
+  },
+  "blur": {
+    "message": "Arka plan bulanıklığı"
+  },
+  "textHint": {
+    "message": "Yeni sekmedeki yazı rengini değiştirir."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Varsayılan",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Ekrandan renk seç"
+  },
+  "dark": {
+    "message": "Koyu mod"
+  },
+  "grid": {
+    "message": "Izgara"
+  },
+  "gridHint": {
+    "message": "Sütun sayısını belirleyin. Satırlar otomatik ayarlanır."
+  },
+  "layoutError": {
+    "message": "Düzen kaydedilemedi. Tekrar deneyin."
+  },
+  "responsive": {
+    "message": "Sütunları pencereye sığdır"
+  },
+  "responsiveHint": {
+    "message": "Yer daraldığında daha az sütun gösterilir. Seçtiğiniz sütun sayısı üst sınırdır."
+  },
+  "foldersFirst": {
+    "message": "Önce klasörleri göster"
+  },
+  "foldersFirstHint": {
+    "message": "Klasörleri bağlantılardan önce gösterir. Tarayıcıdaki yer işaretlerinin sırası değişmez."
+  },
+  "size": {
+    "message": "Kısayol boyutu"
+  },
+  "sizeHint": {
+    "message": "Kısayolların kapladığı alanı ayarlayın."
+  },
+  "radius": {
+    "message": "Köşe yuvarlaklığı"
+  },
+  "textSize": {
+    "message": "Başlık boyutu"
+  },
+  "textSizeHint": {
+    "message": "Yazı boyutunu ayarlayın. En düşük değer başlıkları gizler."
+  },
+  "showAdd": {
+    "message": "Ekle düğmesini göster"
+  },
+  "showSettings": {
+    "message": "Ayarlar düğmesini göster"
+  },
+  "settingsHint": {
+    "message": "Sayfaya sağ tıklayarak da ayarları açabilirsiniz."
+  },
+  "showSearch": {
+    "message": "Hızlı aramayı göster"
+  },
+  "remember": {
+    "message": "Son açılan klasörü hatırla"
+  },
+  "rememberHint": {
+    "message": "Yeni sekmeleri son açılan klasörde başlat."
+  },
+  "openNew": {
+    "message": "Bağlantıları yeni sekmede aç"
+  },
+  "disableDrag": {
+    "message": "Sürükleyip bırakmayı kapat"
+  },
+  "focusHint": {
+    "message": "Bu tuşlar sayfa odaktayken çalışır. Adres çubuğundan çıkmak için Tab tuşuna basın."
+  },
+  "navigate": {
+    "message": "Kısayollar arasında gezin"
+  },
+  "escapeHint": {
+    "message": "Aramayı kapat veya üst klasöre git"
+  },
+  "aboutSetting": {
+    "message": "Hakkında · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Varsayılana sıfırla · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Öğe ekle"
+  },
+  "addLabel": {
+    "message": "Kısayol veya klasör ekle"
+  },
+  "getStarted": {
+    "message": "Başlamak için bir kısayol veya klasör ekleyin."
+  },
+  "folderPath": {
+    "message": "Klasör yolu"
+  },
+  "openFolder": {
+    "message": "“$value$” klasörünü aç",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "“$value$” öğesini aç",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "“$value$” işlemleri",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Tümünü yeni sekmelerde aç"
+  },
+  "copyName": {
+    "message": "$value$ (kopya)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "“$value$” silindi",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Asıl klasörü kontrol edip geri yüklemeyi tekrar deneyin."
+  },
+  "copyError": {
+    "message": "Öğe çoğaltılamadı."
+  },
+  "moveError": {
+    "message": "Öğe taşınamadı."
+  },
+  "metadataError": {
+    "message": "Yer işaretleri kaydedildi ancak bazı klasör ayarları kaydedilemedi."
+  },
+  "saveError": {
+    "message": "Kaydedilemedi. Klasörü kontrol edip tekrar deneyin."
+  },
+  "deleteError": {
+    "message": "Silinemedi. Tekrar deneyin."
+  },
+  "addAnyway": {
+    "message": "Yine de ekle"
+  },
+  "editFolder": {
+    "message": "Klasörü düzenle"
+  },
+  "deleteFolder": {
+    "message": "Klasörü sil"
+  },
+  "deleteDial": {
+    "message": "Kısayolu sil"
+  },
+  "addHint": {
+    "message": "Bu klasöre ne ekleyeceğinizi seçin."
+  },
+  "deleteHint": {
+    "message": "Öğe yer işaretlerinizden de silinir."
+  },
+  "editFolderHint": {
+    "message": "Klasör adını veya simgesini değiştirin."
+  },
+  "editDialHint": {
+    "message": "Adı, web adresini veya klasörü değiştirin."
+  },
+  "keepFolder": {
+    "message": "Klasörü tut"
+  },
+  "keepDial": {
+    "message": "Kısayolu tut"
+  },
+  "confirmFolder": {
+    "message": "“$value$” tüm içeriğiyle silinsin mi?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "“$value$” silinsin mi?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Öğe türü"
+  },
+  "dial": {
+    "message": "Kısayol"
+  },
+  "folderName": {
+    "message": "Klasör adı"
+  },
+  "enterFolder": {
+    "message": "Klasör adı girin."
+  },
+  "enterDial": {
+    "message": "Kısayol adı girin."
+  },
+  "enterAddress": {
+    "message": "Web adresi girin."
+  },
+  "invalidAddress": {
+    "message": "Geçerli bir adres girin. Örneğin https://example.com."
+  },
+  "folderIcon": {
+    "message": "Klasör simgesi"
+  },
+  "available": {
+    "message": "Kullanılabilir: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Simge ara"
+  },
+  "noIcons": {
+    "message": "“$value$” için simge bulunamadı.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Klasör simgeleri"
+  },
+  "more": {
+    "message": "$value$ tane daha göster",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Ayarları kapat"
+  },
+  "general": {
+    "message": "Genel"
+  },
+  "appearance": {
+    "message": "Görünüm"
+  },
+  "layout": {
+    "message": "Düzen"
+  },
+  "languageCode": {
+    "message": "tr"
+  }
+}

@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import {
   ExternalLinkIcon,
   HandHeartIcon,
@@ -56,13 +57,13 @@ export const AppreciationActions = (props: {
             size={props.isUpdatePage ? "lg" : "lg"}
             onClick={openReviewPage}
           >
-            <StarIcon aria-hidden="true" /> Leave a review
+            <StarIcon aria-hidden="true" /> {t("review")}
           </Button>
           <Button
             onClick={() => setIsSupportDialogOpen(true)}
             size={props.isUpdatePage ? "lg" : "lg"}
           >
-            <HandHeartIcon aria-hidden="true" /> Support development
+            <HandHeartIcon aria-hidden="true" /> {t("support")}
           </Button>
         </div>
         <Show when={props.showChangelog}>
@@ -72,7 +73,7 @@ export const AppreciationActions = (props: {
             variant="link"
             onClick={openChangelog}
           >
-            <RotateCcwClockIcon aria-hidden="true" /> What's new
+            <RotateCcwClockIcon aria-hidden="true" /> {t("whatsNew")}
           </Button>
         </Show>
       </div>
@@ -83,26 +84,22 @@ export const AppreciationActions = (props: {
       >
         <Dialog.Content size="sm">
           <Dialog.Header
-            title="Keep Nice Speed Dials moving"
-            description="A small contribution gives this independent project more room to improve."
+            title={t("supportTitle")}
+            description={t("supportHint")}
           />
           <Dialog.Body>
-            <Text>
-              If Nice Speed Dials makes your new tab a little calmer or faster,
-              supporting its development is a lovely way to help. Every
-              contribution goes toward future updates and polish.
-            </Text>
+            <Text>{t("supportBody")}</Text>
           </Dialog.Body>
           <Dialog.Footer>
             <Dialog.Close
               asChild={(closeProps) => (
                 <Button {...closeProps()} variant="outline">
-                  Maybe later
+                  {t("later")}
                 </Button>
               )}
             />
             <Button onClick={openSupportPage}>
-              <HandHeartIcon aria-hidden="true" /> Support the project
+              <HandHeartIcon aria-hidden="true" /> {t("supportProject")}
               <ExternalLinkIcon aria-hidden="true" />
             </Button>
           </Dialog.Footer>

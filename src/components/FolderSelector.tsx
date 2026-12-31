@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import { HomeIcon, type LucideProps } from "lucide-solid"
 import { For, createMemo, type Component } from "solid-js"
 import {
@@ -42,7 +43,7 @@ const toFolderNode = (folder: BookmarkDataType, rootId: string): FolderNode => {
 
   return {
     id: folder.id,
-    name: isHome ? "Home" : folder.title,
+    name: isHome ? t("home") : folder.title,
     children,
     icon,
     expandedIcon: icon,
@@ -107,13 +108,13 @@ export const FolderSelector = (props: FolderSelectorProps) => {
       expandOnClick={false}
       selectedValue={[selectedFolderId()]}
       selectionMode="single"
-      translations={{ treeLabel: "Folder" }}
+      translations={{ treeLabel: t("folder") }}
       onSelectionChange={({ selectedValue }) => {
         const folderId = selectedValue[0]
         if (folderId) props.onChange(folderId)
       }}
     >
-      <TreeViewLabel>Folder</TreeViewLabel>
+      <TreeViewLabel>{t("folder")}</TreeViewLabel>
       <TreeViewTree class="max-h-52 overflow-y-auto rounded-lg border border-input bg-background p-1.5 [scrollbar-color:var(--border)_transparent]">
         <For each={collection().rootNode.children}>
           {(node, index) => (

@@ -168,6 +168,18 @@
   }
   const api = {
     bookmarks,
+    i18n: {
+      getUILanguage: () => window.__locale ?? "en",
+      getMessage: (key, value) =>
+        key === "@@bidi_dir"
+          ? window.__locale === "ar"
+            ? "rtl"
+            : "ltr"
+          : (window.__messages[key]?.message ?? key).replace(
+              "$value$",
+              () => value
+            ),
+    },
     storage: { local, onChanged: changed },
     runtime: {
       id: "mock",

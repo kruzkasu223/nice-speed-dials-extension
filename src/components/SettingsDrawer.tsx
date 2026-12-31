@@ -1,4 +1,5 @@
 import { Tabs } from "@ark-ui/solid/tabs"
+import { t } from "~/utils/i18n"
 import { BookmarkSource } from "./BookmarkSource"
 import {
   showSearch,
@@ -78,11 +79,11 @@ import { Tooltip } from "./ui/tooltip"
 import { CustomTooltip } from "./CustomTooltip"
 
 const sections = [
-  { key: "general", label: "General", icon: HouseIcon },
-  { key: "appearance", label: "Appearance", icon: PaletteIcon },
-  { key: "layout", label: "Layout", icon: LayoutGridIcon },
-  { key: "shortcuts", label: "Shortcuts", icon: KeyboardIcon },
-  { key: "about", label: "About", icon: InfoIcon },
+  { key: "general", icon: HouseIcon },
+  { key: "appearance", icon: PaletteIcon },
+  { key: "layout", icon: LayoutGridIcon },
+  { key: "shortcuts", icon: KeyboardIcon },
+  { key: "about", icon: InfoIcon },
 ] as const
 
 function SettingsNavigation() {
@@ -93,20 +94,23 @@ function SettingsNavigation() {
   onCleanup(() => desktop.removeEventListener("change", updateLabels))
 
   return (
-    <Tooltip disabled={labelsVisible()} positioning={{ placement: "left" }}>
+    <Tooltip
+      disabled={labelsVisible()}
+      positioning={{ placement: document.dir === "rtl" ? "right" : "left" }}
+    >
       <Tabs.List
-        aria-label="Settings"
+        aria-label={t("settings")}
         class="order-last flex w-[57px] shrink-0 flex-col gap-2 overflow-y-auto border-s p-2 sm:w-[154px]"
       >
         <For each={sections}>
-          {({ key, label, icon: Icon }) => (
+          {({ key, icon: Icon }) => (
             <Tooltip.Trigger
               value={key}
               asChild={(triggerProps) => (
                 <div {...triggerProps()} class="shrink-0">
                   <Tabs.Trigger
                     value={key}
-                    aria-label={label}
+                    aria-label={t(key)}
                     class="flex min-h-10 w-full shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-lg px-2.5 py-2 text-start text-sm font-medium text-muted-foreground hover:bg-accent/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-selected:bg-accent aria-selected:text-foreground sm:justify-start"
                   >
                     <Icon
@@ -116,7 +120,7 @@ function SettingsNavigation() {
                       class="shrink-0"
                     />
                     <Show when={labelsVisible()}>
-                      <span class="min-w-0 wrap-anywhere">{label}</span>
+                      <span class="min-w-0 wrap-anywhere">{t(key)}</span>
                     </Show>
                   </Tabs.Trigger>
                 </div>
@@ -132,7 +136,7 @@ function SettingsNavigation() {
               sections.find(({ key }) => key === tooltip().triggerValue)
             return (
               <Show keyed when={active()}>
-                {(section) => section.label}
+                {(section) => t(section.key)}
               </Show>
             )
           }}
@@ -153,7 +157,7 @@ function SettingsPanel(props: {
     >
       <Drawer.Body class="wrap-anywhere max-sm:px-4 max-sm:[&_button[data-slot=button]]:max-w-full max-sm:[&_button[data-slot=button]]:whitespace-normal">
         <h3 class="mb-5 border-b py-4 text-base font-semibold">
-          {sections.find(({ key }) => key === props.section)?.label}
+          {t(props.section)}
         </h3>
         {props.children}
       </Drawer.Body>
@@ -174,7 +178,7 @@ const RADII = [
 ] as const
 
 const TEXT_SIZES = [
-  { label: "none", size: 0 },
+  { label: t("none"), size: 0 },
   { label: "xs", size: 10 },
   { label: "sm", size: 12 },
   { label: "md", size: 13 },
@@ -257,7 +261,7 @@ export const SettingsDrawer = () => {
         await gridColumns.setValue(columns)
       }
     } catch {
-      setLayoutError("Couldn't save the layout. Please try again.")
+      setLayoutError(t("layoutError"))
     }
   }
 
@@ -289,14 +293,14 @@ export const SettingsDrawer = () => {
       >
         <Drawer.Header
           class="rounded-t-[inherit] border-b bg-muted/48 py-4 pe-16"
-          title="Settings"
-          description="Choose how your new tab looks and works."
+          title={t("settings")}
+          description={t("settingsIntro")}
         />
         <Drawer.Close
           asChild={(closeProps) => (
             <Button
               {...closeProps()}
-              aria-label="Close settings"
+              aria-label={t("closeSettings")}
               variant="ghost"
               size="icon-lg"
               class="absolute top-4 end-4"
@@ -320,11 +324,11 @@ export const SettingsDrawer = () => {
             <div>
               <div class="flex items-center justify-between gap-2">
                 <SettingItemTitle
-                  title="Remember last opened folder"
-                  info="Start new tabs in your last opened folder."
+                  title={t("remember")}
+                  info={t("rememberHint")}
                 />
                 <Switch
-                  aria-label="Remember last opened folder"
+                  aria-label={t("remember")}
                   checked={currentRememberLastFolder()}
                   onCheckedChange={(e) =>
                     rememberLastFolder.setValue(e.checked)
@@ -335,9 +339,9 @@ export const SettingsDrawer = () => {
             <Divider class="my-3" />
             <div>
               <div class="flex items-center justify-between gap-2">
-                <SettingItemTitle title="Open links in a new tab" />
+                <SettingItemTitle title={t("openNew")} />
                 <Switch
-                  aria-label="Open links in a new tab"
+                  aria-label={t("openNew")}
                   checked={currentOpenLinksNewTab()}
                   onCheckedChange={(e) => openLinksInNewTab.setValue(e.checked)}
                 />
@@ -346,9 +350,9 @@ export const SettingsDrawer = () => {
             <Divider class="my-3" />
             <div>
               <div class="flex items-center justify-between gap-2">
-                <SettingItemTitle title="Turn off drag and drop" />
+                <SettingItemTitle title={t("disableDrag")} />
                 <Switch
-                  aria-label="Turn off drag and drop"
+                  aria-label={t("disableDrag")}
                   checked={currentDisableDragDrop()}
                   onCheckedChange={(e) =>
                     disableDragAndDrop.setValue(e.checked)
@@ -359,15 +363,15 @@ export const SettingsDrawer = () => {
             <Divider class="my-3" />
             <Option
               setting={showSearch}
-              label="Show quick search"
+              label={t("showSearch")}
               fallback={true}
             />
             <Divider class="my-3" />
             <div>
               <div class="flex items-center justify-between gap-2">
-                <SettingItemTitle title="Show Add button" />
+                <SettingItemTitle title={t("showAdd")} />
                 <Switch
-                  aria-label="Show Add button"
+                  aria-label={t("showAdd")}
                   checked={currentShowAddNew()}
                   onCheckedChange={(e) => showAddNewButton.setValue(e.checked)}
                 />
@@ -377,11 +381,11 @@ export const SettingsDrawer = () => {
             <div>
               <div class="flex items-center justify-between gap-2">
                 <SettingItemTitle
-                  title="Show Settings button"
-                  info="You can still open Settings from the right-click menu on this page."
+                  title={t("showSettings")}
+                  info={t("settingsHint")}
                 />
                 <Switch
-                  aria-label="Show Settings button"
+                  aria-label={t("showSettings")}
                   checked={currentShowSettings()}
                   onCheckedChange={(e) =>
                     showSettingsButton.setValue(e.checked)
@@ -393,9 +397,9 @@ export const SettingsDrawer = () => {
           <SettingsPanel section="appearance">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <SettingItemTitle title="Dark mode" />
+                <SettingItemTitle title={t("dark")} />
                 <Switch
-                  aria-label="Dark mode"
+                  aria-label={t("dark")}
                   checked={appearance.isDarkMode()}
                   onCheckedChange={(e) => darkMode.setValue(e.checked)}
                 />
@@ -404,14 +408,14 @@ export const SettingsDrawer = () => {
             <Divider class="my-3" />
             <div>
               <SettingItemTitle
-                title="Main background"
-                subTitle="An uploaded image takes priority over the selected color."
+                title={t("mainBg")}
+                subTitle={t("bgHint")}
                 showReset
                 onReset={handleBackgroundReset}
               />
               <ColorPicker
                 class="mt-4"
-                label="Background color"
+                label={t("bgColor")}
                 value={appearance.backgroundColor()}
                 presets={backgroundPresets()}
                 preference={appearance.savedBackgroundColor()}
@@ -422,7 +426,7 @@ export const SettingsDrawer = () => {
 
               <div class="flex items-center gap-2">
                 <Divider />
-                <Text class="my-2 font-bold">or</Text>
+                <Text class="my-2 font-bold">{t("or")}</Text>
                 <Divider />
               </div>
 
@@ -454,14 +458,14 @@ export const SettingsDrawer = () => {
               <Show when={appearance.backgroundImage()}>
                 <ImageSlider
                   setting={dimming}
-                  label="Dim background"
+                  label={t("dim")}
                   max={100}
                   suffix="%"
                   value={appearance.dim()}
                 />
                 <ImageSlider
                   setting={blur}
-                  label="Background blur"
+                  label={t("blur")}
                   max={24}
                   suffix="px"
                   value={appearance.radius()}
@@ -471,14 +475,14 @@ export const SettingsDrawer = () => {
             <Divider class="my-3" />
             <div>
               <SettingItemTitle
-                title="Text color"
-                subTitle="Changes the text on your new tab."
+                title={t("textColor")}
+                subTitle={t("textHint")}
                 showReset
                 onReset={() => resetSetting("mainTextColor")}
               />
               <ColorPicker
                 class="mt-4"
-                label="Text color"
+                label={t("textColor")}
                 hideLabel
                 value={appearance.textColor()}
                 presets={textPresets()}
@@ -492,9 +496,9 @@ export const SettingsDrawer = () => {
           <SettingsPanel section="layout">
             <div>
               <SettingItemTitle
-                title="Grid"
+                title={t("grid")}
                 context={isInsideFolder() ? currentFolder()?.title : undefined}
-                subTitle="Set the number of columns. Rows adjust automatically."
+                subTitle={t("gridHint")}
                 showReset
                 onReset={() => void saveColumns(undefined)}
               />
@@ -516,7 +520,7 @@ export const SettingsDrawer = () => {
                 max={40}
                 step={1}
               >
-                <NumberInputScrubber>Columns</NumberInputScrubber>
+                <NumberInputScrubber>{t("columns")}</NumberInputScrubber>
                 <NumberInputGroup>
                   <NumberInputDecrement />
                   <NumberInputInput class="text-center" />
@@ -525,14 +529,14 @@ export const SettingsDrawer = () => {
               </NumberInput>
               <Option
                 setting={responsiveGrid}
-                label="Fit columns to window"
-                info="Uses fewer columns when space is tight. Your chosen column count stays the maximum."
+                label={t("responsive")}
+                info={t("responsiveHint")}
                 fallback={false}
               />
               <Option
                 setting={foldersFirst}
-                label="Show folders first"
-                info="Groups folders above links without changing the order in your browser bookmarks."
+                label={t("foldersFirst")}
+                info={t("foldersFirstHint")}
                 fallback={false}
               />
               <Show when={layoutError()}>
@@ -544,13 +548,13 @@ export const SettingsDrawer = () => {
             <Divider class="my-3" />
             <div>
               <SettingItemTitle
-                title="Dial size"
-                subTitle="Set how much space each speed dial uses."
+                title={t("size")}
+                subTitle={t("sizeHint")}
                 showReset
                 onReset={() => resetSetting("dialSize")}
               />
               <Slider
-                aria-label={["Dial size"]}
+                aria-label={[t("size")]}
                 class="mt-4 mb-6"
                 min={40}
                 max={200}
@@ -578,12 +582,12 @@ export const SettingsDrawer = () => {
             <Divider class="my-3" />
             <div>
               <SettingItemTitle
-                title="Dial corner radius"
+                title={t("radius")}
                 showReset
                 onReset={() => resetSetting("dialRadius")}
               />
               <Slider
-                aria-label={["Dial corner radius"]}
+                aria-label={[t("radius")]}
                 class="mt-4 mb-6"
                 min={0}
                 max={RADII.length - 1}
@@ -606,20 +610,20 @@ export const SettingsDrawer = () => {
                 }}
                 marks={RADII.map((borderRadius, index) => ({
                   value: index,
-                  label: borderRadius,
+                  label: index === 0 ? t("none") : borderRadius,
                 }))}
               />
             </div>
             <Divider class="my-3" />
             <div>
               <SettingItemTitle
-                title="Dial text size"
-                subTitle="Set the size of speed dial titles. Choose none to hide them."
+                title={t("textSize")}
+                subTitle={t("textSizeHint")}
                 showReset
                 onReset={() => resetSetting("dialTextSize")}
               />
               <Slider
-                aria-label={["Dial text size"]}
+                aria-label={[t("textSize")]}
                 class="mt-4 mb-6"
                 min={0}
                 max={TEXT_SIZES.length - 1}
@@ -660,35 +664,32 @@ export const SettingsDrawer = () => {
                 }}
                 marks={TEXT_SIZES.map((option, value) => ({
                   value,
-                  label: option.label,
+                  label: value === 0 ? t("none") : option.label,
                 }))}
               />
             </div>
           </SettingsPanel>
           <SettingsPanel section="shortcuts">
             <div class="text-sm">
-              <p class="mb-2">
-                Use these keys when the page has focus. Press Tab to leave the
-                address bar.
-              </p>
+              <p class="mb-2">{t("focusHint")}</p>
               <dl class="mt-3 grid grid-cols-[1fr_auto] gap-2">
-                <dt>Move between dials</dt>
+                <dt>{t("navigate")}</dt>
                 <dd>
                   <kbd>← ↑ ↓ →</kbd>
                 </dd>
-                <dt>Open selection</dt>
+                <dt>{t("openItem")}</dt>
                 <dd>
                   <kbd>Enter</kbd>
                 </dd>
-                <dt>Search speed dials</dt>
+                <dt>{t("search")}</dt>
                 <dd>
                   <kbd>/</kbd>
                 </dd>
-                <dt>Add an item</dt>
+                <dt>{t("addItem")}</dt>
                 <dd>
                   <kbd>A</kbd>
                 </dd>
-                <dt>Close search or go up a folder</dt>
+                <dt>{t("escapeHint")}</dt>
                 <dd>
                   <kbd>Esc</kbd>
                 </dd>
@@ -697,9 +698,7 @@ export const SettingsDrawer = () => {
           </SettingsPanel>
           <SettingsPanel section="about">
             <div class="space-y-3">
-              <Text size="sm">
-                See what changed, share feedback, or support future updates.
-              </Text>
+              <Text size="sm">{t("aboutHint")}</Text>
               <AppreciationActions showChangelog />
             </div>
           </SettingsPanel>
@@ -709,13 +708,13 @@ export const SettingsDrawer = () => {
           <Drawer.Close
             asChild={(closeProps) => (
               <Button {...closeProps()} variant="outline">
-                Close
+                {t("close")}
               </Button>
             )}
           />
 
           <Button variant="outline" onClick={resetAllSettings}>
-            <Undo2Icon aria-hidden="true" /> Reset all settings
+            <Undo2Icon aria-hidden="true" /> {t("resetAll")}
           </Button>
         </Drawer.Footer>
       </Drawer.Content>
@@ -741,10 +740,10 @@ const SettingItemTitle = (props: {
         <Show when={props.context}>
           <span
             class="inline-flex min-w-0 max-w-[60%] items-center gap-1.5 rounded-md bg-foreground/6 px-2 py-0.5 text-xs font-medium text-muted-foreground"
-            title={`Folder: ${props.context}`}
+            title={`${t("folder")}: ${props.context}`}
           >
             <FolderIcon size={12} class="shrink-0" aria-hidden="true" />
-            <span class="sr-only">Folder: </span>
+            <span class="sr-only">{t("folder")} </span>
             <span class="truncate">{props.context}</span>
           </span>
         </Show>
@@ -759,7 +758,7 @@ const SettingItemTitle = (props: {
             {(triggerProps) => (
               <Button
                 {...triggerProps()}
-                aria-label={`About ${props.title}`}
+                aria-label={t("aboutSetting", props.title)}
                 variant="ghost"
                 size="icon-xs"
               >
@@ -771,14 +770,14 @@ const SettingItemTitle = (props: {
 
         <Show when={props.showReset}>
           <CustomTooltip
-            content="Reset to default"
+            content={t("reset")}
             openDelay={0}
             positioning={{ placement: "top" }}
           >
             {(triggerProps) => (
               <Button
                 {...triggerProps()}
-                aria-label={`Reset ${props.title} to default`}
+                aria-label={t("resetSetting", props.title)}
                 variant="ghost"
                 size="icon-xs"
                 onClick={(e) => {

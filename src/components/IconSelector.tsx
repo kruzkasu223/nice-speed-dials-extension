@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import { SearchIcon } from "lucide-solid"
 import { icons } from "~/utils/folderIconCatalog"
 import { For, Show, createEffect, createMemo, createSignal } from "solid-js"
@@ -68,26 +69,26 @@ export const IconSelector = (props: IconSelectorProps) => {
     <div class="flex w-full flex-col gap-2">
       <div class="flex items-baseline justify-between gap-3 text-sm">
         <label class="font-medium" for="folder-icon-search">
-          Folder icon
+          {t("folderIcon")}
         </label>
         <span class="text-xs text-muted-foreground">
-          {filteredIcons().length.toLocaleString()} available
+          {t("available", filteredIcons().length.toLocaleString())}
         </span>
       </div>
 
       <div class="relative">
         <SearchIcon
-          class="pointer-events-none absolute top-1/2 left-3 z-1 -translate-y-1/2 text-muted-foreground"
+          class="pointer-events-none absolute top-1/2 start-3 z-1 -translate-y-1/2 text-muted-foreground"
           size={16}
           aria-hidden="true"
         />
         <Input
-          class="pl-9.5"
+          class="ps-9.5"
           id="folder-icon-search"
           type="search"
           inputMode="search"
           autocomplete="off"
-          placeholder="Search icons"
+          placeholder={t("searchIcons")}
           value={query()}
           onInput={(event) => setQuery(event.currentTarget.value)}
         />
@@ -97,14 +98,14 @@ export const IconSelector = (props: IconSelectorProps) => {
         when={visibleIcons().length > 0}
         fallback={
           <div class="grid h-52 place-items-center rounded-md border border-dashed border-border p-4 text-center text-sm text-muted-foreground">
-            No icons found for "{query().trim()}".
+            {t("noIcons", query().trim())}
           </div>
         }
       >
         <div
           class="grid h-52 grid-cols-[repeat(auto-fill,minmax(38px,1fr))] gap-1 overflow-y-auto rounded-lg border border-border bg-background p-1.5 [scrollbar-color:var(--border)_transparent]"
           role="group"
-          aria-label="Folder icons"
+          aria-label={t("icons")}
         >
           <For each={visibleIcons()}>
             {(icon) => {
@@ -140,7 +141,10 @@ export const IconSelector = (props: IconSelectorProps) => {
                 setVisibleCount((count) => count + INITIAL_ICON_COUNT)
               }
             >
-              Show {Math.min(INITIAL_ICON_COUNT, remainingCount())} more
+              {t(
+                "more",
+                String(Math.min(INITIAL_ICON_COUNT, remainingCount()))
+              )}
             </Button>
           </Show>
         </div>

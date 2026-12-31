@@ -1,0 +1,557 @@
+{
+  "newTab": {
+    "message": "Nieuw tabblad"
+  },
+  "settings": {
+    "message": "Instellingen"
+  },
+  "openSettings": {
+    "message": "Instellingen openen"
+  },
+  "close": {
+    "message": "Sluiten"
+  },
+  "about": {
+    "message": "Over"
+  },
+  "whatsNew": {
+    "message": "Wat is er nieuw"
+  },
+  "automatic": {
+    "message": "Auto"
+  },
+  "presets": {
+    "message": "Standaard"
+  },
+  "bgColor": {
+    "message": "Achtergrondkleur"
+  },
+  "textColor": {
+    "message": "Tekstkleur"
+  },
+  "or": {
+    "message": "OF"
+  },
+  "upload": {
+    "message": "Een afbeelding uploaden"
+  },
+  "chooseImage": {
+    "message": "Bestand selecteren"
+  },
+  "replace": {
+    "message": "Vervangen"
+  },
+  "reset": {
+    "message": "Terugzetten naar standaardinstelling"
+  },
+  "resetAll": {
+    "message": "Instellingen resetten"
+  },
+  "columns": {
+    "message": "Kolommen"
+  },
+  "none": {
+    "message": "Geen"
+  },
+  "shortcuts": {
+    "message": "Sneltoetsen"
+  },
+  "openItem": {
+    "message": "Openen"
+  },
+  "home": {
+    "message": "Homepage"
+  },
+  "search": {
+    "message": "Bladwijzers doorzoeken"
+  },
+  "noResults": {
+    "message": "Geen resultaten gevonden"
+  },
+  "undo": {
+    "message": "Ongedaan maken"
+  },
+  "retry": {
+    "message": "Opnieuw proberen"
+  },
+  "folder": {
+    "message": "Map"
+  },
+  "untitled": {
+    "message": "Naamloos"
+  },
+  "empty": {
+    "message": "Deze map is leeg"
+  },
+  "duplicateWarning": {
+    "message": "Snelkoppeling bestaat al"
+  },
+  "edit": {
+    "message": "Bewerken"
+  },
+  "delete": {
+    "message": "Verwijderen"
+  },
+  "duplicate": {
+    "message": "Dupliceren"
+  },
+  "addDial": {
+    "message": "Voeg snelkoppeling toe"
+  },
+  "addFolder": {
+    "message": "Map toevoegen"
+  },
+  "editDial": {
+    "message": "Snelkoppeling bewerken"
+  },
+  "saveChanges": {
+    "message": "Wijzigingen opslaan"
+  },
+  "discard": {
+    "message": "Verwijderen"
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Bijnaam"
+  },
+  "description": {
+    "message": "Een snel, aanpasbaar nieuw tabblad met je bookmarks."
+  },
+  "addPage": {
+    "message": "Toevoegen aan Speed Dials"
+  },
+  "addLink": {
+    "message": "Link opslaan in Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Instellingen tonen of verbergen"
+  },
+  "settingsIntro": {
+    "message": "Pas je nieuwe tabblad aan."
+  },
+  "aboutHint": {
+    "message": "Bekijk wat er nieuw is, geef feedback of steun het project."
+  },
+  "review": {
+    "message": "Review schrijven"
+  },
+  "support": {
+    "message": "Ontwikkeling steunen"
+  },
+  "supportTitle": {
+    "message": "Ontwikkeling steunen · Nice Speed Dials"
+  },
+  "supportHint": {
+    "message": "Je bijdrage helpt dit onafhankelijke project."
+  },
+  "supportBody": {
+    "message": "Gebruik je Nice Speed Dials graag? Met een bijdrage help je de volgende verbeteringen mogelijk te maken."
+  },
+  "later": {
+    "message": "Misschien later"
+  },
+  "supportProject": {
+    "message": "Ontwikkeling steunen"
+  },
+  "releaseNotes": {
+    "message": "Versieopmerkingen"
+  },
+  "isHere": {
+    "message": "$value$ is beschikbaar",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Ontdek de verbeteringen voor je nieuwe tabblad."
+  },
+  "watch": {
+    "message": "Bekijken op YouTube"
+  },
+  "homeFolder": {
+    "message": "Startmap"
+  },
+  "sourceHint": {
+    "message": "Nieuwe tabbladen en links die je via de rechtermuisknop opslaat gebruiken deze map. Wijzigingen gelden ook voor je bookmarks."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (standaard)"
+  },
+  "chooseFolder": {
+    "message": "Map kiezen"
+  },
+  "restoreSource": {
+    "message": "Standaardmap gebruiken"
+  },
+  "sourceError": {
+    "message": "Kan de map niet kiezen. Probeer het opnieuw."
+  },
+  "loadError": {
+    "message": "Kan bookmarks niet openen. Probeer het opnieuw of kies een andere map in de instellingen."
+  },
+  "mainBg": {
+    "message": "Achtergrond"
+  },
+  "bgHint": {
+    "message": "Een afbeelding vervangt de achtergrondkleur."
+  },
+  "dropImage": {
+    "message": "Sleep een afbeelding hierheen of kies een bestand."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Voorbeeld van achtergrond"
+  },
+  "imageActive": {
+    "message": "Achtergrondafbeelding actief"
+  },
+  "customImage": {
+    "message": "Eigen afbeelding"
+  },
+  "imageHint": {
+    "message": "Een afbeelding vervangt de achtergrondkleur."
+  },
+  "removeImage": {
+    "message": "Achtergrondafbeelding verwijderen"
+  },
+  "imageError": {
+    "message": "Kan deze afbeelding niet gebruiken"
+  },
+  "oneImage": {
+    "message": "Kies één afbeelding tegelijk."
+  },
+  "imageFile": {
+    "message": "Kies een afbeeldingsbestand."
+  },
+  "tooLarge": {
+    "message": "Kies een afbeelding kleiner dan 1,5 MB."
+  },
+  "tooSmall": {
+    "message": "Het bestand is leeg. Kies een ander."
+  },
+  "badFile": {
+    "message": "Kan de afbeelding niet lezen. Kies een andere."
+  },
+  "fileExists": {
+    "message": "Deze afbeelding is al geselecteerd."
+  },
+  "dim": {
+    "message": "Achtergrond donkerder maken"
+  },
+  "blur": {
+    "message": "Achtergrond vervagen"
+  },
+  "textHint": {
+    "message": "Wijzigt de tekstkleur op nieuwe tabbladen."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Standaard",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Kleur kiezen op het scherm"
+  },
+  "dark": {
+    "message": "Donkere modus"
+  },
+  "grid": {
+    "message": "Raster"
+  },
+  "gridHint": {
+    "message": "Kies het aantal kolommen. Het aantal rijen past zich vanzelf aan."
+  },
+  "layoutError": {
+    "message": "Kan indeling niet opslaan. Probeer het opnieuw."
+  },
+  "responsive": {
+    "message": "Kolommen aanpassen aan het venster"
+  },
+  "responsiveHint": {
+    "message": "Bij weinig ruimte zie je minder kolommen. Het gekozen aantal blijft het maximum."
+  },
+  "foldersFirst": {
+    "message": "Mappen eerst tonen"
+  },
+  "foldersFirstHint": {
+    "message": "Toont mappen vóór links. De volgorde van je bookmarks in de browser blijft hetzelfde."
+  },
+  "size": {
+    "message": "Grootte van snelkoppelingen"
+  },
+  "sizeHint": {
+    "message": "Bepaal de ruimte per snelkoppeling."
+  },
+  "radius": {
+    "message": "Hoeken afronden"
+  },
+  "textSize": {
+    "message": "Titelgrootte"
+  },
+  "textSizeHint": {
+    "message": "Kies de tekstgrootte of verberg titels met de laagste stand."
+  },
+  "showAdd": {
+    "message": "Knop Toevoegen tonen"
+  },
+  "showSettings": {
+    "message": "Knop Instellingen tonen"
+  },
+  "settingsHint": {
+    "message": "Je kunt de instellingen ook openen door rechts te klikken op deze pagina."
+  },
+  "showSearch": {
+    "message": "Snel zoeken tonen"
+  },
+  "remember": {
+    "message": "Laatste map onthouden"
+  },
+  "rememberHint": {
+    "message": "Open nieuwe tabbladen in de laatst geopende map."
+  },
+  "openNew": {
+    "message": "Links openen in een nieuw tabblad"
+  },
+  "disableDrag": {
+    "message": "Slepen en neerzetten uitschakelen"
+  },
+  "focusHint": {
+    "message": "Gebruik deze toetsen als de pagina focus heeft. Druk op Tab om de adresbalk te verlaten."
+  },
+  "navigate": {
+    "message": "Door snelkoppelingen navigeren"
+  },
+  "escapeHint": {
+    "message": "Zoeken sluiten of een map omhoog"
+  },
+  "aboutSetting": {
+    "message": "Over · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Terugzetten naar standaardinstelling · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Item toevoegen"
+  },
+  "addLabel": {
+    "message": "Snelkoppeling of map toevoegen"
+  },
+  "getStarted": {
+    "message": "Voeg een snelkoppeling of map toe om te beginnen."
+  },
+  "folderPath": {
+    "message": "Mappad"
+  },
+  "openFolder": {
+    "message": "Map ‘$value$’ openen",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "‘$value$’ openen",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Acties voor ‘$value$’",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Alles openen in nieuwe tabbladen"
+  },
+  "copyName": {
+    "message": "$value$ (kopie)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "‘$value$’ verwijderd",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Controleer de oorspronkelijke map en probeer opnieuw te herstellen."
+  },
+  "copyError": {
+    "message": "Kan item niet dupliceren."
+  },
+  "moveError": {
+    "message": "Kan item niet verplaatsen."
+  },
+  "metadataError": {
+    "message": "Bookmarks opgeslagen. Sommige mapinstellingen zijn niet opgeslagen."
+  },
+  "saveError": {
+    "message": "Opslaan mislukt. Controleer de map en probeer het opnieuw."
+  },
+  "deleteError": {
+    "message": "Verwijderen mislukt. Probeer het opnieuw."
+  },
+  "addAnyway": {
+    "message": "Toch toevoegen"
+  },
+  "editFolder": {
+    "message": "Map bewerken"
+  },
+  "deleteFolder": {
+    "message": "Map verwijderen"
+  },
+  "deleteDial": {
+    "message": "Snelkoppeling verwijderen"
+  },
+  "addHint": {
+    "message": "Kies wat je aan deze map wilt toevoegen."
+  },
+  "deleteHint": {
+    "message": "Dit item verdwijnt ook uit je bookmarks."
+  },
+  "editFolderHint": {
+    "message": "Wijzig de naam of het pictogram van de map."
+  },
+  "editDialHint": {
+    "message": "Wijzig de naam, het webadres of de map."
+  },
+  "keepFolder": {
+    "message": "Map behouden"
+  },
+  "keepDial": {
+    "message": "Snelkoppeling behouden"
+  },
+  "confirmFolder": {
+    "message": "‘$value$’ en de volledige inhoud verwijderen?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "‘$value$’ verwijderen?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Itemtype"
+  },
+  "dial": {
+    "message": "Snelkoppeling"
+  },
+  "folderName": {
+    "message": "Mapnaam"
+  },
+  "enterFolder": {
+    "message": "Geef de map een naam."
+  },
+  "enterDial": {
+    "message": "Geef de snelkoppeling een naam."
+  },
+  "enterAddress": {
+    "message": "Voer een webadres in."
+  },
+  "invalidAddress": {
+    "message": "Voer een geldig webadres in, zoals https://example.com."
+  },
+  "folderIcon": {
+    "message": "Mappictogram"
+  },
+  "available": {
+    "message": "$value$ beschikbaar",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Pictogrammen zoeken"
+  },
+  "noIcons": {
+    "message": "Geen pictogrammen voor ‘$value$’.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Mappictogrammen"
+  },
+  "more": {
+    "message": "Nog $value$ tonen",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Instellingen sluiten"
+  },
+  "general": {
+    "message": "Algemeen"
+  },
+  "appearance": {
+    "message": "Uiterlijk"
+  },
+  "layout": {
+    "message": "Indeling"
+  },
+  "languageCode": {
+    "message": "nl"
+  }
+}

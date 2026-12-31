@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import { Dialog as ArkDialog, ark, useDialogContext } from "@ark-ui/solid"
 import { XIcon } from "lucide-solid"
 import {
@@ -200,7 +201,7 @@ export const DialogContent = (props: DialogContentProps) => {
               asChild={(closeProps) => (
                 <Button
                   {...closeProps()}
-                  aria-label="Close"
+                  aria-label={t("close")}
                   class="absolute inset-e-2 top-2 opacity-64 hover:opacity-100"
                   size="icon-sm"
                   variant="ghost"

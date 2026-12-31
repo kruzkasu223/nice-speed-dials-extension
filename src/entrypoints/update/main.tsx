@@ -1,4 +1,6 @@
 /* @refresh reload */
+import { setPageLanguage } from "~/utils/i18n"
+import { LocaleProvider } from "@ark-ui/solid"
 import "~/index.css"
 import { render } from "solid-js/web"
 import { UpdateApp } from "~/UpdateApp"
@@ -9,4 +11,12 @@ const UpdatePage = () => {
   return <UpdateApp />
 }
 
-render(() => <UpdatePage />, document.getElementById("root")!)
+setPageLanguage()
+render(
+  () => (
+    <LocaleProvider locale={document.documentElement.lang}>
+      <UpdatePage />
+    </LocaleProvider>
+  ),
+  document.getElementById("root")!
+)

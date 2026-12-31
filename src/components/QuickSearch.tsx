@@ -2,6 +2,7 @@ import { createMemo, createSignal, For, onMount, Show } from "solid-js"
 import { XIcon } from "lucide-solid"
 import { folderTree, openFolder } from "~/stores"
 import { findDials } from "~/utils/dialView"
+import { t } from "~/utils/i18n"
 import { Button } from "./ui/button"
 import { Input } from "./ui/input"
 
@@ -16,7 +17,7 @@ export function QuickSearch(props: {
   const [limit, setLimit] = createSignal(50)
   const matches = createMemo(() => {
     const tree = folderTree()
-    return tree && query().trim() ? findDials(tree, query(), "Home") : []
+    return tree && query().trim() ? findDials(tree, query(), t("home")) : []
   })
   onMount(() => input.focus())
   const onKey = (event: KeyboardEvent) => {
@@ -66,8 +67,8 @@ export function QuickSearch(props: {
           aria-activedescendant={
             matches()[selected()] ? "match-" + selected() : undefined
           }
-          placeholder="Search speed dials"
-          aria-label="Search speed dials"
+          placeholder={t("search")}
+          aria-label={t("search")}
           class="min-w-0 bg-background text-foreground dark:bg-background"
           onInput={(e) => {
             setQuery(e.currentTarget.value)
@@ -78,7 +79,7 @@ export function QuickSearch(props: {
         <Button
           variant="translucent"
           size="icon-md"
-          aria-label="Close"
+          aria-label={t("close")}
           onClick={() => props.close()}
         >
           <XIcon />
@@ -100,7 +101,7 @@ export function QuickSearch(props: {
             when={matches().length}
             fallback={
               <p role="status" class="p-3 text-sm">
-                No matches
+                {t("noResults")}
               </p>
             }
           >
@@ -122,7 +123,7 @@ export function QuickSearch(props: {
                   }}
                 >
                   <span class="block truncate font-medium" dir="auto">
-                    {item.title || item.url || "Untitled"}
+                    {item.title || item.url || t("untitled")}
                   </span>
                   <span class="block truncate text-xs text-muted-foreground">
                     {path}

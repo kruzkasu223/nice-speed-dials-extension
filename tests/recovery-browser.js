@@ -1,6 +1,10 @@
 // Controlled faults that would be unsafe or hard to provoke on real bookmarks.
 async function recovery(page) {
   const base = "http://127.0.0.1:4173/"
+  const messages = await (
+    await page.request.get(base + "_locales/en/messages.json")
+  ).json()
+  await page.addInitScript((data) => (window.__messages = data), messages)
   await page.addInitScript({ path: "tests/fixtures/browser.js" })
   await page.addInitScript(() => {
     const f = __fixture

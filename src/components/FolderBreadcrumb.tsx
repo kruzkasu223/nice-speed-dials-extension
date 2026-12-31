@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import { ChevronRightIcon, HomeIcon } from "lucide-solid"
 import { For, Show } from "solid-js"
 import { folderPath, getFolderIcon, navigateToFolder } from "~/stores"
@@ -9,7 +10,7 @@ export const FolderBreadcrumb = (props: { target?: string }) => {
     <Show when={folderPath().length > 1}>
       <nav
         class="min-w-0 max-w-full rounded-full border border-(--app-contrast-color)/10 bg-(--app-contrast-color)/4 p-0.75 backdrop-blur-md"
-        aria-label="Folder path"
+        aria-label={t("folderPath")}
       >
         <ol class="m-0 flex min-w-0 list-none flex-wrap items-center p-0 max-h-[25vh] overflow-y-auto">
           <For each={folderPath()}>
@@ -21,7 +22,7 @@ export const FolderBreadcrumb = (props: { target?: string }) => {
                 <li class="flex min-w-0 items-center">
                   <Show when={!isHome()}>
                     <ChevronRightIcon
-                      class="shrink-0 opacity-70"
+                      class="shrink-0 opacity-70 rtl:rotate-180"
                       size={14}
                       aria-hidden="true"
                     />
@@ -49,7 +50,7 @@ export const FolderBreadcrumb = (props: { target?: string }) => {
                       />
                     </Show>
                     <span class="truncate">
-                      {isHome() ? "Home" : folder.title}
+                      {isHome() ? t("home") : folder.title}
                     </span>
                   </button>
                 </li>

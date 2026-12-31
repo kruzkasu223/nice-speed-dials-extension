@@ -28,6 +28,7 @@ test(
         removeAll: async () => {},
         create: (entry) => menus.push(entry),
       },
+      i18n: { getMessage: (key) => key },
       storage: {
         onChanged: { addListener() {} },
         local: { get: async () => values },

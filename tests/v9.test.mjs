@@ -1,10 +1,40 @@
 import test from "node:test"
 import assert from "node:assert/strict"
+import { readdirSync, readFileSync } from "node:fs"
 import {
   fitColumns,
   foldersFirstView,
   findDials,
 } from "../src/utils/dialView.ts"
+
+test("all locales match the English UI keys and substitution counts", () => {
+  const path = "public/_locales/"
+  const load = (locale) =>
+    JSON.parse(readFileSync(path + locale + "/messages.json", "utf8"))
+  const keys = load("en")
+  const locales = readdirSync(path)
+  assert.equal(locales.length, 20)
+  assert.ok(locales.includes("zh_TW"))
+  assert.ok(!locales.includes("fa"))
+  for (const locale of locales) {
+    const messages = load(locale)
+    assert.equal(messages.languageCode.message, locale.replace("_", "-"))
+    assert.deepEqual(
+      Object.keys(messages).sort(),
+      Object.keys(keys).sort(),
+      locale
+    )
+    for (const [key, row] of Object.entries(messages)) {
+      assert.ok(row.message.trim(), locale + " " + key)
+      assert.equal(
+        row.message.split("$value$").length,
+        keys[key].message.split("$value$").length,
+        locale + " " + key
+      )
+      assert.deepEqual(row.placeholders, keys[key].placeholders)
+    }
+  }
+})
 
 test("responsive columns honor all preferences across dial sizes and window widths", () => {
   for (let preferred = 1; preferred <= 40; preferred++) {

@@ -1,0 +1,557 @@
+{
+  "newTab": {
+    "message": "Nuova scheda"
+  },
+  "settings": {
+    "message": "Impostazioni"
+  },
+  "openSettings": {
+    "message": "Apri le impostazioni"
+  },
+  "close": {
+    "message": "Ignora"
+  },
+  "about": {
+    "message": "Informazioni"
+  },
+  "whatsNew": {
+    "message": "Novità"
+  },
+  "automatic": {
+    "message": "Automatico"
+  },
+  "presets": {
+    "message": "Predefiniti"
+  },
+  "bgColor": {
+    "message": "Colore sfondo"
+  },
+  "textColor": {
+    "message": "Colore testo"
+  },
+  "or": {
+    "message": "OPPURE"
+  },
+  "upload": {
+    "message": "Carica un'immagine"
+  },
+  "chooseImage": {
+    "message": "Seleziona file"
+  },
+  "replace": {
+    "message": "Sostituisci"
+  },
+  "reset": {
+    "message": "Ripristina impostazioni predefinite"
+  },
+  "resetAll": {
+    "message": "Ripristina impostazioni"
+  },
+  "columns": {
+    "message": "Colonne"
+  },
+  "none": {
+    "message": "Nessuno"
+  },
+  "shortcuts": {
+    "message": "Scorciatoie"
+  },
+  "openItem": {
+    "message": "Apri"
+  },
+  "home": {
+    "message": "Home page"
+  },
+  "search": {
+    "message": "Cerca tra i preferiti"
+  },
+  "noResults": {
+    "message": "Nessun risultato trovato"
+  },
+  "undo": {
+    "message": "Annulla"
+  },
+  "retry": {
+    "message": "Riprova"
+  },
+  "folder": {
+    "message": "Cartella"
+  },
+  "untitled": {
+    "message": "Senza titolo"
+  },
+  "empty": {
+    "message": "Questa cartella è vuota"
+  },
+  "duplicateWarning": {
+    "message": "Scorciatoia già presente"
+  },
+  "edit": {
+    "message": "Modifica"
+  },
+  "delete": {
+    "message": "Elimina"
+  },
+  "duplicate": {
+    "message": "Duplica"
+  },
+  "addDial": {
+    "message": "Aggiungi scorciatoia"
+  },
+  "addFolder": {
+    "message": "Aggiungi cartella"
+  },
+  "editDial": {
+    "message": "Modifica scorciatoia"
+  },
+  "saveChanges": {
+    "message": "Salva modifiche"
+  },
+  "discard": {
+    "message": "Elimina"
+  },
+  "cancel": {
+    "message": "Annulla"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Nickname"
+  },
+  "description": {
+    "message": "Una nuova scheda veloce e personalizzabile con i tuoi preferiti."
+  },
+  "addPage": {
+    "message": "Aggiungi a Speed Dials"
+  },
+  "addLink": {
+    "message": "Salva link in Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Mostra o nascondi impostazioni"
+  },
+  "settingsIntro": {
+    "message": "Personalizza la pagina Nuova scheda."
+  },
+  "aboutHint": {
+    "message": "Scopri le novità, lascia un commento o sostieni il progetto."
+  },
+  "review": {
+    "message": "Lascia una recensione"
+  },
+  "support": {
+    "message": "Sostieni lo sviluppo"
+  },
+  "supportTitle": {
+    "message": "Sostieni lo sviluppo · Nice Speed Dials"
+  },
+  "supportHint": {
+    "message": "Il tuo contributo aiuta questo progetto indipendente."
+  },
+  "supportBody": {
+    "message": "Se apprezzi Nice Speed Dials, puoi contribuire ai prossimi aggiornamenti."
+  },
+  "later": {
+    "message": "Più tardi"
+  },
+  "supportProject": {
+    "message": "Sostieni lo sviluppo"
+  },
+  "releaseNotes": {
+    "message": "Note di rilascio"
+  },
+  "isHere": {
+    "message": "È arrivata la versione $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Scopri cosa cambia nella pagina Nuova scheda."
+  },
+  "watch": {
+    "message": "Guarda su YouTube"
+  },
+  "homeFolder": {
+    "message": "Cartella iniziale"
+  },
+  "sourceHint": {
+    "message": "Qui si aprono le nuove schede e si salvano i link aggiunti con il tasto destro. Le modifiche si applicano ai preferiti."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (predefinita)"
+  },
+  "chooseFolder": {
+    "message": "Scegli cartella"
+  },
+  "restoreSource": {
+    "message": "Usa cartella predefinita"
+  },
+  "sourceError": {
+    "message": "Impossibile selezionare la cartella. Riprova."
+  },
+  "loadError": {
+    "message": "Impossibile aprire i preferiti. Riprova o scegli un’altra cartella nelle impostazioni."
+  },
+  "mainBg": {
+    "message": "Sfondo"
+  },
+  "bgHint": {
+    "message": "L’immagine sostituisce il colore di sfondo."
+  },
+  "dropImage": {
+    "message": "Trascina qui un’immagine o scegli un file."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Anteprima dello sfondo"
+  },
+  "imageActive": {
+    "message": "Immagine di sfondo attiva"
+  },
+  "customImage": {
+    "message": "Immagine personalizzata"
+  },
+  "imageHint": {
+    "message": "L’immagine sostituisce il colore di sfondo."
+  },
+  "removeImage": {
+    "message": "Rimuovi immagine di sfondo"
+  },
+  "imageError": {
+    "message": "Impossibile usare questa immagine"
+  },
+  "oneImage": {
+    "message": "Scegli una sola immagine."
+  },
+  "imageFile": {
+    "message": "Scegli un file immagine."
+  },
+  "tooLarge": {
+    "message": "Scegli un’immagine inferiore a 1,5 MB."
+  },
+  "tooSmall": {
+    "message": "Il file è vuoto. Scegline un altro."
+  },
+  "badFile": {
+    "message": "Immagine illeggibile. Scegline un’altra."
+  },
+  "fileExists": {
+    "message": "Immagine già selezionata."
+  },
+  "dim": {
+    "message": "Scurisci lo sfondo"
+  },
+  "blur": {
+    "message": "Sfocatura dello sfondo"
+  },
+  "textHint": {
+    "message": "Cambia il colore del testo nelle nuove schede."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Predefiniti",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Seleziona un colore sullo schermo"
+  },
+  "dark": {
+    "message": "Modalità scura"
+  },
+  "grid": {
+    "message": "Griglia"
+  },
+  "gridHint": {
+    "message": "Imposta il numero di colonne. Le righe si adattano automaticamente."
+  },
+  "layoutError": {
+    "message": "Impossibile salvare il layout. Riprova."
+  },
+  "responsive": {
+    "message": "Adatta le colonne alla finestra"
+  },
+  "responsiveHint": {
+    "message": "Se lo spazio è limitato, vengono mostrate meno colonne. Il numero scelto resta il massimo."
+  },
+  "foldersFirst": {
+    "message": "Mostra prima le cartelle"
+  },
+  "foldersFirstHint": {
+    "message": "Mostra le cartelle prima dei link senza cambiare l’ordine dei preferiti nel browser."
+  },
+  "size": {
+    "message": "Dimensioni delle scorciatoie"
+  },
+  "sizeHint": {
+    "message": "Regola lo spazio di ogni scorciatoia."
+  },
+  "radius": {
+    "message": "Arrotondamento angoli"
+  },
+  "textSize": {
+    "message": "Dimensioni dei titoli"
+  },
+  "textSizeHint": {
+    "message": "Regola le dimensioni dei titoli o scegli il minimo per nasconderli."
+  },
+  "showAdd": {
+    "message": "Mostra il pulsante Aggiungi"
+  },
+  "showSettings": {
+    "message": "Mostra il pulsante Impostazioni"
+  },
+  "settingsHint": {
+    "message": "Puoi aprire le impostazioni anche con un clic destro sulla pagina."
+  },
+  "showSearch": {
+    "message": "Mostra ricerca rapida"
+  },
+  "remember": {
+    "message": "Ricorda l’ultima cartella"
+  },
+  "rememberHint": {
+    "message": "Apri le nuove schede nell’ultima cartella visitata."
+  },
+  "openNew": {
+    "message": "Apri link in una nuova scheda"
+  },
+  "disableDrag": {
+    "message": "Disattiva il trascinamento"
+  },
+  "focusHint": {
+    "message": "Usa questi tasti quando la pagina è attiva. Premi Tab per uscire dalla barra degli indirizzi."
+  },
+  "navigate": {
+    "message": "Spostati tra le scorciatoie"
+  },
+  "escapeHint": {
+    "message": "Chiudi la ricerca o risali di un livello"
+  },
+  "aboutSetting": {
+    "message": "Informazioni · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Ripristina impostazioni predefinite · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Aggiungi elemento"
+  },
+  "addLabel": {
+    "message": "Aggiungi scorciatoia o cartella"
+  },
+  "getStarted": {
+    "message": "Per iniziare, aggiungi una scorciatoia o una cartella."
+  },
+  "folderPath": {
+    "message": "Percorso cartella"
+  },
+  "openFolder": {
+    "message": "Apri cartella «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Apri «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Azioni per «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Apri tutto in nuove schede"
+  },
+  "copyName": {
+    "message": "$value$ (copia)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "«$value$» rimosso",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Controlla la cartella originale e riprova a ripristinare l’elemento."
+  },
+  "copyError": {
+    "message": "Impossibile duplicare l’elemento."
+  },
+  "moveError": {
+    "message": "Impossibile spostare l’elemento."
+  },
+  "metadataError": {
+    "message": "Preferiti salvati. Alcune impostazioni della cartella non sono state salvate."
+  },
+  "saveError": {
+    "message": "Salvataggio non riuscito. Controlla la cartella e riprova."
+  },
+  "deleteError": {
+    "message": "Eliminazione non riuscita. Riprova."
+  },
+  "addAnyway": {
+    "message": "Aggiungi comunque"
+  },
+  "editFolder": {
+    "message": "Modifica cartella"
+  },
+  "deleteFolder": {
+    "message": "Elimina cartella"
+  },
+  "deleteDial": {
+    "message": "Elimina scorciatoia"
+  },
+  "addHint": {
+    "message": "Scegli cosa aggiungere alla cartella."
+  },
+  "deleteHint": {
+    "message": "L’elemento verrà rimosso anche dai preferiti."
+  },
+  "editFolderHint": {
+    "message": "Cambia il nome o l’icona della cartella."
+  },
+  "editDialHint": {
+    "message": "Cambia il nome, l’indirizzo o la cartella."
+  },
+  "keepFolder": {
+    "message": "Mantieni cartella"
+  },
+  "keepDial": {
+    "message": "Mantieni scorciatoia"
+  },
+  "confirmFolder": {
+    "message": "Eliminare «$value$» e tutto il contenuto?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Eliminare «$value$»?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Tipo di elemento"
+  },
+  "dial": {
+    "message": "Scorciatoia"
+  },
+  "folderName": {
+    "message": "Nome cartella"
+  },
+  "enterFolder": {
+    "message": "Inserisci il nome della cartella."
+  },
+  "enterDial": {
+    "message": "Inserisci il nome della scorciatoia."
+  },
+  "enterAddress": {
+    "message": "Inserisci un indirizzo web."
+  },
+  "invalidAddress": {
+    "message": "Inserisci un indirizzo valido, ad esempio https://example.com."
+  },
+  "folderIcon": {
+    "message": "Icona cartella"
+  },
+  "available": {
+    "message": "Disponibili: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Cerca icone"
+  },
+  "noIcons": {
+    "message": "Nessuna icona per «$value$».",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Icone delle cartelle"
+  },
+  "more": {
+    "message": "Mostra altre $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Chiudi impostazioni"
+  },
+  "general": {
+    "message": "Generali"
+  },
+  "appearance": {
+    "message": "Aspetto"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "languageCode": {
+    "message": "it"
+  }
+}
