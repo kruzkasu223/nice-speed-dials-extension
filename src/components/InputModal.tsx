@@ -11,10 +11,10 @@ import {
 import { Input } from "~/components/ui/input"
 import { Text } from "~/components/ui/text"
 import {
-  closeModal,
   saving,
   saveError,
   duplicateUrl,
+  closeModal,
   folderTree,
   getModalValidationErrors,
   handleModalDataChange,
@@ -266,6 +266,10 @@ export const InputModal = () => {
                 <Button
                   {...closeProps()}
                   ref={(element) => (cancelButtonRef = element)}
+                  onMouseDown={(event) => {
+                    // Keep blur validation from moving Cancel before the click lands.
+                    if (event.button === 0) event.preventDefault()
+                  }}
                   disabled={saving()}
                   variant="outline"
                 >

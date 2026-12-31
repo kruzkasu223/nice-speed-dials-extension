@@ -21,6 +21,9 @@ import {
 } from "solid-js"
 import {
   activeSource,
+  showSearch,
+  foldersFirst,
+  responsiveGrid,
   navigateToParentFolder,
   loadError,
   handleBookmarkChange,
@@ -31,9 +34,6 @@ import {
   setIsSettingDrawerOpen,
   isSpeedDialsLoaded,
   folderPath,
-  showSearch,
-  foldersFirst,
-  responsiveGrid,
   gridColumns,
   currentFolder,
   getFolderColumns,
@@ -136,7 +136,6 @@ export const Grid = () => {
   )
   observer.observe(document.documentElement)
   onCleanup(() => observer.disconnect())
-
   let searchButton: HTMLButtonElement | undefined
   const closeSearch = (restoreFocus = true) => {
     setSearching(false)
@@ -314,17 +313,6 @@ export const Grid = () => {
               )}
             </CustomTooltip>
           </Show>
-          {/* <Show when={currentShowHelp()}>
-            <CustomTooltip content="Help">
-              <Button
-                variant="outline"
-                // open help link
-              >
-                <CircleQuestionMarkIcon size={20} />
-                Help
-              </Button>
-            </CustomTooltip>
-          </Show> */}
         </div>
       </div>
 

@@ -60,6 +60,19 @@ async function recovery(page) {
       },
       { op, n }
     )
+  // Blur validation must not move Cancel between mouse down and mouse up.
+  const dialog = page.getByRole("dialog")
+  await click("Add a speed dial or folder")
+  await page.locator('input[name="title"]:focus').waitFor()
+  await click("Cancel")
+  await dialog.waitFor({ state: "hidden" })
+  await click("Add a speed dial or folder")
+  await page.locator('input[name="title"]').fill("Draft")
+  await page.locator('input[name="url"]').fill("invalid address")
+  await click("Cancel")
+  await dialog.waitFor({ state: "hidden" })
+  await unchanged()
+
   // Fail while reading options. Retry must still show all available choices.
   await click("Open settings")
   await fault("getTree")
