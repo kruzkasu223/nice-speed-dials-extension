@@ -89,7 +89,8 @@
         index: parent.children.length,
         ...(!data.url ? { children: [] } : {}),
       }
-      parent.children.push(result)
+      parent.children.splice(data.index ?? parent.children.length, 0, result)
+      parent.children.forEach((child, index) => (child.index = index))
       bookmarks.onCreated.emit(result.id, shallow(result))
       return shallow(result)
     },
@@ -113,15 +114,18 @@
       bookmarks.onMoved.emit(id, data)
       return shallow(item)
     },
-    async remove(id) {
+    async remove(id, recursive = false) {
       count("remove")
       const item = node(id)
+      if (!recursive && item.children?.length)
+        throw Error("Folder is not empty")
       const parent = node(item.parentId)
       parent.children = parent.children.filter((child) => child.id !== id)
+      parent.children.forEach((child, index) => (child.index = index))
       bookmarks.onRemoved.emit(id, { parentId: parent.id, node: shallow(item) })
     },
     async removeTree(id) {
-      return bookmarks.remove(id)
+      return bookmarks.remove(id, true)
     },
   })
   const values = {}

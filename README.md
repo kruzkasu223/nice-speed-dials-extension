@@ -52,14 +52,19 @@ Nice Speed Dials creates and manages this folder in your browser bookmarks:
 NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]
 ```
 
+Edits and deletions change real bookmarks. After a deletion, **Undo** in
+the same tab restores the latest item and its contents for 15 seconds.
+Restored bookmarks get new IDs. Undo does not cover external edits or
+closing the tab.
+
 Every bookmark and folder inside it appears on the new-tab page. Changes made
 through the browser's bookmark manager are reflected in the extension as well.
 
 > [!IMPORTANT]
 >
 > Do not delete this folder unless you also want to delete your speed dials. The
-> extension can recreate an empty folder, but it cannot recover deleted
-> bookmarks.
+> extension can recreate an empty folder, but it cannot undo deletions made
+> in the browser's bookmark manager.
 
 Speed-dial bookmarks can sync through the browser's bookmark-sync feature. The
 extension uses temporary access to the current tab's title and address when you

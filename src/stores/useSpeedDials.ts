@@ -273,30 +273,6 @@ const editSpeedDial = async (values: SpeedDialValues) => {
   if (!values.url) await setFolderIcon(current.id, values.icon)
 }
 
-const getFolderIds = (node?: BookmarkDataType): string[] => {
-  if (!node || node.url) return []
-  return [
-    node.id,
-    ...(node.children?.flatMap((child) => getFolderIds(child)) ?? []),
-  ]
-}
-
-const deleteSpeedDial = async (values: SpeedDialValues) => {
-  const root = defaultSpeedDialsFolder()
-  if (!root) throw new Error("Missing speed dials folder")
-  const item = await checkedItem(values.id!, root)
-  if (item.url) {
-    await browser.bookmarks.remove(item.id)
-  } else {
-    const ids = getFolderIds((await browser.bookmarks.getSubTree(item.id))[0])
-    await browser.bookmarks.removeTree(item.id)
-    await Promise.all([removeFolderIcons(ids), removeFolderLayouts(ids)]).catch(
-      () =>
-        setNotice("Bookmarks saved. Some folder settings couldn’t be saved.")
-    )
-  }
-}
-
 type Metadata = Map<string, { icon: string; columns?: number }>
 function captureMetadata(
   node: BookmarkDataType,
@@ -312,29 +288,119 @@ function captureMetadata(
   return metadata
 }
 
+const deleteSpeedDial = async (values: SpeedDialValues) => {
+  const root = defaultSpeedDialsFolder()
+  if (!root) throw new Error("Missing speed dials folder")
+  const item = await checkedItem(values.id!, root)
+  const snapshot = item.url
+    ? item
+    : (await browser.bookmarks.getSubTree(item.id))[0]
+  if (!snapshot) throw new Error("Missing bookmark")
+  if (snapshot.parentId !== item.parentId || root !== defaultSpeedDialsFolder())
+    throw new Error("Folder changed")
+  const metadata = captureMetadata(snapshot)
+  if (item.url) await browser.bookmarks.remove(item.id)
+  else await browser.bookmarks.removeTree(item.id)
+  if (root === defaultSpeedDialsFolder())
+    setUndoEntry({ snapshot, metadata, rootId: root.id })
+  const ids = [...metadata.keys()]
+  if (ids.length)
+    await Promise.all([removeFolderIcons(ids), removeFolderLayouts(ids)]).catch(
+      () =>
+        setNotice("Bookmarks saved. Some folder settings couldn’t be saved.")
+    )
+}
+
+// Create in sibling order. Only roll back nodes created by this operation.
+// A metadata write failure must never remove a successfully restored bookmark.
 async function copyBookmarkTree(
   source: BookmarkDataType,
   parentId: string,
   metadata: Metadata,
-  title: string
+  title: string,
+  index?: number
 ) {
   const mapped = new Map<string, string>()
+  const createdItems: BookmarkDataType[] = []
   const copy = async (item: BookmarkDataType, parent: string) => {
     const created = await browser.bookmarks.create({
       parentId: parent,
       title: item === source ? title : item.title,
+      ...(item === source && index != null ? { index } : {}),
       ...(item.url ? { url: item.url } : {}),
       ...(isSeparator(item) ? { type: "separator" as const } : {}),
     })
+    createdItems.push(created)
     if (isFolder(item)) mapped.set(item.id, created.id)
     for (const child of item.children ?? []) await copy(child, created.id)
   }
-  await copy(source, parentId)
-  for (const [oldId, newId] of mapped) {
-    const settings = metadata.get(oldId)
-    if (settings && settings.icon !== DEFAULT_FOLDER_ICON)
-      await setFolderIcon(newId, settings.icon)
-    if (settings?.columns) await setFolderColumns(newId, settings.columns)
+  try {
+    await copy(source, parentId)
+  } catch (error) {
+    // External edits can arrive while a long copy is running. Work from
+    // leaves to root and use non-recursive removal, which rejects folders
+    // containing another tab's bookmarks. Leave moved or edited items alone.
+    for (const item of createdItems.reverse()) {
+      try {
+        const [current] = await browser.bookmarks.get(item.id)
+        if (
+          current &&
+          current.parentId === item.parentId &&
+          current.title === item.title &&
+          current.url === item.url
+        )
+          await browser.bookmarks.remove(item.id)
+      } catch {
+        // Already gone, no longer writable, or no longer empty.
+      }
+    }
+    throw error
+  }
+  try {
+    for (const [oldId, newId] of mapped) {
+      const settings = metadata.get(oldId)
+      if (settings && settings.icon !== DEFAULT_FOLDER_ICON)
+        await setFolderIcon(newId, settings.icon)
+      if (settings?.columns) await setFolderColumns(newId, settings.columns)
+    }
+  } catch {
+    setNotice("Bookmarks saved. Some folder settings couldn’t be saved.")
+  }
+}
+
+const undoDeletion = async () => {
+  const entry = undoEntry()
+  if (!entry || restoring()) return
+  setRestoring(true)
+  bookmarkRefresh.pause()
+  try {
+    const root = defaultSpeedDialsFolder()
+    if (!root) throw new Error("Missing speed dials folder")
+    const { snapshot, metadata } = entry
+    if (root.id !== entry.rootId || !snapshot.parentId)
+      throw new Error("Changed source")
+    await requireDescendant(snapshot.parentId, root.id)
+    const siblings = await browser.bookmarks.getChildren(snapshot.parentId)
+    await copyBookmarkTree(
+      snapshot,
+      snapshot.parentId,
+      metadata,
+      snapshot.title,
+      Math.min(snapshot.index ?? siblings.length, siblings.length)
+    )
+    if (undoEntry() === entry) setUndoEntry()
+    if (
+      notice() ===
+      "Couldn’t restore the item. Check the original folder and try again."
+    )
+      setNotice("")
+  } catch {
+    setNotice(
+      "Couldn’t restore the item. Check the original folder and try again."
+    )
+  } finally {
+    setRestoring(false)
+    bookmarkRefresh.resume()
   }
 }
 
@@ -363,6 +429,12 @@ const duplicateSpeedDial = async (values?: Partial<BookmarkDataType>) => {
 }
 
 const [notice, setNotice] = createSignal("")
+const [undoEntry, setUndoEntry] = createSignal<{
+  snapshot: BookmarkDataType
+  metadata: Metadata
+  rootId: string
+}>()
+const [restoring, setRestoring] = createSignal(false)
 
 async function checkedItem(id: string, root: BookmarkDataType) {
   if (id === root.id) throw new Error("Cannot modify Home")
@@ -458,6 +530,10 @@ createEffect(() => {
 export {
   notice,
   setNotice,
+  undoEntry,
+  setUndoEntry,
+  restoring,
+  undoDeletion,
   speedDials,
   setSpeedDials,
   currentFolder,
