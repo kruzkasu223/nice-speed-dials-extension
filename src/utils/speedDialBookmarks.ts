@@ -38,3 +38,10 @@ export async function requireDescendant(id: string, rootId: string) {
   }
   throw new Error("Bookmark is outside the current folder")
 }
+
+export function hasUrl(tree: Node, url: string, exceptId?: string): boolean {
+  return (
+    (tree.id !== exceptId && tree.url === url) ||
+    !!tree.children?.some((child) => hasUrl(child, url, exceptId))
+  )
+}

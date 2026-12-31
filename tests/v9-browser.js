@@ -18,6 +18,8 @@ async function v9(page) {
     await click("Actions for " + name)
     await page.getByRole("menuitem", { name: op, exact: true }).click()
   }
+  const title = page.locator('input[name="title"]')
+  const address = page.locator('input[name="url"]')
   page.setDefaultTimeout(4500)
   await page.setViewportSize({ width: 900, height: 600 })
   await page.goto(base + "newtab.html")
@@ -31,6 +33,13 @@ async function v9(page) {
         .querySelector('[style*="--grid-width"] [aria-label^="Open "]')
         .getAttribute("aria-label") === "Open Work folder"
   )
+  await click("Add a speed dial or folder")
+  await title.fill("New")
+  await address.fill("example.com/1")
+  await wait("Add anyway")
+  await address.fill("example.org/new")
+  await wait("Add speed dial")
+  await click("Cancel")
   await set({
     folderIcons: { folder: "Rocket" },
     folderLayouts: { folder: { columns: 4 } },

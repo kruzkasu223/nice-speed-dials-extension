@@ -12,6 +12,10 @@ When you choose **Add to Speed Dials** from the right-click menu, the extension
 uses temporary access to the current tab to save its title and address.
 The link menu uses the clicked link's address instead.
 
+When a right-click save needs duplicate confirmation, the
+extension temporarily holds the title and address in browser session
+storage until the editor retrieves them or the browser session ends.
+
 The extension stores your display settings, including your light or dark mode
 and background and text color choices, in local extension storage. Custom folder
 icons and uploaded background images are stored locally as well. Nice Speed

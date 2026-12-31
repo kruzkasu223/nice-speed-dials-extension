@@ -1,4 +1,4 @@
-// Exercise the built service worker with isolated bookmark APIs.
+// Exercise the built service worker with isolated bookmark and session APIs.
 // Build Chrome first to include this integration check in npm test.
 import test from "node:test"
 import assert from "node:assert/strict"
@@ -7,12 +7,15 @@ import vm from "node:vm"
 
 const worker = ".output/chrome-mv3/background.js"
 test(
-  "right-click saves distinguish a link target from its page",
+  "right-click saves distinguish links from pages and open duplicates for review",
   { skip: !existsSync(worker) },
   async () => {
     const events = {},
       saved = [],
+      drafts = {},
+      tabs = [],
       menus = []
+    const root = { id: "old", parentId: "1", title: "Work", children: [] }
     const chrome = {
       runtime: {
         id: "mock",
@@ -27,16 +30,23 @@ test(
       storage: {
         onChanged: { addListener() {} },
         local: { get: async () => ({}) },
+        session: { set: async (data) => Object.assign(drafts, data) },
       },
       bookmarks: {
-        search: async () => [{ id: "old", parentId: "1", title: "default" }],
-        create: async (item) => saved.push(item),
+        getSubTree: async () => [root],
+        search: async () => [root],
+        create: async (item) => {
+          saved.push(item)
+          root.children.push({ ...item, id: String(saved.length) })
+        },
       },
+      tabs: { create: async (tab) => tabs.push(tab) },
     }
     const context = {
       browser: chrome,
       chrome,
       URL,
+      crypto,
       console: { error() {}, warn() {} },
       setTimeout,
       clearTimeout,
@@ -51,9 +61,13 @@ test(
     }
     await events.click(link, page)
     assert.equal(saved[0].url, link.linkUrl)
-    assert.equal(saved[0].parentId, "old")
+    assert.equal(saved[0].parentId, root.id)
     await events.click({ menuItemId: "addToSpeedDials" }, page)
     assert.equal(saved[1].title, page.title)
     assert.equal(saved[1].url, page.url)
+    await events.click(link, page)
+    assert.equal(saved.length, 2)
+    assert.equal(Object.values(drafts)[0].duplicate, true)
+    assert.ok(!tabs[0].url.includes("target.example"))
   }
 )
