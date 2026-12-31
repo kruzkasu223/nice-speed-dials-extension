@@ -45,7 +45,7 @@ export const AppreciationActions = (props: { isUpdatePage?: boolean }) => {
           <Text size="sm">{t("aboutHint")}</Text>
         </Show>
         <Button
-          variant={props.isUpdatePage ? "translucent" : "outline"}
+          variant={props.isUpdatePage ? "translucent" : undefined}
           size="lg"
           onClick={() => open(REVIEW_URLS[browserName] ?? REVIEW_URLS.chrome)}
         >
