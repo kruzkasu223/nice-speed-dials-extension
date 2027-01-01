@@ -107,6 +107,32 @@ async function v9(page) {
   await page.waitForFunction(() => scrollY === 0)
   await page.evaluate(() => scrollTo(0, 999))
   check((await button("Home").boundingBox()).y >= 0, "lost breadcrumb")
+  const docs = await page.evaluate(() =>
+    __fixture.bookmarks.create({ parentId: "folder", title: "Dev docs" })
+  )
+  await click("Open Dev docs folder")
+  await wait("Dev docs")
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 600 })
+    check(
+      await page.locator("nav ol").evaluate((list) => {
+        const current = list.querySelector('[aria-current="page"] span')
+        return (
+          list.scrollWidth <= list.clientWidth &&
+          list.offsetHeight === list.firstElementChild.offsetHeight &&
+          current.clientWidth > 0 &&
+          current.scrollWidth <= current.clientWidth
+        )
+      }),
+      "breadcrumb wrapped or clipped at " + width
+    )
+  }
+  await button("Work").hover()
+  await page.getByRole("tooltip", { name: "Work", exact: true }).waitFor()
+  await click("Work")
+  await wait("Open Dev docs folder")
+  await page.evaluate((id) => __fixture.bookmarks.removeTree(id), docs.id)
+  await page.setViewportSize({ width: 900, height: 600 })
   await key("Escape")
   await wait("Open Work folder")
   await set({ foldersFirst: true })

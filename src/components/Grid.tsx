@@ -259,7 +259,7 @@ export const Grid = () => {
       >
         <div class="grid min-w-0 flex-1 items-start">
           <div
-            class="min-w-0 w-fit max-w-full [grid-area:1/1]"
+            class="@container min-w-0 [grid-area:1/1]"
             inert={searching()}
             classList={{ invisible: searching() }}
           >
