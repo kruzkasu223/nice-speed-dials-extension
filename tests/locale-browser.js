@@ -247,7 +247,34 @@ async function locales(page) {
         path: "output/playwright/v9-search.png",
         animations: "disabled",
       })
+      // Move Search to the edge even when its translated label is short.
+      await page.evaluate(() =>
+        __fixture.storage.set({
+          showAddNewButton: false,
+          showSettingsButton: false,
+        })
+      )
+      await button("openSettings").waitFor({ state: "hidden" })
     }
+    await page.mouse.move(0, 0)
+    await button("close").hover()
+    await tooltip
+      .filter({ hasText: messages.close.message })
+      .evaluate(async (el) => {
+        await Promise.all(
+          el.getAnimations().map((animation) => animation.finished)
+        )
+      })
+    await button("close").click()
+    // The overflow only lasts for the tooltip's exit animation.
+    const fits = await page.evaluate(() => {
+      const root = document.documentElement
+      return (
+        root.scrollWidth <= root.clientWidth &&
+        root.scrollHeight <= root.clientHeight
+      )
+    })
+    if (!fits) errors.push([lang, "closing search added scrollbars"])
   }
   if (errors.length) throw Error(JSON.stringify(errors))
   return stats
