@@ -48,9 +48,10 @@ features.
 WXT will create development output in generated directories such as `.wxt` and
 `.output`. Do not edit or commit those directories.
 
-Development builds use a separate
-`DEV_NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]` bookmark folder so they do not
-interfere with data from the published extension.
+Use a separate browser profile to test the Home folder picker. The development
+build starts in `DEV_NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]`, but if you
+select your own bookmarks bar, for example, you'll be editing the bookmarks on
+that bar.
 
 ## Project structure
 
@@ -88,7 +89,13 @@ Format the files you change:
 yarn prettier --write <changed-files>
 ```
 
-Before submitting a pull request, run:
+The tests require Node.js 22.18+ for native TypeScript support. On a fresh
+checkout, build Chrome before running the tests so the context menu checks can
+load the compiled service worker. Rebuild after changing the worker. See
+[tests/README.md](tests/README.md) for browser checks and the v8 to v9 upgrade
+test.
+
+Run these checks before submitting a pull request.
 
 ```sh
 yarn prettier --check <changed-files>
@@ -98,26 +105,29 @@ yarn build
 yarn build:firefox
 ```
 
-The Node test suite requires Node.js 22.18+ (native TypeScript support) and
-covers refresh batching, storage subscription cleanup, and grid sizing. See
-[tests/README.md](tests/README.md) for the isolated browser regression checks.
-Also manually test the behavior your change affects. Depending on the change,
-verify that:
+Check the behavior your change affects in the relevant browsers.
 
 - The new-tab page loads without console errors.
 - Speed dials and folders can be created, edited, duplicated, moved, and deleted
   safely.
-- Drag-and-drop order persists after refreshing the page.
+- Drop a dial beside a folder, refresh and check its position. Then drop it into
+  the folder and refresh again.
+- Delete a folder with subfolders and click **Undo**. Check the bookmarks, icons
+  and column counts in each one.
+- Switch Home between two folders with different bookmarks. Check which results
+  you get in search and where a link saved by right-click ends up. Switch back
+  and check that the original bookmarks are still there.
 - Folder navigation and breadcrumbs work with nested folders.
 - Settings take effect immediately and remain after a refresh.
 - Background and text presets follow light and dark mode. Custom hex colors
   persist across theme changes, and each color can be reset independently.
+- Changing languages updates open tabs and context menus. Check the
+  right-to-left layout in Arabic.
 - **Toggle Settings** opens Settings from the new tab's right-click menu. **Add
-  to Speed Dials** saves the current page with the permissions in the production
-  manifest.
+  to Speed Dials** saves the current page and **Save link to Speed Dials** saves
+  the destination. Check both with the production manifest permissions.
 - **Watch on YouTube** opens the selected video in a new tab. Opening release
   notes alone should leave YouTube unloaded.
-- The affected behavior works in each browser relevant to the change.
 
 ## Commit messages
 

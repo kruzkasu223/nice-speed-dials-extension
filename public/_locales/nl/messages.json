@@ -134,7 +134,7 @@
     "message": "Bijnaam"
   },
   "description": {
-    "message": "Een snel, aanpasbaar nieuw tabblad met je bookmarks."
+    "message": "Pas je nieuwe tabblad aan, orden je snelkoppelingen in mappen en synchroniseer je bookmarks via je browser."
   },
   "addPage": {
     "message": "Toevoegen aan Speed Dials"
@@ -149,7 +149,7 @@
     "message": "Pas je nieuwe tabblad aan."
   },
   "aboutHint": {
-    "message": "Help Nice Speed Dials groeien met een review. Een paar woorden over hoe je de extensie gebruikt, helpen anderen te bepalen of die ook bij hen past."
+    "message": "Help Nice Speed Dials groeien met een review. Eén zin over waarom je de extensie bent blijven gebruiken, kan iemand anders al helpen beslissen of die het eens wil proberen."
   },
   "review": {
     "message": "Review schrijven"
@@ -158,7 +158,7 @@
     "message": "Ontwikkeling steunen"
   },
   "supportHint": {
-    "message": "Bespaar je tijd met Nice Speed Dials? Dan kun je me trakteren op een kop koffie. Dankzij je steun kan ik tijd vrijmaken om fouten op te lossen en nieuwe functies te ontwikkelen."
+    "message": "Gebruik je Nice Speed Dials bijna elke dag en wil je me op een kop koffie trakteren? Dank je wel! Dankzij je steun kan ik tijd vrijmaken om kleine foutjes te verhelpen en aan updates zoals deze te werken."
   },
   "releaseNotes": {
     "message": "Versieopmerkingen"

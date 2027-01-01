@@ -134,7 +134,7 @@
     "message": "Biệt hiệu"
   },
   "description": {
-    "message": "Trang thẻ mới nhanh, dễ tuỳ chỉnh, dùng dấu trang của trình duyệt."
+    "message": "Tuỳ chỉnh trang thẻ mới, sắp xếp lối tắt theo thư mục và dùng tính năng đồng bộ hoá dấu trang của trình duyệt."
   },
   "addPage": {
     "message": "Thêm vào Speed Dials"
@@ -149,7 +149,7 @@
     "message": "Tuỳ chỉnh giao diện và cách hoạt động của thẻ mới."
   },
   "aboutHint": {
-    "message": "Hãy viết bài đánh giá để nhiều người biết đến Nice Speed Dials hơn. Vài dòng về cách bạn sử dụng tiện ích sẽ giúp người khác biết liệu nó có phù hợp với họ không."
+    "message": "Hãy để lại đánh giá để nhiều người biết đến Nice Speed Dials hơn. Chỉ một dòng về lý do bạn vẫn dùng tiện ích này cũng có thể giúp người khác quyết định xem có nên dùng thử hay không."
   },
   "review": {
     "message": "Viết bài đánh giá"
@@ -158,7 +158,7 @@
     "message": "Hỗ trợ phát triển"
   },
   "supportHint": {
-    "message": "Nếu Nice Speed Dials giúp bạn tiết kiệm thời gian, bạn có thể mời tôi một ly cà phê. Sự ủng hộ của bạn giúp tôi dành thời gian sửa lỗi và phát triển các tính năng mới."
+    "message": "Nếu bạn dùng Nice Speed Dials gần như mỗi ngày và muốn mời tôi một ly cà phê thì cảm ơn bạn nhé! Nhờ có bạn ủng hộ, tôi có thể dành thời gian sửa những lỗi nhỏ và chuẩn bị các bản cập nhật như lần này."
   },
   "releaseNotes": {
     "message": "Ghi chú phát hành"

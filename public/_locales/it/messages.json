@@ -134,7 +134,7 @@
     "message": "Nickname"
   },
   "description": {
-    "message": "Una nuova scheda veloce e personalizzabile con i tuoi preferiti."
+    "message": "Personalizza la nuova scheda, organizza le scorciatoie in cartelle e sincronizza i preferiti tramite il browser."
   },
   "addPage": {
     "message": "Aggiungi a Speed Dials"
@@ -149,7 +149,7 @@
     "message": "Personalizza la pagina Nuova scheda."
   },
   "aboutHint": {
-    "message": "Aiuta Nice Speed Dials a crescere lasciando una recensione. Bastano poche parole su come usi l’estensione per aiutare gli altri a capire se fa per loro."
+    "message": "Aiuta Nice Speed Dials a crescere lasciando una recensione. Anche solo una riga sul perché hai deciso di tenere l’estensione può aiutare qualcun altro a decidere se provarla."
   },
   "review": {
     "message": "Lascia una recensione"
@@ -158,7 +158,7 @@
     "message": "Sostieni lo sviluppo"
   },
   "supportHint": {
-    "message": "Se Nice Speed Dials ti fa risparmiare tempo, puoi offrirmi un caffè. Il tuo sostegno mi permette di dedicare tempo alla correzione dei bug e allo sviluppo di nuove funzioni."
+    "message": "Se usi Nice Speed Dials quasi tutti i giorni e ti va di offrirmi un caffè, grazie! Il tuo sostegno mi aiuta a trovare il tempo per le piccole correzioni e per aggiornamenti come questo."
   },
   "releaseNotes": {
     "message": "Note di rilascio"

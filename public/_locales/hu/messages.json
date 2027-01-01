@@ -134,7 +134,7 @@
     "message": "Egyedi név"
   },
   "description": {
-    "message": "Gyors, testreszabható új lap a böngésző könyvjelzőivel."
+    "message": "Testreszabható új lap parancsikonokkal és mappákkal. Támogatja a böngésző könyvjelzőinek szinkronizálását."
   },
   "addPage": {
     "message": "Hozzáadás a Speed Dialshoz"
@@ -149,7 +149,7 @@
     "message": "Az új lap megjelenésének és működésének beállítása."
   },
   "aboutHint": {
-    "message": "Segíts másoknak is megismerni a Nice Speed Dialst egy értékeléssel! Ha pár szóban leírod, hogyan használod a bővítményt, könnyebben eldönthetik, hogy nekik is hasznos lenne-e."
+    "message": "Írj véleményt, hogy minél többen megismerjék a Nice Speed Dials bővítményt! Elég egy mondat arról, hogy miért használod továbbra is. Ezzel másoknak is segítesz eldönteni, hogy kipróbálják-e."
   },
   "review": {
     "message": "Vélemény írása"
@@ -158,7 +158,7 @@
     "message": "A fejlesztés támogatása"
   },
   "supportHint": {
-    "message": "Ha időt spórolsz a Nice Speed Dials használatával, meghívhatsz egy kávéra. A támogatásodnak köszönhetően több időt fordíthatok a hibák javítására és új funkciók fejlesztésére."
+    "message": "Ha szinte mindennap használod a Nice Speed Dials bővítményt, és szívesen meghívnál egy kávéra, köszönöm! A támogatásoddal az apró javításokra és az ehhez hasonló frissítésekre is tudok időt szánni."
   },
   "releaseNotes": {
     "message": "Kiadási megjegyzések"

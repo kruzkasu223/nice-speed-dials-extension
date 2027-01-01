@@ -17,7 +17,7 @@
     "type": "git",
     "url": "git+https://github.com/kruzkasu223/nice-speed-dials-extension"
   },
-  "description": "A fast, calm, and customizable new-tab page powered by your browser bookmarks.",
+  "description": "A simple, customizable speed dial for your new tab, with folders, and support for browser bookmark sync.",
   "type": "module",
   "scripts": {
     "prepare": "wxt prepare",

@@ -134,7 +134,7 @@
     "message": "Nom de la carte"
   },
   "description": {
-    "message": "Un nouvel onglet rapide et personnalisable qui utilise vos favoris."
+    "message": "Personnalisez le nouvel onglet, classez vos raccourcis par dossier et synchronisez vos favoris via votre navigateur."
   },
   "addPage": {
     "message": "Ajouter à Speed Dials"
@@ -149,7 +149,7 @@
     "message": "Personnalisez la page de nouvel onglet."
   },
   "aboutHint": {
-    "message": "Aidez-nous à faire connaître Nice Speed Dials en laissant un avis. Quelques mots sur votre façon d’utiliser l’extension aideront les autres à savoir si elle leur convient."
+    "message": "Laissez un avis pour faire connaître Nice Speed Dials. Une phrase sur ce qui vous a donné envie de garder l’extension peut aider quelqu’un d’autre à se décider à l’essayer."
   },
   "review": {
     "message": "Donner mon avis"
@@ -158,7 +158,7 @@
     "message": "Soutenir le développement"
   },
   "supportHint": {
-    "message": "Si Nice Speed Dials vous fait gagner du temps, vous pouvez m’offrir un café. Votre soutien me permet de consacrer du temps à la correction des bugs et au développement de nouvelles fonctionnalités."
+    "message": "Vous utilisez Nice Speed Dials presque tous les jours et vous avez envie de m’offrir un café ? Merci ! Votre soutien me permet de dégager du temps pour les petites corrections comme pour les mises à jour de ce genre."
   },
   "releaseNotes": {
     "message": "Notes de version"

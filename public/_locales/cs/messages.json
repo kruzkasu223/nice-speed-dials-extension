@@ -134,7 +134,7 @@
     "message": "Přezdívka"
   },
   "description": {
-    "message": "Rychlá a přizpůsobitelná nová karta se záložkami prohlížeče."
+    "message": "Přizpůsobte si novou kartu, uspořádejte zástupce do složek a využijte synchronizaci záložek v prohlížeči."
   },
   "addPage": {
     "message": "Přidat do Speed Dials"
@@ -149,7 +149,7 @@
     "message": "Upravte vzhled a chování nové karty."
   },
   "aboutHint": {
-    "message": "Pomozte Nice Speed Dials růst a napište recenzi. Stačí pár slov o tom, jak rozšíření používáte. Ostatním tak usnadníte rozhodování, jestli se jim bude hodit."
+    "message": "Napište recenzi, ať se o Nice Speed Dials dozví víc lidí. I jedna věta o tom, proč rozšíření pořád používáte, může někomu pomoct se rozhodnout, jestli ho vyzkoušet."
   },
   "review": {
     "message": "Napsat recenzi"
@@ -158,7 +158,7 @@
     "message": "Podpořit vývoj"
   },
   "supportHint": {
-    "message": "Pokud vám Nice Speed Dials šetří čas, můžete mě pozvat na kávu. Díky vaší podpoře se můžu věnovat opravám chyb a vývoji nových funkcí."
+    "message": "Pokud Nice Speed Dials používáte skoro každý den a chcete mě pozvat na kávu, děkuju. Díky vaší podpoře si můžu udělat čas na drobné opravy i na aktualizace, jako je tahle."
   },
   "releaseNotes": {
     "message": "Poznámky k vydání"

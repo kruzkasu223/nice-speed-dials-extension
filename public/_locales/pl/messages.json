@@ -134,7 +134,7 @@
     "message": "Pseudonim"
   },
   "description": {
-    "message": "Szybka, konfigurowalna strona nowej karty z zakładkami przeglądarki."
+    "message": "Dostosuj nową kartę, uporządkuj skróty w folderach i korzystaj z synchronizacji zakładek w przeglądarce."
   },
   "addPage": {
     "message": "Dodaj do Speed Dials"
@@ -149,7 +149,7 @@
     "message": "Dostosuj wygląd i działanie nowej karty."
   },
   "aboutHint": {
-    "message": "Pomóż nam dotrzeć do kolejnych osób i napisz opinię o Nice Speed Dials. Kilka słów o tym, jak korzystasz z rozszerzenia, pomoże innym ocenić, czy im się przyda."
+    "message": "Napisz opinię, żeby więcej osób dowiedziało się o Nice Speed Dials. Nawet jedno zdanie o tym, dlaczego nadal korzystasz z rozszerzenia, może pomóc komuś zdecydować, czy warto je wypróbować."
   },
   "review": {
     "message": "Napisz opinię"
@@ -158,7 +158,7 @@
     "message": "Wesprzyj rozwój"
   },
   "supportHint": {
-    "message": "Jeśli dzięki Nice Speed Dials oszczędzasz czas, możesz postawić mi kawę. Dzięki Twojemu wsparciu mogę poświęcić więcej czasu na poprawianie błędów i tworzenie nowych funkcji."
+    "message": "Jeśli korzystasz z Nice Speed Dials prawie codziennie i masz ochotę postawić mi kawę, dziękuję! Dzięki Twojemu wsparciu mam czas na drobne poprawki i na aktualizacje takie jak ta."
   },
   "releaseNotes": {
     "message": "Informacje o wersji"

@@ -134,7 +134,7 @@
     "message": "Apelido"
   },
   "description": {
-    "message": "Uma nova guia rápida e personalizável com os favoritos do navegador."
+    "message": "Personalize a nova guia, organize seus atalhos em pastas e sincronize seus favoritos pelo navegador."
   },
   "addPage": {
     "message": "Adicionar ao Speed Dials"
@@ -149,7 +149,7 @@
     "message": "Personalize a página de nova guia."
   },
   "aboutHint": {
-    "message": "Ajude o Nice Speed Dials a crescer deixando uma avaliação. Algumas palavras sobre como você usa a extensão podem ajudar outras pessoas a decidir se ela é útil para elas."
+    "message": "Ajude o Nice Speed Dials a crescer deixando uma avaliação. Uma frase sobre por que você continua usando a extensão já ajuda outras pessoas a decidir se vale a pena experimentar."
   },
   "review": {
     "message": "Escrever uma avaliação"
@@ -158,7 +158,7 @@
     "message": "Apoiar o desenvolvimento"
   },
   "supportHint": {
-    "message": "Se o Nice Speed Dials poupa seu tempo, você pode me pagar um café. Seu apoio me ajuda a reservar tempo para corrigir erros e desenvolver novos recursos."
+    "message": "Se você usa o Nice Speed Dials quase todo dia e quiser me pagar um café, muito obrigado! Com o seu apoio, consigo reservar tempo para pequenas correções e para atualizações como esta."
   },
   "releaseNotes": {
     "message": "Notas da versão"

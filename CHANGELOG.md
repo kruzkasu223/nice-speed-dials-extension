@@ -1,6 +1,65 @@
 # Changelog
 
-See what is new and improved in each release of Nice Speed Dials.
+## v9 — Fluorine (unreleased)
+
+### What's new
+
+- Choose an existing bookmark folder in **Settings → General → Home folder**.
+  Expand a folder to see its subfolders. Switching Home folders leaves your
+  bookmarks in place. Edits and deletions affect the bookmarks themselves. The
+  reset arrow takes you back to the default folder.
+- **Quick search** finds speed dials and folders by name or web address,
+  including those in subfolders. Each result shows where you saved it.
+- Drag dials and folders into other folders. Drop in the middle to move an item
+  inside, or at the line along the edge to place it beside the folder. To move
+  it back out, drag it to a folder in the path at the top. Press **Esc** to
+  cancel a drag.
+- Click **Undo** within 15 seconds to restore the last dial or folder you
+  deleted in that tab. Restoring a folder brings back its contents, icons and
+  column settings.
+- Right-click a link and choose **Save link to Speed Dials** to save it to Home
+  without opening it first.
+- If an address is already in Home or one of its subfolders, you'll see a
+  warning before you save it again. Choose **Add anyway** to keep both copies.
+  This also works from the right-click menu.
+- Nice Speed Dials is now available in 20 languages. It follows your browser's
+  language by default. Choose another in **Settings → General → Language** to
+  update open tabs and right-click menus.
+- Dim or blur your background image.
+- Turn on **Fit columns to window** to use fewer columns when space is tight.
+- **Show folders first** groups folders above links without changing the order
+  of your browser bookmarks.
+
+### Improvements
+
+- Settings now has a sidebar with five sections. On narrow screens, hover over
+  an icon to see its name.
+- Open **Settings → About** to read the release notes or leave a review.
+- With the page in focus, press **/** to search or **A** to add a dial or
+  folder. Use the arrow keys to move, **Enter** to open and **Esc** to close
+  search or go up a folder. Turning off **Show quick search** disables **/**
+  too.
+- Dials show an initial when a site icon is missing.
+- The dial you're dragging stays clear of the folder path. Dials that wrap to
+  another row no longer fly across the grid. With reduced motion turned on,
+  dials skip the animation entirely.
+- A notification tells you if a move, copy or restore fails, or if your
+  bookmarks were saved but some folder settings weren't.
+
+### Fixes
+
+- The folder path stays visible as you scroll. Folders open at the top, and your
+  browser's Back and Forward buttons restore your scroll position.
+- If a bookmark fails to save, the editor stays open with your changes. If you
+  used the right-click menu, the editor opens with the title and address filled
+  in so you can try again.
+- You can now duplicate bookmarks that have no title.
+- Duplicating a folder now copies the column counts you set for that folder and
+  its subfolders.
+- **Cancel** sometimes took two clicks in an empty Add dialog because an error
+  message moved the button. It now closes on the first click.
+- New tabs use your saved background while settings load, so you're less likely
+  to see a flash of the default color.
 
 ## v8 — Oxygen (2026-12-11)
 

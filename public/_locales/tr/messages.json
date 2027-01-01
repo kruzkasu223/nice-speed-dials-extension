@@ -134,7 +134,7 @@
     "message": "Takma ad"
   },
   "description": {
-    "message": "Tarayıcı yer işaretlerinizi kullanan hızlı, özelleştirilebilir bir yeni sekme sayfası."
+    "message": "Yeni sekmeyi özelleştirin, kısayolları klasörlerde düzenleyin ve tarayıcınızın yer işareti senkronizasyonunu kullanın."
   },
   "addPage": {
     "message": "Speed Dials’a ekle"
@@ -149,7 +149,7 @@
     "message": "Yeni sekmenin görünümünü ve davranışını ayarlayın."
   },
   "aboutHint": {
-    "message": "Yorum yazarak Nice Speed Dials’ın daha fazla kişiye ulaşmasına yardımcı olun. Uzantıyı nasıl kullandığınızı kısaca anlatmanız, başkalarının kendilerine uygun olup olmadığına karar vermesini kolaylaştırır."
+    "message": "Yorum yazarak Nice Speed Dials’ın daha fazla kişiye ulaşmasına yardımcı olun. Uzantıyı neden kullanmaya devam ettiğinizi tek cümleyle bile anlatsanız, denemeyi düşünenlerin karar vermesi kolaylaşır."
   },
   "review": {
     "message": "Yorum yaz"
@@ -158,7 +158,7 @@
     "message": "Geliştirmeyi destekle"
   },
   "supportHint": {
-    "message": "Nice Speed Dials size zaman kazandırıyorsa bana bir kahve ısmarlayabilirsiniz. Desteğiniz sayesinde hataları düzeltmeye ve yeni özellikler geliştirmeye zaman ayırabiliyorum."
+    "message": "Nice Speed Dials’ı neredeyse her gün kullanıyor ve bana bir kahve ısmarlamak istiyorsanız teşekkür ederim! Desteğiniz sayesinde hem küçük düzeltmelere hem de bunun gibi güncellemelere zaman ayırabiliyorum."
   },
   "releaseNotes": {
     "message": "Sürüm notları"

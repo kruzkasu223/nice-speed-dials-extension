@@ -134,7 +134,7 @@
     "message": "Nama panggilan"
   },
   "description": {
-    "message": "Halaman tab baru yang cepat dan dapat disesuaikan dengan bookmark browser Anda."
+    "message": "Sesuaikan halaman tab baru, kelompokkan pintasan dalam folder, dan gunakan fitur sinkronisasi bookmark di browser Anda."
   },
   "addPage": {
     "message": "Tambahkan ke Speed Dials"
@@ -149,7 +149,7 @@
     "message": "Sesuaikan tampilan dan perilaku tab baru."
   },
   "aboutHint": {
-    "message": "Bantu Nice Speed Dials berkembang dengan menulis ulasan. Ceritakan secara singkat cara Anda menggunakannya agar orang lain bisa menilai apakah ekstensi ini cocok untuk mereka."
+    "message": "Bantu Nice Speed Dials berkembang dengan menulis ulasan. Satu kalimat saja tentang alasan Anda tetap menggunakan ekstensi ini bisa membantu orang lain memutuskan apakah mereka ingin mencobanya."
   },
   "review": {
     "message": "Tulis ulasan"
@@ -158,7 +158,7 @@
     "message": "Dukung pengembangan"
   },
   "supportHint": {
-    "message": "Jika Nice Speed Dials menghemat waktu Anda, Anda bisa mentraktir saya secangkir kopi. Dukungan Anda membantu saya meluangkan waktu untuk memperbaiki bug dan mengembangkan fitur baru."
+    "message": "Jika Anda menggunakan Nice Speed Dials hampir setiap hari dan ingin mentraktir saya secangkir kopi, terima kasih! Dukungan Anda membantu saya meluangkan waktu untuk perbaikan kecil dan pembaruan seperti ini."
   },
   "releaseNotes": {
     "message": "Catatan rilis"

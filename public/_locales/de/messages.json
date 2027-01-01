@@ -134,7 +134,7 @@
     "message": "Alias"
   },
   "description": {
-    "message": "Ein schneller, anpassbarer neuer Tab mit deinen Lesezeichen."
+    "message": "Gestalte deinen neuen Tab mit Verknüpfungen und Ordnern und nutze die Lesezeichen-Synchronisierung deines Browsers."
   },
   "addPage": {
     "message": "Zu Speed Dials hinzufügen"
@@ -149,7 +149,7 @@
     "message": "Passe Aussehen und Verhalten neuer Tabs an."
   },
   "aboutHint": {
-    "message": "Hilf Nice Speed Dials mit einer Rezension, bekannter zu werden. Ein paar Worte dazu, wie du die Erweiterung nutzt, helfen anderen bei der Entscheidung, ob sie zu ihnen passt."
+    "message": "Hilf mit einer Rezension, Nice Speed Dials bekannter zu machen. Du kannst zum Beispiel kurz schreiben, warum du die Erweiterung behalten hast. Schon ein Satz hilft anderen bei der Entscheidung, ob sich ein Versuch lohnt."
   },
   "review": {
     "message": "Rezension schreiben"
@@ -158,7 +158,7 @@
     "message": "Entwicklung unterstützen"
   },
   "supportHint": {
-    "message": "Wenn dir Nice Speed Dials Zeit spart, kannst du mir einen Kaffee spendieren. Mit deiner Unterstützung kann ich mir Zeit für Fehlerbehebungen und neue Funktionen nehmen."
+    "message": "Wenn du Nice Speed Dials fast täglich nutzt und mir einen Kaffee spendieren möchtest, vielen Dank! So kann ich mir Zeit für kleine Korrekturen und für Updates wie dieses nehmen."
   },
   "releaseNotes": {
     "message": "Versionshinweise"
