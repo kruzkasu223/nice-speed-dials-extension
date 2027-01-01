@@ -134,7 +134,7 @@
     "message": "捷徑名稱"
   },
   "description": {
-    "message": "將瀏覽器書籤變成網站捷徑，打造簡潔、快速又能自訂的新分頁。"
+    "message": "自訂新分頁，用資料夾整理網站捷徑。支援瀏覽器的書籤同步功能。"
   },
   "addPage": {
     "message": "將這個網頁加入網站捷徑"
@@ -149,7 +149,7 @@
     "message": "自訂新分頁的外觀和操作方式。"
   },
   "aboutHint": {
-    "message": "留下評論，讓更多人認識 Nice Speed Dials。簡單分享你平常怎麼使用這個擴充功能，就能幫助其他人判斷它是否適合自己。"
+    "message": "留下評論，讓更多人認識 Nice Speed Dials。只要用一句話說說你為什麼一直留著這個擴充功能，就能幫別人決定要不要試試看。"
   },
   "review": {
     "message": "撰寫評論"
@@ -158,7 +158,7 @@
     "message": "贊助開發"
   },
   "supportHint": {
-    "message": "如果 Nice Speed Dials 幫你省下了時間，可以請我喝杯咖啡。有了你的支持，我就能挪出更多時間修正問題、開發新功能。"
+    "message": "如果你幾乎每天都用 Nice Speed Dials，也想請我喝杯咖啡，謝謝你！有了你的支持，我就能挪出時間修正小問題，也能準備像這次這樣的更新。"
   },
   "releaseNotes": {
     "message": "版本資訊"

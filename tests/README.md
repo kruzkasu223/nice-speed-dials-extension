@@ -70,6 +70,7 @@ RUNS=5 node tests/first-run-browser.cjs
 node tests/native-locales.cjs
 npm run build:edge
 BROWSER=edge CHROMIUM_PATH=/path/to/edge node tests/native-browser.cjs
+V8_DIR=/path/to/unpacked-v8-chrome node tests/upgrade-browser.cjs
 ```
 
 Each first-run test opens eight extension pages concurrently and checks that a
@@ -86,6 +87,10 @@ external folder deletion, recovery and the original collection. It also tests
 external moves during an edit, recursive duplication and undo with nested
 metadata, a burst of 80 source changes and resetting preferences without
 altering the bookmark tree.
+
+The upgrade test needs a trusted unpacked v8 Chrome release. It loads v8 and v9
+at the same temporary path and checks bookmark IDs, the remembered folder,
+icons, layouts, background image, other preferences and icon fallback.
 
 ## Historical measurements
 
