@@ -129,6 +129,9 @@ export const Grid = () => {
 
   const [searchEnabled] = createStoredSignal(showSearch, true)
   const [searching, setSearching] = createSignal(false)
+  const searchLabel = () => (searching() ? t("close") : t("search"))
+  // Ark stops positioning on pointer down, before the click changes the label.
+  const [exitingSearchLabel, setExitingSearchLabel] = createSignal<string>()
   const [fit] = createStoredSignal(responsiveGrid, false)
   const [first] = createStoredSignal(foldersFirst, false)
   let toolbar!: HTMLDivElement
@@ -274,7 +277,12 @@ export const Grid = () => {
 
         <div class="flex shrink-0 items-center gap-2">
           <Show when={searchEnabled() && !loadError()}>
-            <CustomTooltip content={searching() ? t("close") : t("search")}>
+            <CustomTooltip
+              content={exitingSearchLabel() ?? searchLabel()}
+              onOpenChange={({ open }) =>
+                setExitingSearchLabel(open ? undefined : searchLabel())
+              }
+            >
               {(props) => (
                 <Button
                   {...props()}
@@ -282,7 +290,7 @@ export const Grid = () => {
                   clickEffect={false}
                   variant="translucent"
                   size="icon-md"
-                  aria-label={searching() ? t("close") : t("search")}
+                  aria-label={searchLabel()}
                   aria-expanded={searching()}
                   onClick={() =>
                     searching() ? closeSearch() : setSearching(true)
