@@ -1,0 +1,139 @@
+/// Film primitives. All coordinates in logical points, 960 by 540 at 2x.
+namespace bloodshot.fluorine
+
+priv const ROSE: ui.Color = ui.Color.from_rgb(0xde3163u32,1.0)
+priv const LIGHT: ui.Color = ui.Color.from_rgb(0xffa8bcu32,1.0)
+priv const PAPER: ui.Color = ui.Color.from_rgb(0xfff3e7u32,1.0)
+priv const BLACK: ui.Color = ui.Color.from_rgb(0x22171du32,1.0)
+priv const PLUM: ui.Color = ui.Color.from_rgb(0x2c2124u32,1.0)
+priv const LIME: ui.Color = ui.Color.from_rgb(0xe1ff64u32,1.0)
+priv const NIGHT: ui.Color = ui.Color.from_rgb(0x131418u32,1.0)
+priv const W: ui.Color = ui.Color.from_rgb(0xfffffdu32,1.0)
+priv const RASPBERRY: ui.Color = ui.Color.from_rgb(0xa9214au32,1.0)
+
+pub struct Album {
+    priv take: f32
+    priv sans: bloodshot.FaceTable
+    priv bold: bloodshot.FaceTable
+    priv book: bloodshot.FaceTable
+    priv italic: bloodshot.FaceTable
+    priv tall: bloodshot.FaceTable
+    priv mono: bloodshot.FaceTable
+}
+priv fn ramp(t:f32, a:f32, d:f32) -> f32 { ui.clamp01((t-a)/d) }
+priv fn ease(t:f32, a:f32, d:f32) -> f32 {
+    let x = ramp(t,a,d)
+    x*x*x*(10.0 + x*(-15.0+6.0*x))
+}
+priv fn out(t:f32,a:f32,d:f32) -> f32 {
+    let u = 1.0 - ramp(t,a,d)
+    1.0-u*u*u*u
+}
+priv fn over(t:f32,a:f32,d:f32) -> f32 {
+    let u = ramp(t,a,d)-1.0
+    1.0 + 2.36*u*u*u + 1.36*u*u
+}
+priv fn mix(a:f32,b:f32,x:f32) -> f32 { a+(b-a)*x }
+priv fn tint(c:ui.Color, a:f32) -> ui.Color { bloodshot.with_alpha(c,ui.clamp01(a)) }
+priv fn rect(x:f32,y:f32,w:f32,h:f32) -> ui.Rect { ui.Rect.new(x,y,w,h) }
+priv fn wipe(mut s:bloodshot.Stage,n:u32,x:f32,y:f32,w:f32,h:f32,clip:ui.Rect,a:f32) {
+    if a>0.001 && clip.w>0.0 && clip.h>0.0 { s.image_clipped(n,rect(x,y,w,h),clip,a,false) }
+}
+priv fn img(mut s:bloodshot.Stage,n:u32,x:f32,y:f32,w:f32,h:f32,a:f32=1.0) {
+    wipe(mut s,n,x,y,w,h,s.canvas,a)
+}
+priv fn crop(mut s:bloodshot.Stage,n:u32,cx:f32,cy:f32,zoom:f32,x:f32,y:f32,clip:ui.Rect,a:f32=1.0) {
+    let wide = (n>=31u32 && n<=35u32) || n==57u32
+    let large = (n>=67u32 && n<=70u32) || (n>=21u32 && n<=30u32) || n==54u32 || n==56u32 || n==58u32 || n==60u32
+    let w:f32=if large { 1050.0 } else if wide { 1600.0 } else { 960.0 }
+    let h:f32=if large { 750.0 } else if wide { 720.0 } else { 600.0 }
+    wipe(mut s,n,x-cx*zoom,y-cy*zoom,w*zoom,h*zoom,clip,a)
+}
+priv fn box(mut v:ui.View<bloodshot.PreviewMsg>,key:str,x:f32,y:f32,w:f32,h:f32,color:ui.Color,r:f32=0.0) {
+    let _ = bloodshot.draw_panel(mut v,key,rect(x,y,w,h),bloodshot.PanelSpec { fill:color,radius:r })
+}
+priv fn edge(mut v:ui.View<bloodshot.PreviewMsg>,key:str,x:f32,y:f32,w:f32,h:f32,color:ui.Color,r:f32=0.0,b:f32=1.0) {
+    let _ = bloodshot.draw_panel(mut v,key,rect(x,y,w,h),bloodshot.PanelSpec { border:color,border_w:b,radius:r })
+}
+priv fn typeface(path:str,slot:u8) -> bloodshot.FaceTable needs { bloodshot.TextHost } fails { bloodshot.Error } {
+    if !bloodshot.register_font_file(path,slot) { fail bloodshot.err(.Host,"Unable to load $path") }
+    let .Some(f)=bloodshot.FaceTable.measure(slot) else { fail bloodshot.err(.Host,"Unable to measure $path") }
+    move f
+}
+priv fn width(font:bloodshot.FaceTable,txt:str,pt:f32,track:f32) -> f32 {
+    font.advance(txt,pt) + track*pt*(txt.len().to_f32()-1.0)
+}
+priv fn line(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,font:bloodshot.FaceTable,key:str,txt:str,x:f32,y:f32,pt:f32,c:ui.Color,track:f32=0.0,align:f32=0.0) {
+    let left=x-align*width(font,txt,pt,track)
+    let style=bloodshot.TypeStyle.new(pt,font.face,c).tracking(track)
+    font.type_line(mut v,mut s,key,txt,bloodshot.StyledTextSpec { x:left,y,style })
+}
+priv fn label(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,font:bloodshot.FaceTable,key:str,txt:str,x:f32,y:f32,pt:f32,c:ui.Color,track:f32=0.0) {
+    line(mut v,mut s,font,key,txt,x,y,pt,c,track,0.5)
+}
+priv fn cursor(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,x:f32,y:f32,click:f32,a:f32=1.0,scale:f32=1.24) {
+    if a<0.01 {return}
+    let sk=bloodshot.Sketch.new()
+    bloodshot.draw_cursor(mut sk,.Arrow,bloodshot.CursorSpec { x,y,scale,alpha:ui.clamp01(a),
+        click_down: if click>=0.0 && click<0.12 {1.0} else {0.0},
+        ripple_progress:ui.clamp01(click*2.8),ripple_color:tint(LIGHT,0.86) })
+    let cg=bloodshot.place(mut v,"cursor",0.0,0.0,s.canvas.w,s.canvas.h)
+    v.canvas("cursorInk",ui.Size {w:s.canvas.w,h:s.canvas.h},{ mut c,_ => let _ = bloodshot.paint_sketch(sk,mut c) })
+    v.end(move cg)
+}
+priv fn layer(mut s:bloodshot.Stage,v:ui.View<bloodshot.PreviewMsg>,x:f32=480.0,y:f32=270.0,k:f32=1.0,dx:f32=0.0,dy:f32=0.0,deg:f32=0.0,a:f32=1.0) {
+    s.layer_begin(v,bloodshot.gpu.LayerTransform {anchor_x:x,anchor_y:y,sx:k,sy:k,tx:dx,ty:dy,rotate_deg:deg,opacity:ui.clamp01(a)})
+}
+priv fn brand(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,x:f32,y:f32,pt:f32,c:ui.Color) {
+    img(mut s,1u32,x,y,pt*1.54,pt*1.54)
+    line(mut v,mut s,r.bold,"name","Nice Speed Dials",x+pt*2.03,y+pt*0.15,pt,c,-0.034)
+}
+priv fn shape(mut s:bloodshot.Stage,rect:ui.Rect,radius:f32,shadow:f32=0.0) {
+    let px=s.output.scale.factor().to_f32()
+    s.layer_effect(bloodshot.gpu.LayerEffect.mask(bloodshot.gpu.Mask {shape:.RoundedBox,
+       center_x_px:(rect.x+rect.w*0.5)*px,center_y_px:(rect.y+rect.h*0.5)*px,half_width_px:rect.w*0.5*px,
+       half_height_px:rect.h*0.5*px,corner_radius_px:radius*px}))
+    if shadow>0.0 { s.layer_effect(bloodshot.gpu.LayerEffect.drop_shadow(bloodshot.gpu.DropShadow {
+        radius_px:26.0*px, dy_px:10.0*px,tint:tint(BLACK,shadow) })) }
+}
+priv fn backdrop(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,slot:u32,base:ui.Color) {
+    s.plate_ground_full(base)
+    if slot==0u32 {box(mut v,"full",0.0,0.0,s.canvas.w,s.canvas.h,base)}
+    else {img(mut s,slot,0.0,0.0,s.canvas.w,s.canvas.h)}
+}
+priv fn key(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,k:str,txt:str,x:f32,y:f32,w:f32,h:f32,pt:f32,down:f32) {
+    let off=h*0.082
+    let yy=y+off*down
+    box(mut v,"back$k",x,y,w,h+off,ui.Color.from_rgb(0xa9a391u32,1.0),0.23*h)
+    box(mut v,"cap$k",x,yy,w,h,PAPER,0.23*h)
+    edge(mut v,"rim$k",x+2.0,yy+2.0,w-4.0,h-4.0,W,0.215*h,1.5)
+    label(mut v,mut s,r.bold,k,txt,x+w*0.5,yy+h*0.49-pt*0.62,pt,NIGHT,-0.04)
+}
+priv fn marks(mut v:ui.View<bloodshot.PreviewMsg>,r:ui.Rect,c:ui.Color) {
+    for i in 0..4u64 {
+        let x=if i%2==0 { r.x } else {r.x+r.w}
+        let y=if i<2 {r.y} else {r.y+r.h}
+        box(mut v,"tickx$i",x-5.0,y-0.5,10.0,1.0,c)
+        box(mut v,"ticky$i",x-0.5,y-5.0,1.0,10.0,c)
+    }
+}
+priv fn chapter(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,heading:str,sub:str,t:f32) {
+    let u=out(t,0.0,0.48)
+    line(mut v,mut s,r.bold,"act",heading,48.0,51.0+18.0*(1.0-u),46.0,PAPER,-0.045)
+    line(mut v,mut s,r.sans,"tip",sub,50.0,121.0,20.0,tint(LIGHT,out(t,0.1,0.5)),-0.01)
+}
+/// Precompute each captured dial's original 16px corner once in a transparent Bloodshot pass.
+priv fn matte(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,t:f32) {
+    let n=(t+0.05).to_u32()
+    let slot=41u32+n
+    layer(mut s,v,68.0,68.0)
+    img(mut s,slot,0.0,0.0,136.0,136.0)
+    shape(mut s,rect(0.0,0.0,136.0,136.0),16.0)
+    s.layer_end(v)
+}
+priv fn shade(mut v:ui.View<bloodshot.PreviewMsg>,k:str,b:ui.Rect,rad:f32,alpha:f32) {
+    let _=bloodshot.draw_panel(mut v,k,b,bloodshot.PanelSpec {fill:PLUM,radius:rad,shadow_alpha:alpha})
+}
+priv fn sticker(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,i:u64,x:f32,y:f32,z:f32,a:f32=1.0) {
+    img(mut s,100u32+i.to_u32(),x-z*0.5,y-z*0.5,z,z,a)
+}

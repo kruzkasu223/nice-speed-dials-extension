@@ -1,0 +1,7 @@
+/.work/
+/backup/
+
+# Local video exports and optional review bundles
+/*.mp4
+/*.zip
+/demos/

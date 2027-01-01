@@ -1,0 +1,20 @@
+/// Poster in the same two typefaces and original key light as the film.
+namespace bloodshot.fluorine
+
+priv fn poster(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album) {
+    backdrop(mut v,mut s,3u32,BLACK)
+    layer(mut s,v)
+    img(mut s,1u32,46.0,48.0,45.0,45.0)
+    line(mut v,mut s,r.mono,"version","NEW TAB EXTENSION",108.0,62.0,13.0,LIGHT,0.065)
+    line(mut v,mut s,r.book,"nice","Nice Speed",41.0,118.0,111.0,PAPER,-0.034)
+    line(mut v,mut s,r.italic,"dials","Dials",36.0,219.0,124.0,LIGHT,-0.033)
+    line(mut v,mut s,r.sans,"tag","Your bookmarks on every new tab.",49.0,400.0,23.0,PAPER,-0.024)
+    box(mut v,"foot",49.0,449.0,358.0,0.9,tint(LIGHT,0.48))
+    line(mut v,mut s,r.mono,"free","FREE AND OPEN SOURCE",49.0,466.0,12.0,LIGHT,0.06)
+    s.layer_end(v)
+    let b=rect(494.0,52.0,412.0,436.0)
+    layer(mut s,v,700.0,270.0,1.0,0.0,0.0,-4.0)
+    wipe(mut s,59u32,294.6667,42.0,810.6667,456.0,b,1.0)
+    shape(mut s,b,28.0,0.6)
+    s.layer_end(v)
+}

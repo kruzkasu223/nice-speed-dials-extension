@@ -1,0 +1,21 @@
+Nice Speed Dials
+
+Turn your bookmarks into a new tab you can make your own.
+
+Choose a bookmark folder to start with. Save a page or link as you browse, drag it into a folder and open your whole workspace in one go.
+
+Give folders their own icons and layouts. Pick a theme or wallpaper, adjust the grid to your window and choose from 20 languages. If your browser syncs bookmarks, your links can follow you to your other devices.
+
+Free and open source. No ads, account or analytics.
+
+Chrome
+https://chromewebstore.google.com/detail/nice-speed-dials/igdancpfkcmgelecddchfeijbofdcnaa
+
+Firefox
+https://addons.mozilla.org/en-US/firefox/addon/nice-speed-dials/
+
+Edge
+https://microsoftedge.microsoft.com/addons/detail/nice-speed-dials/bficopaolgfhkccfcnmfphkmnacekbil
+
+Source
+https://github.com/kruzkasu223/nice-speed-dials-extension

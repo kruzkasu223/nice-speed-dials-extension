@@ -1,0 +1,58 @@
+/// Bloodshot's UI effects sit under a single 120 BPM recording. Keep the 64–72s review break clear.
+namespace bloodshot.fluorine
+
+priv fn soundtrack() -> Vec<bloodshot.AudioClip> needs { std.sys.Fs } fails { bloodshot.Error } {
+    let fx=audio.sfx.Track.new(bloodshot.ms(88000),48000u32)
+    // The chord, new-tab reveal and the two folder clicks.
+    fx.key_tick(bloodshot.ms(1480),-0.07,0.39)
+    fx.key_tick(bloodshot.ms(1990),0.03,0.46)
+    fx.wipe_zip(bloodshot.ms(2320),735.0,-0.16,0.009)
+    for t in [3960u64,5940] {
+        fx.mouse_click(bloodshot.ms(t),-0.055,0.18)
+        fx.modal_pop(bloodshot.ms(t+222),0.12)
+    }
+    // Press in the six-second path-traced shot.
+    fx.stamp_thunk(bloodshot.ms(11820),0.0,0.79)
+    fx.key_tick(bloodshot.ms(11950),0.0,0.35)
+    for j in 0..4u64 {fx.key_tick(bloodshot.ms(12055+72*j),j.to_f32()*0.2-0.3,0.12)}
+    fx.page_flip(bloodshot.ms(15955),0.08,0.051)
+    // Home, new item, icon, browser menus and the drag into Work.
+    fx.key_tick(bloodshot.ms(20090),-0.14,0.37)
+    for t in [21480u64,21580,21680,21770,21860] {fx.key_tick(bloodshot.ms(t),0.09,0.21)}
+    for t in [17240u64,21080,22960,24570,26480,28570,30480,32490,34230,35070,37570,39020,55220,56850] {
+        fx.mouse_click(bloodshot.ms(t),0.09,0.17)
+    }
+    for t in [17990u64,20110,23020,27380,31380,34330,35520,46000,52020,58500] {
+        fx.modal_pop(bloodshot.ms(t),0.125)
+    }
+    for t in [26520u64,30520] {fx.wipe_zip(bloodshot.ms(t),684.0,0.17,0.010)}
+    fx.wipe_zip(bloodshot.ms(32920),613.0,-0.19,0.015)
+    fx.wipe_zip(bloodshot.ms(36710),460.0,0.03,0.009)
+    fx.wipe_zip(bloodshot.ms(39160),426.0,0.02,0.009)
+    for j in 0..6u64 {fx.tab_switch(bloodshot.ms(40125+375*j/2),j.to_f32()*0.138-0.34,0.15)}
+    // Four seconds from the slash key to the open folder.
+    fx.key_tick(bloodshot.ms(42410),-0.11,0.35)
+    for t in [42870u64,42980,43080,43200,43330,43450,43580,43690] {fx.key_tick(bloodshot.ms(t),0.10,0.17)}
+    fx.key_tick(bloodshot.ms(44680),-0.09,0.40)
+    for t in [47000u64,48000,49000,51000] {fx.wipe_zip(bloodshot.ms(t),169.0,-0.04,0.015)}
+    // Each real selector takes one eighth note. Use softer in-between taps.
+    for i in 0..20u64 {
+        fx.key_tick(bloodshot.ms(58500+250*i),0.15,if i%2==0 {0.077} else {0.041})
+    }
+    fx.modal_pop(bloodshot.ms(63500),0.09)
+    // One arrival per beat. Reverse direction when the bookmark list is re-ordered.
+    fx.page_flip(bloodshot.ms(72020),0.04,0.047)
+    for i in 0..6u64 {
+        fx.wipe_zip(bloodshot.ms(72840+500*i),406.0,-0.105,0.006)
+        fx.tab_switch(bloodshot.ms(73500+500*i),0.22,0.118)
+    }
+    fx.mouse_click(bloodshot.ms(77120),0.16,0.15)
+    fx.mouse_click(bloodshot.ms(78200),0.12,0.13)
+    fx.wipe_zip(bloodshot.ms(78240),572.0,-0.12,0.010)
+    fx.modal_pop(bloodshot.ms(79000),0.12)
+    fx.wipe_zip(bloodshot.ms(80980),801.0,0.08,0.011)
+    fx.stamp_thunk(bloodshot.ms(81960),0.0,0.43)
+    bloodshot.write_wav_i16("target/controls.wav",fx.master_clean(-32.5,-12.0))?
+    [bloodshot.AudioClip {id:bloodshot.ClipId {raw:0u32},path:"../score.wav",start_ns:0,fade_in_ns:bloodshot.ms(8),fade_out_ns:bloodshot.ms(100)},
+     bloodshot.AudioClip {id:bloodshot.ClipId {raw:1u32},path:"target/controls.wav",start_ns:0}]
+}

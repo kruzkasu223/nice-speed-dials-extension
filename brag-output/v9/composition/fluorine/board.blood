@@ -1,0 +1,23 @@
+/// The complete film and both first-name review frames.
+namespace bloodshot.fluorine
+
+priv fn board(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album) {
+    let ink=ui.Color.from_rgb(0x1b1117u32,1.0)
+    backdrop(mut v,mut s,0u32,ink)
+    brand(mut v,mut s,r,40.0,27.0,19.0,PAPER)
+    line(mut v,mut s,r.mono,"edition","88 SECONDS   /   11 SCENES   /   60 FPS",1040.0,35.0,13.0,LIGHT,0.035,1.0)
+    line(mut v,mut s,r.book,"head","The film,",40.0,79.0,48.0,PAPER,-0.025)
+    line(mut v,mut s,r.italic,"accent","scene by scene.",50.0+width(r.book,"The film,",48.0,-0.025),79.0,48.0,LIGHT,-0.025)
+    let letters=["A","B","C","D","E","F","G","H","I","I","J","K"]
+    let titles=["On every new tab","The keycap","Sites and folders","Save as you browse","One folder, six tabs","From the keyboard",
+                "Color and wallpaper","A grid that fits","Helen’s review","Tanya’s review","Real browser bookmarks","The invitation"]
+    let rows=[152.0f32,374.0,596.0,818.0]
+    for i in 0..12u64 {
+        let x=40.0+340.0*(i%3).to_f32()
+        let y=rows[i/3]
+        img(mut s,76u32+i.to_u32(),x,y,320.0,180.0)
+        edge(mut v,"frame$i",x,y,320.0,180.0,tint(PAPER,0.2),0.0,0.7)
+        line(mut v,mut s,r.mono,"letter$i",letters[i],x,y+190.5,14.0,LIGHT,0.035)
+        line(mut v,mut s,r.bold,"title$i",titles[i],x+22.0,y+188.0,17.0,PAPER,-0.021)
+    }
+}

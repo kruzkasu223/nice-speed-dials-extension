@@ -1,0 +1,103 @@
+/// Key light. The new-tab mark as a mechanical key with three enamel inlays.
+namespace bloodshot.keylight
+
+priv fn p(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x,y,z) }
+priv fn at(x: f32, y: f32, z: f32) -> bloodshot.Transform3D { bloodshot.Transform3D.at(p(x,y,z)) }
+priv fn smooth(t: f32) -> f32 {
+    let a = ui.clamp01(t)
+    a*a*(3.0 - 2.0*a)
+}
+priv fn plate(w: f32,h: f32,r: f32,d: f32,b: f32) -> bloodshot.Mesh3D {
+    bloodshot.Mesh3D.extrude_polygon(bloodshot.rounded_rect_pts(w,h,r,12),[],
+        bloodshot.ExtrudeOptions { depth:d, bevel:b, bevel_segments:5u32, centered:false })
+}
+priv fn dial() -> bloodshot.Mesh3D {
+    bloodshot.Mesh3D.extrude_polygon(bloodshot.rounded_rect_pts(0.8,0.8,0.2,10),
+        [bloodshot.rounded_rect_pts(0.4,0.4,0.045,8)],
+        bloodshot.ExtrudeOptions { depth:0.079, bevel:0.024, bevel_segments:5u32, centered:false })
+}
+@derive(Copy)
+pub struct Deck {
+    priv cap: bloodshot.MeshId, priv lens: bloodshot.MeshId, priv hole: bloodshot.MeshId
+    priv dash: bloodshot.MeshId, priv stem: bloodshot.MeshId, priv card: bloodshot.MeshId
+    priv pad: bloodshot.MeshId, priv pin: bloodshot.MeshId
+}
+priv fn camera(t: f32) -> bloodshot.Camera3D {
+    let f = smooth((t - 0.24)/3.9)
+    let d = smooth(t/5.95)
+    let eye = p(-1.71 + 2.28*d, -2.0 + 1.53*f, 1.85 + 4.84*f + 0.2*t)
+    let aim = p(0.38*(1.0-f),-0.47*(1.0-f),0.47)
+    bloodshot.Camera3D.photograph(eye,aim,aim.sub(eye).dot(aim.sub(eye).unit()),0.24,0.50,3.8)
+       .with_up(p(0.32 - d*0.45,1.0,0.0))
+}
+priv fn light(r: Deck, t: f32, mut s: bloodshot.Scene3D, shutter: f32) {
+    s.begin_shutter(camera(t),camera(t+shutter),bloodshot.Trace3D {
+        spp: 24u32, bounces: 4u32, sample_key: .Some(9u64), denoise_passes: 3u32,
+        coverage_filter: 0.6, environment: p(0.20,0.15,0.21), exposure:1.35
+    })
+    let graphite = bloodshot.Material3D { albedo:p(0.042,0.021,0.027), metallic:0.32, roughness:0.32, clearcoat:0.22, coat_roughness:0.25 }
+    let metal = bloodshot.Material3D { albedo:p(0.395,0.19,0.173), metallic:0.92, roughness:0.2 }
+    let porcelain = bloodshot.Material3D { albedo:p(0.66,0.52,0.48), roughness:0.46, clearcoat:0.13, coat_roughness:0.25 }
+    let pulse = smooth((t-3.8)/0.11) * (1.0-smooth((t-4.07)/1.3))
+    let pink = bloodshot.Material3D { albedo:p(0.99,0.018,0.134), roughness:0.23, metallic:0.16, clearcoat:0.69,
+        coat_roughness:0.17 }
+    let down = smooth((t-3.6)/0.23) - smooth((t-3.92)/0.34)
+    let z = 0.08 - 0.23*down
+    s.instance(r.pad,at(0.0,0.0,-0.54),graphite)
+    s.instance(r.cap,at(0.0,0.0,z),graphite)
+    s.instance(r.lens,at(0.0,0.0,z-0.043),metal)
+    for i in 0..3u64 {
+        let x: f32 = if i == 1 { 0.5 } else { -0.5 }
+        let y: f32 = if i == 2 { -0.5 } else { 0.5 }
+        s.instance(r.hole,at(x,y,z+0.374),pink)
+    }
+    s.instance(r.dash,at(0.5,-0.5,z+0.374),pink)
+    s.instance(r.stem,at(0.5,-0.5,z+0.3735),pink)
+    for j in 0..7u64 {
+        for i in 0..11u64 {
+            let x = i.to_f32()-5.0
+            let y = j.to_f32()-3.0
+            if std.f32.abs(x)<2.0 && std.f32.abs(y)<2.0 { continue }
+            let a = std.f32.max(std.f32.abs(x),std.f32.abs(y))
+            let w = smooth((t-3.9-a*0.076)/0.18) - smooth((t-4.15-a*0.076)/0.29)
+            let h = 0.04 - 0.18*w + 0.032*std.f32.sin(4.5*x+1.2*y)
+            s.instance(r.pin,at(x*0.87,y*0.87,h),if (i+j*2)%7==0 { pink } else { porcelain })
+        }
+    }
+    let up = p(0.0,1.0,0.0)
+    let target = p(0.0,0.0,0.34)
+    s.area_light(r.card,p(-2.0+t,0.55,6.0),target,up,0.6,4.7,p(42.0,33.0,36.0).mul(1.0+2.0*pulse))
+    s.area_light(r.card,p(-3.32,3.78,5.89),target,up,3.0,4.2,p(230.0,212.0,221.0))
+    s.area_light(r.card,p(4.1,2.6,2.3),target,up,0.7,4.0,p(198.0,48.0,76.0))
+    s.area_light(r.card,p(2.8 - t*0.64,-3.95,2.15),target,up,3.3,0.54,p(75.0,84.0,130.0))
+}
+impl bloodshot.Painter for Deck {
+    fn draw(r: Deck, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        v.stack("deck",ui.Box { w:ui.Sizing.Fill, h:ui.Sizing.Fill }) { mut _v =>
+            light(r,bloodshot.secs(sample.t_ns),mut stage.scene3d,stage.shutter_s)
+            stage.set_cinema_grade(bloodshot.gpu.CinemaGrade {
+                log_contrast:1.06, bloom_threshold:1.32, bloom_intensity:0.035, bloom_radius_px:20.0, vignette:0.105
+            })
+        }
+    }
+}
+priv fn film() -> bloodshot.Scene<Deck> fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let r = Deck {
+        cap:g.add(plate(2.4,2.4,0.4,0.38,0.096)), lens:g.add(plate(2.44,2.44,0.4,0.15,0.036))
+        hole:g.add(dial()), dash:g.add(plate(0.8,0.2,0.099,0.079,0.024)), stem:g.add(plate(0.2,0.8,0.099,0.079,0.024))
+        card:g.add(bloodshot.Mesh3D.panel()), pad:g.add(plate(24.0,18.0,0.1,0.35,0.035)), pin:g.add(plate(0.78,0.78,0.16,0.328,0.07))
+    }
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Plus")
+    seq.seek(bloodshot.ms(3800))
+    let _ = seq.beat("Press")
+    seq.seek(bloodshot.ms(6000))
+    bloodshot.Scene<Deck> { title:"Key light", duration_ns:bloodshot.ms(6000), rig:move r,
+        geometry:move g, spec:bloodshot.CanvasSpec.hd1080p60(), tl:seq.compile_timeline()?,audio:[] }
+}
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(film()?) } catch { e => { std.sys.Stdio.eprintln(e.detail); 1u8 } }
+    }
+}

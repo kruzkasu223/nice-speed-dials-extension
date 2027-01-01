@@ -1,0 +1,140 @@
+/// Full-bleed match cuts. Keep the centers steady while the same six dials change.
+namespace bloodshot.fluorine
+
+priv fn theme(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,i:u64,t:f32,show:f32) {
+    let slots=[31u32,33u32,32u32,34u32,35u32]
+    let headings=["Light.","Dark.","Square.","Yours.","Quiet."]
+    let hints=["Start with a preset.","Switch themes.","Shape the corners.","Add a wallpaper.","Hide the labels."]
+    let ink=if i==0 || i==2 { BLACK } else { W }
+    let base=if i==0 {ui.Color.from_rgb(0xcce8e3u32,1.0)} else if i==2 {ui.Color.from_rgb(0xeadef7u32,1.0)} else {PLUM}
+    let pan=if i==4 {ease(t,0.86,0.6)} else {0.0}
+    let k:f32=if i==2 {1.41} else {1.13-0.21*pan}
+    let sx=631.0+10.0*(1.0-out(t,0.0,0.95))+81.0*pan
+    let cy:f32=383.0
+    layer(mut s,v)
+    if show<1.0 {
+        for j in 0..8u64 {
+            let edge=960.0*(1.0-ease(show,j.to_f32()*0.032,0.776))
+            if edge<959.95 { crop(mut s,slots[i],800.0,cy,k,sx,270.0,rect(edge,j.to_f32()*67.5,960.0-edge,67.5)) }
+        }
+    } else {
+        crop(mut s,slots[i],800.0,cy,k,sx,270.0,s.canvas)
+    }
+    s.layer_end(v)
+    if show>0.70 && show<1.52 && !(i==4 && t>=1.1) {
+        let a=out(show,0.7,0.3)*(1.0-ease(show,1.0,0.48))*(if i==4 {1.0-ease(t,0.67,0.38)} else {1.0})
+        s.plate_ground(rect(0.0,0.0,340.0,540.0),base)
+        layer(mut s,v,50.0,260.0,1.0,0.0,15.0*(1.0-a),0.0,a)
+        line(mut v,mut s,r.italic,"tone$i",headings[i],42.0,172.0,95.0,ink,-0.033)
+        line(mut v,mut s,r.sans,"note$i",hints[i],46.0,306.0,21.0,ink,-0.02)
+        for j in 0..5u64 {
+            box(mut v,"notch$j",46.0+33.0*j.to_f32(),471.0,27.0,3.0,if j==i {ink} else {tint(ink,0.32)},1.5)
+        }
+        s.layer_end(v)
+    }
+}
+priv fn colors(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    let i:u64=if t<1.0 {0} else if t<2.0 {1} else if t<3.0 {2} else if t<5.0 {3} else {4}
+    let dt=if i==4 {t-5.0} else {t-i.to_f32()}
+    let reveal=if i==0 {1.0} else {ramp(dt,0.0,0.38)}
+    if i>0 && reveal<1.0 { theme(mut v,mut s,r,i-1,2.0,1.0+reveal) }
+    theme(mut v,mut s,r,i,dt,reveal)
+    if t>5.87 {
+        let push=out(t,5.87,0.57)
+        layer(mut s,v,256.0,270.0,1.0,-29.0*(1.0-push),0.0,0.0,push)
+        let b=rect(33.0,62.0,431.0,416.0)
+        crop(mut s,56u32,656.0,344.0,1.0,248.5,270.0,b)
+        shape(mut s,b,17.0,0.57)
+        s.layer_end(v)
+    }
+}
+priv fn adjust(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    if t<4.5 {
+        backdrop(mut v,mut s,3u32,BLACK)
+        let go=ease(t,1.26,0.95)
+        let a=out(t,0.1,0.54)
+        let k=rect(44.0,125.0,438.0,376.0)
+        layer(mut s,v)
+        line(mut v,mut s,r.bold,"caption","A grid that fits.",46.0,36.0,52.0,PAPER,-0.046)
+        line(mut v,mut s,r.sans,"per","Set columns per folder.",696.0,62.0,19.0,LIGHT,-0.02)
+        s.layer_end(v)
+        layer(mut s,v,250.0,290.0,0.97+0.03*a)
+        shade(mut v,"panelShade",k,16.0,0.32)
+        s.layer_end(v)
+        layer(mut s,v,250.0,290.0,0.97+0.03*a)
+        crop(mut s,if t<1.22 {24u32} else if t<2.85 {54u32} else {60u32},656.0,334.0,1.0,263.0,313.0,k)
+        shape(mut s,k,16.0)
+        s.layer_end(v)
+        layer(mut s,v)
+        let frame=rect(720.0-(190.0-58.4*go),116.0,380.0-116.8*go,376.0)
+        shade(mut v,"windowShade",frame,14.0,0.39)
+        s.layer_end(v)
+        layer(mut s,v)
+        // Move the six original tiles along independent arcs between the two real captures.
+        // The middle pair takes separate lanes to avoid a crossfade or an overlap.
+        box(mut v,"newTab",frame.x,frame.y,frame.w,frame.h,PLUM,14.0)
+        if go<=0.0 { crop(mut s,7u32,480.0,323.0,0.77,720.0,304.0,frame) }
+        else if go>=1.0 { wipe(mut s,55u32,588.4,116.0,263.2,376.0,frame,1.0) }
+        else {
+            let dx=[0.0f32,-28.0,-17.0,15.0,24.0,0.0]
+            let dy=[-10.0f32,-43.0,-16.0,18.0,47.0,12.0]
+            let arc=std.f32.sin(go*3.14159265)
+            let side=mix(104.72,85.22667,go)-49.0*arc
+            for i in 0..6u64 {
+                let slide=if i==2 || i==3 {go*go*(3.0-2.0*go)} else {go}
+                let x=720.0+mix(110.88*((i%3).to_f32()-1.0),90.24*((i%2).to_f32()-0.5),slide)+dx[i]*arc
+                let y=mix(304.0+110.88*((i/3).to_f32()-0.5),318.41333+90.24*((i/2).to_f32()-1.0),go)+dy[i]*arc
+                img(mut s,if i==5 {51u32} else {44u32+i.to_u32()},x-side*0.5,y-side*0.5,side,side)
+            }
+            wipe(mut s,55u32,588.4,116.0,263.2,376.0,rect(588.4,116.0,263.2,48.0),ease(go,0.47,0.52))
+        }
+        shape(mut s,frame,14.0)
+        s.layer_end(v)
+        layer(mut s,v)
+        edge(mut v,"window",frame.x,frame.y,frame.w,frame.h,tint(PAPER,0.35),14.0)
+        cursor(mut v,mut s,296.0+150.0*ease(t,0.15,0.89),355.0-50.0*ease(t,0.15,0.89)+44.0*ease(t,2.05,0.55),if t<2.0 {t-1.22} else {t-2.85},1.0-ease(t,3.1,0.42))
+        s.layer_end(v)
+    } else {
+        language_reel(mut v,mut s,r,t-4.5)
+    }
+}
+
+/// Native General drawer captures. One selected locale per eighth note,
+/// followed by half a second on the browser language.
+priv fn language_reel(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    backdrop(mut v,mut s,3u32,BLACK)
+    let appear=out(t,0.0,0.44)
+    let automatic=ease(t,4.91,0.37)
+    layer(mut s,v)
+    line(mut v,mut s,r.tall,"count","20",42.0,56.0+10.0*(1.0-appear),163.0,LIGHT,-0.026)
+    line(mut v,mut s,r.book,"languages","languages.",46.0,240.0+10.0*(1.0-appear),79.0,PAPER,-0.026)
+    line(mut v,mut s,r.sans,"follow","Follow your browser",49.0,383.0,22.0,PAPER,-0.023)
+    line(mut v,mut s,r.sans,"choose","or choose your own.",49.0,412.0,22.0,PAPER,-0.023)
+    for i in 0..20u64 {
+        let q=out(t,i.to_f32()*0.25,0.19)
+        box(mut v,"step$i",49.0+i.to_f32()*14.75,465.0,10.6,3.5,tint(LIGHT,0.26+0.74*q),1.75)
+    }
+    s.layer_end(v)
+    let pane=rect(407.0,56.0,506.0,428.0)
+    let z=0.99+0.01*appear
+    let dy=9.0*(1.0-appear)
+    layer(mut s,v,660.0,270.0,z,0.0,dy)
+    shade(mut v,"languageShade",pane,19.0,0.43)
+    s.layer_end(v)
+    layer(mut s,v,660.0,270.0,z,0.0,dy)
+    // Keep the drawer and selector registered. Only the text changes on each
+    // beat. Overlap adjacent captures briefly so there is no empty frame.
+    for i in 0..21u64 {
+        let at=i.to_f32()*0.25
+        if t>=at-0.04 && (i==20 || t<at+0.29) {
+            let alpha=if i==0 {1.0} else {ease(t,at-0.04,0.08)}
+            let slot=if i==20 {146u32} else {150u32+i.to_u32()}
+            img(mut s,slot,pane.x,pane.y,pane.w,pane.h,alpha)
+        }
+    }
+    shape(mut s,pane,19.0)
+    s.layer_end(v)
+    layer(mut s,v,660.0,270.0,z,0.0,dy)
+    edge(mut v,"selected",431.0,415.0,458.0,44.0,tint(LIGHT,0.28+0.62*automatic),10.0,1.65)
+    s.layer_end(v)
+}

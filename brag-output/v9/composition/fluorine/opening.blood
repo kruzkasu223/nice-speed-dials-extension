@@ -1,0 +1,95 @@
+/// Ctrl+T opens the grid. The camera lands on the real 16:9 tab without a cut.
+namespace bloodshot.fluorine
+
+priv fn first_tab(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    let zoom=ease(t,2.18,1.09)
+    let title=out(t,0.0,0.52)
+    let second=out(t,0.22,0.58)
+    let hide=ease(t,2.18,0.57)
+    backdrop(mut v,mut s,if zoom<1.0 {3u32} else {0u32},if zoom<1.0 {BLACK} else {PLUM})
+    if hide<1.0 {
+        layer(mut s,v,244.0,252.0,1.0,-19.0*hide,0.0,0.0,1.0-hide)
+        brand(mut v,mut s,r,44.0,36.0,16.0,W)
+        line(mut v,mut s,r.bold,"intro","Your bookmarks.",43.0,147.0+16.0*(1.0-title),53.5,PAPER,-0.055)
+        line(mut v,mut s,r.italic,"answer","On your new tab.",40.0,205.0+24.0*(1.0-second),70.0,tint(LIGHT,second),-0.025)
+        let w=width(r.italic,"On your new tab.",70.0,-0.025)
+        box(mut v,"rule",45.0,306.0,w*out(t,0.52,0.64),1.4,tint(LIGHT,0.64))
+        s.layer_end(v)
+        let up=out(t,0.77,0.52)
+        if up>0.0 {
+            let hold=ease(t,1.35,0.14)-ease(t,2.19,0.33)
+            let press=ease(t,1.86,0.14)-ease(t,2.15,0.27)
+            layer(mut s,v,122.0,376.0,1.0,-19.0*hide,13.0*(1.0-up),0.0,(1.0-hide)*up)
+            key(mut v,mut s,r,"ctrl","Ctrl",46.0,352.0,74.0,48.0,22.0,hold)
+            label(mut v,mut s,r.bold,"plus","+",139.0,361.0,26.0,LIGHT)
+            key(mut v,mut s,r,"tabKey","T",158.0,352.0,50.0,48.0,23.0,press)
+            line(mut v,mut s,r.sans,"prompt","Open a new tab.",228.0,364.0,20.5,PAPER,-0.017)
+            s.layer_end(v)
+        }
+    }
+    if zoom<1.0 {
+        let cx=mix(693.0,480.0,zoom)
+        let cy=mix(270.0,290.0,zoom)
+        layer(mut s,v,cx,cy,1.0,0.0,0.0,3.2*(1.0-title))
+        box(mut v,"deck",mix(471.0,0.0,zoom),92.0*(1.0-zoom),mix(444.0,960.0,zoom),mix(356.0,540.0,zoom),PLUM,23.0*(1.0-zoom))
+        for i in 0..12u64 {
+            let col=(i%4).to_f32()
+            let row=(i/4).to_f32()
+            let k=over(t,0.016+0.058*col+0.113*row,0.62)
+            let f=0.76+0.24*k
+            let size=mix(95.0,136.0,zoom)*f
+            let step=mix(101.0,144.0,zoom)*f
+            let x=cx+step*(col-1.5)
+            let y=cy+step*(row-1.0)+10.0*(1.0-k)
+            img(mut s,i.to_u32()+41u32,x-size*0.5,y-size*0.5,size,size,0.32+0.68*k)
+        }
+        wipe(mut s,111u32,0.0,0.0,960.0,540.0,rect(805.0,10.0,143.0,47.0),ease(zoom,0.91,0.09))
+        s.layer_end(v)
+    } else {
+        // The two folder visits use the unmodified screen, including the real breadcrumb.
+        let open=ease(t,3.97,0.52)
+        let docs=ease(t,5.93,0.52)
+        if open<1.0 {
+            let k=1.0+0.11*open
+            img(mut s,111u32,264.0*(1.0-k),146.0*(1.0-k),960.0*k,540.0*k,1.0-ease(open,0.0,0.64))
+        }
+        if open>0.0 && docs<1.0 {
+            let on=ease(open,0.17,0.83)
+            let k=0.92+0.08*on+0.1*docs
+            img(mut s,112u32,408.0*(1.0-k),221.0*(1.0-k),960.0*k,540.0*k,on*(1.0-ease(docs,0.0,0.64)))
+        }
+        if docs>0.0 {
+            let on=ease(docs,0.17,0.83)
+            layer(mut s,v,480.0,287.0,0.94+0.06*on,0.0,0.0,0.0,on)
+            img(mut s,113u32,0.0,0.0,960.0,540.0)
+            s.layer_end(v)
+        }
+        let lift=out(t,3.96,0.53)
+        let sub=out(t,5.94,0.54)
+        layer(mut s,v)
+        label(mut v,mut s,r.bold,"tier1","A folder for work.",480.0,82.0+10.0*(1.0-lift),29.0,tint(PAPER,lift*(1.0-docs)),-0.033)
+        label(mut v,mut s,r.bold,"tier2","A subfolder for docs.",480.0,82.0+10.0*(1.0-sub),29.0,tint(LIGHT,sub),-0.033)
+        s.layer_end(v)
+    }
+    if t>=3.1 && t<6.47 {
+        let a=ease(t,3.04,0.83)
+        let b=ease(t,4.57,0.97)
+        layer(mut s,v)
+        cursor(mut v,mut s,452.0-172.0*a+142.0*b,363.0-202.0*a+71.0*b-42.0*std.f32.sin(b*3.14159),
+            if t<4.7 {t-3.96} else {t-5.94},ease(t,3.1,0.29)*(1.0-ease(t,6.03,0.37)),1.34)
+        s.layer_end(v)
+    }
+}
+priv fn reveal(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    backdrop(mut v,mut s,3u32,BLACK)
+    let f=over(t,0.0,0.72)
+    let a=out(t,0.12,0.58)
+    layer(mut s,v,480.0,148.0,0.86+0.14*f,0.0,18.0*(1.0-f),7.0*(1.0-f))
+    img(mut s,1u32,425.0,80.0,110.0,110.0)
+    s.layer_end(v)
+    layer(mut s,v)
+    label(mut v,mut s,r.bold,"product","Nice Speed Dials",480.0,201.0+30.0*(1.0-a),86.0,tint(PAPER,a),-0.057)
+    label(mut v,mut s,r.sans,"tag","Your bookmarks, on every new tab.",480.0,323.0,28.0,tint(LIGHT,out(t,0.35,0.4)),-0.022)
+    label(mut v,mut s,r.mono,"v","CHROME    /    FIREFOX    /    EDGE",480.0,437.0,14.0,tint(PAPER,out(t,0.51,0.32)),0.07)
+    s.layer_end(v)
+}

@@ -1,0 +1,138 @@
+/// Start with an existing bookmark folder, or create a new one from the new tab.
+namespace bloodshot.fluorine
+
+priv fn editorial(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    backdrop(mut v,mut s,2u32,PAPER)
+    let make=t>=3.5
+    let u=if make {t-3.5} else {t}
+    let appear=out(u,0.0,0.64)
+    let word=out(u,0.15,0.59)
+    let enter=out(u,0.38,0.53)
+    layer(mut s,v)
+    brand(mut v,mut s,r,48.0,48.0,15.0,BLACK)
+    line(mut v,mut s,r.book,"your",if make {"Add a site."} else {"Start with"},46.0,125.0+21.0*(1.0-appear),79.0,BLACK,-0.032)
+    line(mut v,mut s,r.italic,"own",if make {"Or a folder."} else {"what you have."},44.0,204.0+22.0*(1.0-word),if make {78.0} else {70.0},tint(RASPBERRY,word),-0.023)
+    if make {
+        line(mut v,mut s,r.sans,"a","Choose a name and an icon.",48.0,319.0,22.0,tint(BLACK,enter),-0.018)
+        line(mut v,mut s,r.sans,"b","Click + or press",48.0,376.0,20.0,tint(BLACK,enter),-0.015)
+    } else {
+        line(mut v,mut s,r.sans,"desc","Choose a bookmark folder",48.0,330.0,22.0,tint(BLACK,enter),-0.018)
+        line(mut v,mut s,r.sans,"desc2","as your new tab.",48.0,359.0,22.0,tint(BLACK,enter),-0.018)
+    }
+    box(mut v,"rule",48.0,458.0,326.0*enter,1.0,tint(RASPBERRY,0.35))
+    line(mut v,mut s,r.mono,"area",if make {"WITH THE NEW TAB IN FOCUS"} else {"SETTINGS   /   GENERAL"},48.0,474.0,12.0,RASPBERRY,0.064)
+    s.layer_end(v)
+    if !make {
+        let show=ease(t,1.71,0.68)
+        let k=rect(455.0,46.0,456.0,448.0)
+        let roll=2.2*(1.0-appear)-2.75*show
+        layer(mut s,v,683.0,270.0,0.96+0.04*appear,18.0*(1.0-appear),0.0,roll)
+        shade(mut v,"paper",k,21.0,0.45)
+        s.layer_end(v)
+        layer(mut s,v,683.0,270.0,0.96+0.04*appear,18.0*(1.0-appear),0.0,roll)
+        box(mut v,"matte",k.x,k.y,k.w,k.h,PLUM,21.0)
+        if show<1.0 {crop(mut s,if t<1.24 {22u32} else {23u32},656.0,324.0,0.995,683.0,270.0,k)}
+        if show>0.0 {crop(mut s,20u32,480.0,320.0,0.69+0.08*(1.0-show),683.0,270.0,k,show)}
+        shape(mut s,k,21.0)
+        s.layer_end(v)
+        let go=ease(t,0.22,0.92)
+        layer(mut s,v)
+        cursor(mut v,mut s,774.0-110.0*go,239.0+179.0*go,t-1.24,ramp(t,0.12,0.23)*(1.0-ease(t,1.32,0.29)))
+        s.layer_end(v)
+        if show>0.95 {
+            s.plate_ground(k,PLUM)
+            layer(mut s,v,683.0,270.0,1.0,0.0,0.0,roll)
+            label(mut v,mut s,r.mono,"section","DEVELOPMENT",683.0,85.0,14.0,tint(LIGHT,out(t,2.33,0.29)),0.085)
+            s.layer_end(v)
+        }
+    } else {
+        let press=ease(u,0.46,0.13)-ease(u,0.6,0.25)
+        layer(mut s,v,214.0,390.0,1.0,0.0,0.0,0.0,enter)
+        key(mut v,mut s,r,"keyA","A",204.0,366.0,44.0,40.0,20.0,press)
+        s.layer_end(v)
+        let pop=out(u,0.49,0.57)
+        let b=rect(445.0,33.0,432.0,474.0)
+        let k=0.943+0.057*pop
+        layer(mut s,v,661.0,270.0,k,0.0,18.0*(1.0-pop),0.0,pop)
+        shade(mut v,"folderShade",b,18.0,0.44)
+        s.layer_end(v)
+        let id:u32=if u<1.58 {61u32} else if u<1.98 {114u32} else if u<2.08 {115u32} else if u<2.18 {116u32} else if u<2.36 {117u32} else if u<3.46 {118u32} else {119u32}
+        layer(mut s,v,661.0,270.0,k,0.0,18.0*(1.0-pop),0.0,pop)
+        crop(mut s,id,480.0,300.0,0.854,661.0,270.0,b)
+        shape(mut s,b,18.0)
+        s.layer_end(v)
+        let point=ease(u,0.85,0.63)
+        let icon=ease(u,2.53,0.82)
+        layer(mut s,v)
+        cursor(mut v,mut s,819.0-56.0*point-82.0*icon,251.0-139.0*point+212.0*icon,if u<2.5 {u-1.58} else {u-3.46},ease(u,0.69,0.34)*(1.0-ease(u,3.58,0.34)))
+        s.layer_end(v)
+    }
+}
+
+/// Native browser context menus are abbreviated to their relevant commands.
+priv fn bookmark_menu(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,u:f32,link:bool) {
+    let on=out(u,0.57,0.32)
+    let off=ease(u,2.48,0.24)
+    let hi=out(u,1.36,0.25)
+    if on>0.0 && off<1.0 {
+        layer(mut s,v,118.0,320.0,0.92+0.08*on,0.0,11.0*(1.0-on),0.0,on*(1.0-off))
+        let _=bloodshot.draw_panel(mut v,"menu",rect(78.0,312.0,320.0,148.0),bloodshot.PanelSpec {fill:PAPER,radius:12.0,shadow_alpha:0.34})
+        line(mut v,mut s,r.sans,"copy",if link {"Copy link address"} else {"Save as…"},130.0,330.0,17.0,BLACK,-0.012)
+        box(mut v,"item",85.0,365.0,306.0,44.0,tint(ROSE,hi*0.24),6.0)
+        img(mut s,1u32,97.0,376.0,22.0,22.0)
+        line(mut v,mut s,r.bold,"act",if link {"Save link to Speed Dials"} else {"Add to Speed Dials"},130.0,375.0,19.0,BLACK,-0.026)
+        line(mut v,mut s,r.sans,"inspect","Inspect",130.0,420.0,17.0,BLACK,-0.012)
+        s.layer_end(v)
+    }
+    let right=ease(u,0.0,0.5)
+    let pick=ease(u,0.94,0.75)
+    layer(mut s,v)
+    if !link || u<2.48 {
+        cursor(mut v,mut s,216.0-94.0*right+151.0*pick,341.0-49.0*right+99.0*pick-18.0*std.f32.sin(pick*3.14159),
+            if u<1.0 {u-0.57} else {u-2.48},(1.0-ease(u,2.49,0.35))*out(u,0.0,0.24))
+    }
+    s.layer_end(v)
+}
+
+priv fn save_copy(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    let link=t>=4.0
+    let show=out(if link {t-4.0} else {t},0.0,0.51)
+    let exit=ease(t,7.48,0.50)
+    layer(mut s,v,200.0,260.0,1.0,0.0,-28.0*exit,0.0,1.0-exit)
+    line(mut v,mut s,r.book,"a",if link {"Or save a"} else {"Save the"},44.0,81.0+9.0*(1.0-show),67.0,PAPER,-0.025)
+    line(mut v,mut s,r.italic,"b",if link {"link."} else {"page."},43.0,142.0+15.0*(1.0-show),79.0,tint(LIGHT,show),-0.025)
+    line(mut v,mut s,r.sans,"hint",if link {"Keep the link without opening it."} else {"Right-click while you browse."},48.0,246.0,20.0,tint(PAPER,show),-0.017)
+    sticker(mut v,mut s,if link {6u64} else {8u64},61.0,300.0,24.0,show)
+    line(mut v,mut s,r.bold,"site",if link {"kruz.me"} else {"ArchWiki"},82.0,285.0,22.0,tint(LIGHT,show),-0.012)
+    if link {box(mut v,"anchor",83.0,312.0,79.0,1.0,tint(LIGHT,show))}
+    s.layer_end(v)
+}
+
+/// The tray, tile coordinates and pointer are shared across the chapter boundary.
+priv fn save(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    let link=t>=4.0
+    let u=if link {t-4.0} else {t}
+    let begin=out(t,0.0,0.63)
+    backdrop(mut v,mut s,3u32,BLACK)
+    layer(mut s,v)
+    brand(mut v,mut s,r,48.0,41.0,15.0,PAPER)
+    s.layer_end(v)
+    save_copy(mut v,mut s,r,t)
+    shelf(mut v,mut s,begin,0.0,0.0,link)
+    bookmark_menu(mut v,mut s,r,u,link)
+    if u>=2.48 {
+        let f=ease(u,2.48,0.91)
+        let size=55.0+46.0*f
+        let tx=if link {840.5} else {730.5}
+        let x=mix(255.0,tx,f)
+        let y=mix(386.0,395.5,f)-94.0*std.f32.sin(f*3.14159)
+        layer(mut s,v)
+        loose_tile(mut v,mut s,if link {52u32} else {50u32},x,y,size,out(u,2.48,0.24),-7.0*(1.0-f))
+        s.layer_end(v)
+        if link {
+            layer(mut s,v)
+            cursor(mut v,mut s,x+18.0,y+5.0,u-2.48,1.0,1.32)
+            s.layer_end(v)
+        }
+    }
+}
