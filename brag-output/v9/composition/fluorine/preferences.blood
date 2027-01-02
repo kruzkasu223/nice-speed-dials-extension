@@ -1,0 +1,51 @@
+/// One four-second keyboard example to return to Dev docs.
+namespace bloodshot.fluorine
+
+priv fn keyboard(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,u:f32) {
+    backdrop(mut v,mut s,3u32,BLACK)
+    let on=out(u,0.0,0.55)
+    let opened=ease(u,2.7,0.56)
+    let a=ease(u,0.27,0.14)-ease(u,0.47,0.21)
+    let b=ease(u,2.54,0.14)-ease(u,2.76,0.21)
+    layer(mut s,v)
+    brand(mut v,mut s,r,45.0,38.0,15.0,PAPER)
+    line(mut v,mut s,r.mono,"guide","KEYBOARD SHORTCUTS",908.0,42.0,13.0,PAPER,0.08,1.0)
+    box(mut v,"rule",46.0,87.0,865.0,0.75,tint(PAPER,0.48))
+    line(mut v,mut s,r.book,"how","Find a folder.",43.0,133.0+15.0*(1.0-on),61.0,PAPER,-0.031)
+    line(mut v,mut s,r.italic,"what","Open it.",42.0,192.0,71.0,LIGHT,-0.023)
+    line(mut v,mut s,r.sans,"scope","Straight from the keyboard.",47.0,294.0,20.5,PAPER,-0.017)
+    line(mut v,mut s,r.mono,"focus","WITH THE NEW TAB IN FOCUS",46.0,469.0,12.0,PAPER,0.048)
+    key(mut v,mut s,r,"slash","/",47.0,366.0,48.0,45.0,21.0,a)
+    line(mut v,mut s,r.sans,"search","Search",109.0,377.0,18.5,PAPER,-0.013)
+    key(mut v,mut s,r,"enter","Enter",208.0,366.0,77.0,45.0,18.0,b)
+    line(mut v,mut s,r.sans,"open","Open",298.0,377.0,18.5,PAPER,-0.013)
+    s.layer_end(v)
+    let result=ease(u,0.22,0.54)
+    let it=if u<0.87 {0u32} else if u<0.98 {1u32} else if u<1.08 {2u32} else if u<1.33 {3u32} else if u<1.45 {4u32} else if u<1.58 {5u32} else if u<1.69 {6u32} else {7u32}
+    // Show the actual top result and its folder path. Keep partial rows outside the crop.
+    let focus=result*(1.0-opened)
+    let k=rect(406.0,123.0+67.0*focus,506.0,331.0-134.0*focus)
+    layer(mut s,v,659.0,288.5,0.976+0.024*on,0.0,13.0*(1.0-on),0.0,on)
+    box(mut v,"plate",k.x,k.y,k.w,k.h,PLUM,19.0)
+    if result<0.55 {crop(mut s,5u32,480.0,320.0,0.81-0.08*result,659.0,288.5,k,1.0-ease(result,0.0,0.55))}
+    if focus>0.34 {
+        let z=1.218
+        let a=ease(focus,0.34,0.66)
+        let x=659.0-212.0*z
+        let y=207.0+(1.0-a)*9.0
+        wipe(mut s,134u32+it,x,y,540.0*z,282.0*z,rect(421.0,207.0,476.0,73.0),a)
+    }
+    if opened>0.42 {crop(mut s,7u32,480.0,323.0,0.88+0.082*opened,659.0,288.5,k,ease(opened,0.42,0.58))}
+    shape(mut s,k,19.0)
+    s.layer_end(v)
+    if it>0u32 && focus>0.34 {
+        let a=ease(focus,0.34,0.66)
+        let z=1.218
+        let y=207.0+(1.0-a)*9.0
+        let b=rect(425.0,y+69.0,468.0,73.0)
+        layer(mut s,v)
+        wipe(mut s,134u32+it,659.0-212.0*z,y,540.0*z,282.0*z,b,a*out(u,0.87,0.19))
+        shape(mut s,b,9.0)
+        s.layer_end(v)
+    }
+}

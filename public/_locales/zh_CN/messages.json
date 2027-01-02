@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "新标签页"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "language": {
+    "message": "语言"
+  },
+  "browserLanguage": {
+    "message": "使用浏览器语言"
+  },
+  "languageError": {
+    "message": "无法更改语言，请重试。"
+  },
+  "openSettings": {
+    "message": "打开“设置”"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "about": {
+    "message": "关于"
+  },
+  "whatsNew": {
+    "message": "版本 $value$ 的更新内容",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "自动"
+  },
+  "presets": {
+    "message": "默认"
+  },
+  "bgColor": {
+    "message": "背景颜色"
+  },
+  "textColor": {
+    "message": "文字颜色"
+  },
+  "or": {
+    "message": "或"
+  },
+  "upload": {
+    "message": "上传图片"
+  },
+  "chooseImage": {
+    "message": "选择文件"
+  },
+  "replace": {
+    "message": "替换"
+  },
+  "reset": {
+    "message": "重置为默认设置"
+  },
+  "resetAll": {
+    "message": "重置设置"
+  },
+  "columns": {
+    "message": "列"
+  },
+  "none": {
+    "message": "无"
+  },
+  "shortcuts": {
+    "message": "快捷键"
+  },
+  "openItem": {
+    "message": "打开"
+  },
+  "home": {
+    "message": "主页"
+  },
+  "search": {
+    "message": "搜索书签"
+  },
+  "noResults": {
+    "message": "找不到任何结果"
+  },
+  "undo": {
+    "message": "撤销"
+  },
+  "retry": {
+    "message": "重试"
+  },
+  "folder": {
+    "message": "文件夹"
+  },
+  "untitled": {
+    "message": "无标题"
+  },
+  "empty": {
+    "message": "此文件夹中没有内容"
+  },
+  "duplicateWarning": {
+    "message": "快捷方式已存在"
+  },
+  "edit": {
+    "message": "修改"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "duplicate": {
+    "message": "复制"
+  },
+  "addDial": {
+    "message": "添加快捷方式"
+  },
+  "addFolder": {
+    "message": "添加文件夹"
+  },
+  "editDial": {
+    "message": "修改快捷方式"
+  },
+  "saveChanges": {
+    "message": "保存更改"
+  },
+  "discard": {
+    "message": "舍弃"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "webAddress": {
+    "message": "网址"
+  },
+  "dialName": {
+    "message": "别名"
+  },
+  "description": {
+    "message": "自定义新标签页，用文件夹整理网站快捷方式。支持浏览器的书签同步功能。"
+  },
+  "addPage": {
+    "message": "添加到 Speed Dials"
+  },
+  "addLink": {
+    "message": "将链接保存到 Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "显示或隐藏设置"
+  },
+  "settingsIntro": {
+    "message": "自定义新标签页的外观和使用方式。"
+  },
+  "aboutHint": {
+    "message": "写条评价，让更多人了解 Nice Speed Dials。哪怕只用一句话说说你为什么一直留着这款扩展，也能帮别人决定要不要试试。"
+  },
+  "review": {
+    "message": "撰写评价"
+  },
+  "support": {
+    "message": "支持开发"
+  },
+  "supportHint": {
+    "message": "如果你几乎每天都用 Nice Speed Dials，也愿意请我喝杯咖啡，谢谢你！有了你的支持，我就能抽出时间修复小问题，也能准备像这次这样的更新。"
+  },
+  "releaseNotes": {
+    "message": "版本说明"
+  },
+  "isHere": {
+    "message": "$value$ 已发布",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "了解新标签页的最新改进。"
+  },
+  "watch": {
+    "message": "在 YouTube 上观看"
+  },
+  "homeFolder": {
+    "message": "起始文件夹"
+  },
+  "sourceHint": {
+    "message": "新标签页会打开此文件夹，右键保存的链接也会存放在这里。所做的更改会直接反映在浏览器书签中。"
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials（默认）"
+  },
+  "chooseFolder": {
+    "message": "选择文件夹"
+  },
+  "restoreSource": {
+    "message": "使用默认文件夹"
+  },
+  "sourceError": {
+    "message": "无法选择此文件夹，请重试。"
+  },
+  "loadError": {
+    "message": "无法打开书签。请重试，或在设置中选择其他文件夹。"
+  },
+  "mainBg": {
+    "message": "页面背景"
+  },
+  "bgHint": {
+    "message": "上传图片后，图片将替代背景色。"
+  },
+  "dropImage": {
+    "message": "将图片拖到这里或选择文件。"
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "背景预览"
+  },
+  "imageActive": {
+    "message": "正在使用背景图片"
+  },
+  "customImage": {
+    "message": "自定义图片"
+  },
+  "imageHint": {
+    "message": "上传图片后，图片将替代背景色。"
+  },
+  "removeImage": {
+    "message": "移除背景图片"
+  },
+  "imageError": {
+    "message": "无法使用此图片"
+  },
+  "oneImage": {
+    "message": "一次只能选择一张图片。"
+  },
+  "imageFile": {
+    "message": "请选择图片文件。"
+  },
+  "tooLarge": {
+    "message": "请选择小于 1.5 MB 的图片。"
+  },
+  "tooSmall": {
+    "message": "文件为空，请另选文件。"
+  },
+  "badFile": {
+    "message": "无法读取图片，请另选图片。"
+  },
+  "fileExists": {
+    "message": "已选择此图片。"
+  },
+  "dim": {
+    "message": "调暗背景"
+  },
+  "blur": {
+    "message": "背景模糊程度"
+  },
+  "textHint": {
+    "message": "更改新标签页的文字颜色。"
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · 默认",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "从屏幕上取色"
+  },
+  "dark": {
+    "message": "深色模式"
+  },
+  "grid": {
+    "message": "网格"
+  },
+  "gridHint": {
+    "message": "设置列数，行数会自动调整。"
+  },
+  "layoutError": {
+    "message": "无法保存布局，请重试。"
+  },
+  "responsive": {
+    "message": "根据窗口宽度调整列数"
+  },
+  "responsiveHint": {
+    "message": "空间不足时会减少显示的列数。你设置的列数为上限。"
+  },
+  "foldersFirst": {
+    "message": "文件夹排在前面"
+  },
+  "foldersFirstHint": {
+    "message": "将文件夹排在链接前面，不会更改浏览器中的书签顺序。"
+  },
+  "size": {
+    "message": "快捷方式大小"
+  },
+  "sizeHint": {
+    "message": "调整每个快捷方式占用的空间。"
+  },
+  "radius": {
+    "message": "圆角半径"
+  },
+  "textSize": {
+    "message": "标题字号"
+  },
+  "textSizeHint": {
+    "message": "调整标题字号。拖到最小值即可隐藏标题。"
+  },
+  "showAdd": {
+    "message": "显示添加按钮"
+  },
+  "showSettings": {
+    "message": "显示设置按钮"
+  },
+  "settingsHint": {
+    "message": "你也可以在此页面上点击鼠标右键打开设置。"
+  },
+  "showSearch": {
+    "message": "显示快速搜索"
+  },
+  "remember": {
+    "message": "记住上次打开的文件夹"
+  },
+  "rememberHint": {
+    "message": "在新标签页中打开上次访问的文件夹。"
+  },
+  "openNew": {
+    "message": "在新标签页中打开链接"
+  },
+  "disableDrag": {
+    "message": "停用拖放"
+  },
+  "focusHint": {
+    "message": "焦点在页面内时可使用这些按键。按 Tab 键可离开地址栏。"
+  },
+  "navigate": {
+    "message": "在快捷方式之间移动"
+  },
+  "escapeHint": {
+    "message": "关闭搜索或返回上一级"
+  },
+  "aboutSetting": {
+    "message": "关于 · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "重置为默认设置 · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "添加项目"
+  },
+  "addLabel": {
+    "message": "添加快捷方式或文件夹"
+  },
+  "getStarted": {
+    "message": "请先添加快捷方式或文件夹。"
+  },
+  "folderPath": {
+    "message": "文件夹路径"
+  },
+  "openFolder": {
+    "message": "打开文件夹“$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "打开“$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "“$value$”的操作",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "全部在新标签页中打开"
+  },
+  "copyName": {
+    "message": "$value$（副本）",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "已删除“$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "无法恢复。请检查原文件夹并重试。"
+  },
+  "copyError": {
+    "message": "无法复制此项目。"
+  },
+  "moveError": {
+    "message": "无法移动此项目。"
+  },
+  "metadataError": {
+    "message": "书签已保存，但部分文件夹设置未能保存。"
+  },
+  "saveError": {
+    "message": "无法保存。请检查文件夹并重试。"
+  },
+  "deleteError": {
+    "message": "无法删除此项目，请重试。"
+  },
+  "addAnyway": {
+    "message": "仍要添加"
+  },
+  "editFolder": {
+    "message": "修改文件夹"
+  },
+  "deleteFolder": {
+    "message": "删除文件夹"
+  },
+  "deleteDial": {
+    "message": "删除快捷方式"
+  },
+  "addHint": {
+    "message": "选择要添加到此文件夹的内容。"
+  },
+  "deleteHint": {
+    "message": "此项目也会从浏览器书签中删除。"
+  },
+  "editFolderHint": {
+    "message": "更改文件夹名称或图标。"
+  },
+  "editDialHint": {
+    "message": "更改名称、网址或文件夹。"
+  },
+  "keepFolder": {
+    "message": "保留文件夹"
+  },
+  "keepDial": {
+    "message": "保留快捷方式"
+  },
+  "confirmFolder": {
+    "message": "要删除“$value$”及其所有内容吗？",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "要删除“$value$”吗？",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "项目类型"
+  },
+  "dial": {
+    "message": "快捷方式"
+  },
+  "folderName": {
+    "message": "文件夹名称"
+  },
+  "enterFolder": {
+    "message": "请输入文件夹名称。"
+  },
+  "enterDial": {
+    "message": "请输入快捷方式名称。"
+  },
+  "enterAddress": {
+    "message": "请输入网址。"
+  },
+  "invalidAddress": {
+    "message": "请输入有效网址，例如 https://example.com。"
+  },
+  "folderIcon": {
+    "message": "文件夹图标"
+  },
+  "available": {
+    "message": "可用图标：$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "搜索图标"
+  },
+  "noIcons": {
+    "message": "找不到与“$value$”匹配的图标。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "文件夹图标"
+  },
+  "more": {
+    "message": "再显示 $value$ 个",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "关闭设置"
+  },
+  "general": {
+    "message": "常规"
+  },
+  "appearance": {
+    "message": "外观"
+  },
+  "layout": {
+    "message": "布局"
+  },
+  "languageCode": {
+    "message": "zh-CN"
+  }
+}

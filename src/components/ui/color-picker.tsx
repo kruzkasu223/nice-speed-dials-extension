@@ -1,3 +1,4 @@
+import { t } from "~/utils/i18n"
 import {
   ColorPicker as ArkColorPicker,
   ark,
@@ -180,7 +181,7 @@ export const ColorPickerEyeDropperTrigger = (
       asChild={(triggerProps) => (
         <Button
           {...triggerProps()}
-          aria-label="Pick a color from the screen"
+          aria-label={t("eyedropper")}
           size={local.size ?? "icon-md"}
           variant={local.variant ?? "outline"}
         >

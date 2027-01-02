@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "Thẻ mới"
+  },
+  "settings": {
+    "message": "Cài đặt"
+  },
+  "language": {
+    "message": "Ngôn ngữ"
+  },
+  "browserLanguage": {
+    "message": "Ngôn ngữ trình duyệt"
+  },
+  "languageError": {
+    "message": "Không thể thay đổi ngôn ngữ. Hãy thử lại."
+  },
+  "openSettings": {
+    "message": "Mở phần cài đặt"
+  },
+  "close": {
+    "message": "Đóng"
+  },
+  "about": {
+    "message": "Giới thiệu"
+  },
+  "whatsNew": {
+    "message": "Có gì mới trong phiên bản $value$?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Tự động"
+  },
+  "presets": {
+    "message": "Mặc định"
+  },
+  "bgColor": {
+    "message": "Màu nền"
+  },
+  "textColor": {
+    "message": "Màu văn bản"
+  },
+  "or": {
+    "message": "HOẶC"
+  },
+  "upload": {
+    "message": "Tải ảnh lên"
+  },
+  "chooseImage": {
+    "message": "Chọn tệp"
+  },
+  "replace": {
+    "message": "Thay thế"
+  },
+  "reset": {
+    "message": "Đặt lại về mặc định"
+  },
+  "resetAll": {
+    "message": "Đặt lại chế độ cài đặt"
+  },
+  "columns": {
+    "message": "Cột"
+  },
+  "none": {
+    "message": "Không"
+  },
+  "shortcuts": {
+    "message": "Phím tắt"
+  },
+  "openItem": {
+    "message": "Mở"
+  },
+  "home": {
+    "message": "Trang chủ"
+  },
+  "search": {
+    "message": "Tìm dấu trang"
+  },
+  "noResults": {
+    "message": "Không tìm thấy kết quả nào"
+  },
+  "undo": {
+    "message": "Huỷ"
+  },
+  "retry": {
+    "message": "Thử lại"
+  },
+  "folder": {
+    "message": "Thư mục"
+  },
+  "untitled": {
+    "message": "Không tên"
+  },
+  "empty": {
+    "message": "Thư mục này trống"
+  },
+  "duplicateWarning": {
+    "message": "Lối tắt đã tồn tại"
+  },
+  "edit": {
+    "message": "Chỉnh sửa"
+  },
+  "delete": {
+    "message": "Xoá"
+  },
+  "duplicate": {
+    "message": "Nhân đôi"
+  },
+  "addDial": {
+    "message": "Thêm lối tắt"
+  },
+  "addFolder": {
+    "message": "Thêm thư mục"
+  },
+  "editDial": {
+    "message": "Chỉnh sửa lối tắt"
+  },
+  "saveChanges": {
+    "message": "Lưu thay đổi"
+  },
+  "discard": {
+    "message": "Huỷ"
+  },
+  "cancel": {
+    "message": "Huỷ"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Biệt hiệu"
+  },
+  "description": {
+    "message": "Tuỳ chỉnh trang thẻ mới, sắp xếp lối tắt theo thư mục và dùng tính năng đồng bộ hoá dấu trang của trình duyệt."
+  },
+  "addPage": {
+    "message": "Thêm vào Speed Dials"
+  },
+  "addLink": {
+    "message": "Lưu đường liên kết vào Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Hiện hoặc ẩn chế độ cài đặt"
+  },
+  "settingsIntro": {
+    "message": "Tuỳ chỉnh giao diện và cách hoạt động của thẻ mới."
+  },
+  "aboutHint": {
+    "message": "Hãy để lại đánh giá để nhiều người biết đến Nice Speed Dials hơn. Chỉ một dòng về lý do bạn vẫn dùng tiện ích này cũng có thể giúp người khác quyết định xem có nên dùng thử hay không."
+  },
+  "review": {
+    "message": "Viết bài đánh giá"
+  },
+  "support": {
+    "message": "Hỗ trợ phát triển"
+  },
+  "supportHint": {
+    "message": "Nếu bạn dùng Nice Speed Dials gần như mỗi ngày và muốn mời tôi một ly cà phê thì cảm ơn bạn nhé! Nhờ có bạn ủng hộ, tôi có thể dành thời gian sửa những lỗi nhỏ và chuẩn bị các bản cập nhật như lần này."
+  },
+  "releaseNotes": {
+    "message": "Ghi chú phát hành"
+  },
+  "isHere": {
+    "message": "Đã có $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Khám phá các điểm cải tiến trên trang thẻ mới."
+  },
+  "watch": {
+    "message": "Xem trên YouTube"
+  },
+  "homeFolder": {
+    "message": "Thư mục ban đầu"
+  },
+  "sourceHint": {
+    "message": "Đây là nơi mở thẻ mới và lưu đường liên kết khi nhấp chuột phải. Các thay đổi cũng áp dụng cho dấu trang của bạn."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (mặc định)"
+  },
+  "chooseFolder": {
+    "message": "Chọn thư mục"
+  },
+  "restoreSource": {
+    "message": "Dùng thư mục mặc định"
+  },
+  "sourceError": {
+    "message": "Không chọn được thư mục. Hãy thử lại."
+  },
+  "loadError": {
+    "message": "Không mở được dấu trang. Hãy thử lại hoặc chọn thư mục khác trong phần cài đặt."
+  },
+  "mainBg": {
+    "message": "Nền trang"
+  },
+  "bgHint": {
+    "message": "Hình ảnh sẽ thay thế màu nền."
+  },
+  "dropImage": {
+    "message": "Thả ảnh vào đây hoặc chọn tệp."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Xem trước hình nền"
+  },
+  "imageActive": {
+    "message": "Đang dùng hình nền"
+  },
+  "customImage": {
+    "message": "Ảnh tuỳ chỉnh"
+  },
+  "imageHint": {
+    "message": "Hình ảnh sẽ thay thế màu nền."
+  },
+  "removeImage": {
+    "message": "Xoá hình nền"
+  },
+  "imageError": {
+    "message": "Không dùng được ảnh này"
+  },
+  "oneImage": {
+    "message": "Chỉ chọn một ảnh."
+  },
+  "imageFile": {
+    "message": "Chọn một tệp hình ảnh."
+  },
+  "tooLarge": {
+    "message": "Chọn ảnh nhỏ hơn 1,5 MB."
+  },
+  "tooSmall": {
+    "message": "Tệp trống. Hãy chọn tệp khác."
+  },
+  "badFile": {
+    "message": "Không đọc được ảnh. Hãy chọn ảnh khác."
+  },
+  "fileExists": {
+    "message": "Ảnh này đã được chọn."
+  },
+  "dim": {
+    "message": "Làm tối nền"
+  },
+  "blur": {
+    "message": "Độ mờ nền"
+  },
+  "textHint": {
+    "message": "Thay đổi màu chữ trên thẻ mới."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Mặc định",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Chọn màu trên màn hình"
+  },
+  "dark": {
+    "message": "Chế độ tối"
+  },
+  "grid": {
+    "message": "Lưới"
+  },
+  "gridHint": {
+    "message": "Chọn số cột. Số hàng sẽ tự điều chỉnh."
+  },
+  "layoutError": {
+    "message": "Không lưu được bố cục. Hãy thử lại."
+  },
+  "responsive": {
+    "message": "Điều chỉnh số cột theo cửa sổ"
+  },
+  "responsiveHint": {
+    "message": "Khi không đủ chỗ, số cột hiển thị sẽ giảm. Số cột bạn chọn là mức tối đa."
+  },
+  "foldersFirst": {
+    "message": "Hiện thư mục trước"
+  },
+  "foldersFirstHint": {
+    "message": "Hiển thị thư mục trước các đường liên kết mà không thay đổi thứ tự dấu trang trong trình duyệt."
+  },
+  "size": {
+    "message": "Kích thước lối tắt"
+  },
+  "sizeHint": {
+    "message": "Điều chỉnh không gian cho mỗi lối tắt."
+  },
+  "radius": {
+    "message": "Độ bo góc"
+  },
+  "textSize": {
+    "message": "Cỡ chữ tiêu đề"
+  },
+  "textSizeHint": {
+    "message": "Chọn cỡ chữ hoặc kéo về mức thấp nhất để ẩn tiêu đề."
+  },
+  "showAdd": {
+    "message": "Hiện nút Thêm"
+  },
+  "showSettings": {
+    "message": "Hiện nút Cài đặt"
+  },
+  "settingsHint": {
+    "message": "Bạn cũng có thể mở phần cài đặt bằng cách nhấp chuột phải trên trang."
+  },
+  "showSearch": {
+    "message": "Hiện tìm kiếm nhanh"
+  },
+  "remember": {
+    "message": "Ghi nhớ thư mục mở gần nhất"
+  },
+  "rememberHint": {
+    "message": "Mở thẻ mới trong thư mục gần nhất."
+  },
+  "openNew": {
+    "message": "Mở đường liên kết trong thẻ mới"
+  },
+  "disableDrag": {
+    "message": "Tắt tính năng kéo và thả"
+  },
+  "focusHint": {
+    "message": "Dùng các phím này khi trang đang được chọn. Nhấn Tab để rời thanh địa chỉ."
+  },
+  "navigate": {
+    "message": "Di chuyển giữa các lối tắt"
+  },
+  "escapeHint": {
+    "message": "Đóng tìm kiếm hoặc lên một cấp"
+  },
+  "aboutSetting": {
+    "message": "Giới thiệu về · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Đặt lại về mặc định · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Thêm mục"
+  },
+  "addLabel": {
+    "message": "Thêm lối tắt hoặc thư mục"
+  },
+  "getStarted": {
+    "message": "Thêm lối tắt hoặc thư mục để bắt đầu."
+  },
+  "folderPath": {
+    "message": "Đường dẫn thư mục"
+  },
+  "openFolder": {
+    "message": "Mở thư mục “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Mở “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Thao tác với “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Mở tất cả trong các thẻ mới"
+  },
+  "copyName": {
+    "message": "$value$ (bản sao)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Đã xoá “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Kiểm tra thư mục gốc rồi thử khôi phục lại."
+  },
+  "copyError": {
+    "message": "Không sao chép được mục này."
+  },
+  "moveError": {
+    "message": "Không di chuyển được mục này."
+  },
+  "metadataError": {
+    "message": "Đã lưu dấu trang nhưng chưa lưu được một số chế độ cài đặt thư mục."
+  },
+  "saveError": {
+    "message": "Không lưu được. Kiểm tra thư mục rồi thử lại."
+  },
+  "deleteError": {
+    "message": "Không xoá được. Hãy thử lại."
+  },
+  "addAnyway": {
+    "message": "Vẫn thêm"
+  },
+  "editFolder": {
+    "message": "Chỉnh sửa thư mục"
+  },
+  "deleteFolder": {
+    "message": "Xoá thư mục"
+  },
+  "deleteDial": {
+    "message": "Xoá lối tắt"
+  },
+  "addHint": {
+    "message": "Chọn nội dung cần thêm vào thư mục."
+  },
+  "deleteHint": {
+    "message": "Mục này cũng sẽ bị xoá khỏi dấu trang của trình duyệt."
+  },
+  "editFolderHint": {
+    "message": "Đổi tên hoặc biểu tượng thư mục."
+  },
+  "editDialHint": {
+    "message": "Đổi tên, địa chỉ hoặc thư mục."
+  },
+  "keepFolder": {
+    "message": "Giữ thư mục"
+  },
+  "keepDial": {
+    "message": "Giữ lối tắt"
+  },
+  "confirmFolder": {
+    "message": "Xoá “$value$” và toàn bộ nội dung bên trong?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Xoá “$value$”?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Loại mục"
+  },
+  "dial": {
+    "message": "Lối tắt"
+  },
+  "folderName": {
+    "message": "Tên thư mục"
+  },
+  "enterFolder": {
+    "message": "Nhập tên thư mục."
+  },
+  "enterDial": {
+    "message": "Nhập tên lối tắt."
+  },
+  "enterAddress": {
+    "message": "Nhập địa chỉ web."
+  },
+  "invalidAddress": {
+    "message": "Nhập địa chỉ hợp lệ, ví dụ https://example.com."
+  },
+  "folderIcon": {
+    "message": "Biểu tượng thư mục"
+  },
+  "available": {
+    "message": "Có sẵn: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Tìm biểu tượng"
+  },
+  "noIcons": {
+    "message": "Không có biểu tượng cho “$value$”.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Biểu tượng thư mục"
+  },
+  "more": {
+    "message": "Hiện thêm $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Đóng phần cài đặt"
+  },
+  "general": {
+    "message": "Chung"
+  },
+  "appearance": {
+    "message": "Giao diện"
+  },
+  "layout": {
+    "message": "Bố cục"
+  },
+  "languageCode": {
+    "message": "vi"
+  }
+}

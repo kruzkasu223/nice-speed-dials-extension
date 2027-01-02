@@ -1,3 +1,6 @@
+import { t } from "~/utils/i18n"
+import { FieldHelperText } from "@ark-ui/solid"
+import { CircleAlertIcon } from "lucide-solid"
 import { createEffect, createSignal, lazy, Show, Suspense } from "solid-js"
 import { Button } from "~/components/ui/button"
 import { Dialog } from "~/components/ui/dialog"
@@ -11,6 +14,10 @@ import {
 import { Input } from "~/components/ui/input"
 import { Text } from "~/components/ui/text"
 import {
+  type ModalValidationErrors,
+  saving,
+  saveError,
+  duplicateUrl,
   closeModal,
   folderTree,
   getModalValidationErrors,
@@ -27,15 +34,14 @@ import {
   setIsModalOpen,
 } from "~/stores"
 import { FolderSelector } from "./FolderSelector"
+import { InlineError } from "./InlineError"
 const IconSelector = lazy(() => import("./IconSelector"))
 
 export const InputModal = () => {
   let titleInputRef: HTMLInputElement | undefined
   let urlInputRef: HTMLInputElement | undefined
   let cancelButtonRef: HTMLButtonElement | undefined
-  const [errors, setErrors] = createSignal<Record<string, string | undefined>>(
-    {}
-  )
+  const [errors, setErrors] = createSignal<ModalValidationErrors>({})
 
   createEffect(() => {
     if (isModalOpen()) setErrors({})
@@ -73,34 +79,32 @@ export const InputModal = () => {
     handleModalOnSubmit()
   }
 
+  const folder = () => modalItemKind() === "folder"
+  // Avoid blur validation moving the selected button before the click lands.
+  const keepFieldFocus = (event: MouseEvent) => {
+    if (event.button === 0) event.preventDefault()
+  }
   const modalTitle = () => {
-    if (modalType()?.type === "ADD") return "Add an item"
-
-    const item = modalItemKind() === "folder" ? "folder" : "speed dial"
-    return modalType()?.type === "DELETE" ? `Delete ${item}` : `Edit ${item}`
+    if (modalType()?.type === "ADD") return t("addItem")
+    if (modalType()?.type === "DELETE")
+      return folder() ? t("deleteFolder") : t("deleteDial")
+    return folder() ? t("editFolder") : t("editDial")
   }
-
   const modalDescription = () => {
-    if (modalType()?.type === "ADD") return "Choose what to add to this folder."
-    if (modalType()?.type === "DELETE") return "This cannot be undone."
-
-    return modalItemKind() === "folder"
-      ? "Change the folder name or icon."
-      : "Change the name, web address, or folder."
+    if (modalType()?.type === "ADD") return t("addHint")
+    if (modalType()?.type === "DELETE") return t("deleteHint")
+    return folder() ? t("editFolderHint") : t("editDialHint")
   }
-
   const submitLabel = () => {
-    const item = modalItemKind() === "folder" ? "folder" : "speed dial"
-    if (modalType()?.type === "ADD") return `Add ${item}`
-    if (modalType()?.type === "DELETE") return `Delete ${item}`
-    return "Save changes"
+    if (modalType()?.type === "DELETE") return modalTitle()
+    if (modalType()?.type === "EDIT") return t("saveChanges")
+    if (duplicateUrl()) return t("addAnyway")
+    return folder() ? t("addFolder") : t("addDial")
   }
-
   const cancelLabel = () => {
-    if (modalType()?.type === "DELETE") {
-      return modalItemKind() === "folder" ? "Keep folder" : "Keep speed dial"
-    }
-    return modalType()?.type === "EDIT" ? "Discard changes" : "Cancel"
+    if (modalType()?.type === "DELETE")
+      return folder() ? t("keepFolder") : t("keepDial")
+    return modalType()?.type === "EDIT" ? t("discard") : t("cancel")
   }
 
   return (
@@ -111,142 +115,170 @@ export const InputModal = () => {
         null
       }
       onOpenChange={(e) => {
-        setIsModalOpen(e.open)
+        if (!saving()) setIsModalOpen(e.open)
       }}
       onExitComplete={closeModal}
     >
-      <Dialog.Content>
+      <Dialog.Content class="[&_[data-slot=scroll-area-content]]:min-w-0!">
         <Dialog.Header title={modalTitle()} description={modalDescription()} />
 
         <form class="contents" noValidate onSubmit={handleSubmit}>
-          <Dialog.Body>
-            <div class="flex flex-col gap-4">
-              {modalType()?.type === "DELETE" ? (
-                <Text size="lg" class="self-start">
-                  {modalItemKind() === "folder"
-                    ? `Delete "${modalData()?.title}" and everything inside it?`
-                    : `Delete "${modalData()?.title}"?`}
-                </Text>
-              ) : (
-                <>
-                  <Show when={modalType()?.type === "ADD"}>
-                    <div class="flex w-full flex-col items-stretch gap-2">
-                      <div
-                        class="flex w-full items-center gap-2"
-                        role="group"
-                        aria-label="Item type"
-                      >
-                        <Button
-                          type="button"
-                          class="min-w-0 flex-1"
-                          aria-pressed={modalItemKind() === "bookmark"}
-                          variant={
-                            modalItemKind() === "bookmark"
-                              ? "default"
-                              : "outline"
-                          }
-                          onClick={() => {
-                            setModalItemKind("bookmark")
-                            setErrors({})
-                          }}
+          <Dialog.Body class={saveError() ? "pb-0" : undefined}>
+            <fieldset disabled={saving()} class="min-w-0">
+              <div class="flex flex-col gap-4">
+                {modalType()?.type === "DELETE" ? (
+                  <Text size="lg" class="wrap-anywhere">
+                    {t(
+                      folder() ? "confirmFolder" : "confirmDial",
+                      modalData()?.title ?? ""
+                    )}
+                  </Text>
+                ) : (
+                  <>
+                    <Show when={modalType()?.type === "ADD"}>
+                      <div class="flex w-full flex-col items-stretch gap-2">
+                        <div
+                          class="flex w-full items-center gap-2"
+                          role="group"
+                          aria-label={t("itemType")}
+                          onMouseDown={keepFieldFocus}
                         >
-                          Speed dial
-                        </Button>
-                        <Button
-                          type="button"
-                          class="min-w-0 flex-1"
-                          aria-pressed={modalItemKind() === "folder"}
-                          variant={
-                            modalItemKind() === "folder" ? "default" : "outline"
-                          }
-                          onClick={() => {
-                            setModalItemKind("folder")
-                            setErrors({})
-                          }}
-                        >
-                          Folder
-                        </Button>
+                          <Button
+                            type="button"
+                            class="min-w-0 flex-1"
+                            aria-pressed={modalItemKind() === "bookmark"}
+                            variant={
+                              modalItemKind() === "bookmark"
+                                ? "default"
+                                : "outline"
+                            }
+                            onClick={() => {
+                              setModalItemKind("bookmark")
+                              setErrors({})
+                            }}
+                          >
+                            {t("dial")}
+                          </Button>
+                          <Button
+                            type="button"
+                            class="min-w-0 flex-1"
+                            aria-pressed={modalItemKind() === "folder"}
+                            variant={
+                              modalItemKind() === "folder"
+                                ? "default"
+                                : "outline"
+                            }
+                            onClick={() => {
+                              setModalItemKind("folder")
+                              setErrors({})
+                            }}
+                          >
+                            {t("folder")}
+                          </Button>
+                        </div>
                       </div>
-                    </div>
-                  </Show>
+                    </Show>
 
-                  <FieldGroup>
-                    <Field required invalid={!!errors().title}>
-                      <FieldLabel>
-                        {modalItemKind() === "folder"
-                          ? "Folder name"
-                          : "Speed dial name"}
-                        <FieldRequiredIndicator />
-                      </FieldLabel>
-                      <Input
-                        ref={(element) => (titleInputRef = element)}
-                        name="title"
-                        inputMode="text"
-                        type="text"
-                        value={modalData()?.title || ""}
-                        onInput={handleInput}
-                        onBlur={() => validateField("title")}
-                      />
-                      <Show when={errors().title}>
-                        {(error) => <FieldError>{error()}</FieldError>}
-                      </Show>
-                    </Field>
-                    <Show when={modalItemKind() === "bookmark"}>
-                      <Field required invalid={!!errors().url}>
+                    <FieldGroup>
+                      <Field required invalid={!!errors().title}>
                         <FieldLabel>
-                          Web address
+                          {modalItemKind() === "folder"
+                            ? t("folderName")
+                            : t("dialName")}
                           <FieldRequiredIndicator />
                         </FieldLabel>
                         <Input
-                          ref={(element) => (urlInputRef = element)}
-                          name="url"
-                          inputMode="url"
-                          type="url"
-                          placeholder="https://example.com"
-                          value={modalData()?.url || ""}
+                          ref={(element) => (titleInputRef = element)}
+                          name="title"
+                          inputMode="text"
+                          type="text"
+                          value={modalData()?.title || ""}
                           onInput={handleInput}
-                          onBlur={() => validateField("url")}
+                          onBlur={() => validateField("title")}
                         />
-                        <Show when={errors().url}>
-                          {(error) => <FieldError>{error()}</FieldError>}
+                        <Show when={errors().title}>
+                          {(error) => <FieldError>{t(error())}</FieldError>}
                         </Show>
                       </Field>
-                    </Show>
-                    <Show
-                      when={
-                        modalItemKind() === "bookmark" && hasFolders()
-                          ? folderTree()
-                          : undefined
-                      }
-                    >
-                      {(root) => (
-                        <FolderSelector
-                          root={root()}
-                          value={modalData()?.parentId}
-                          onChange={setModalParentFolder}
-                        />
-                      )}
-                    </Show>
-                    <Show when={modalItemKind() === "folder"}>
-                      <Suspense>
-                        <IconSelector
-                          value={modalData()?.icon}
-                          onChange={setModalFolderIcon}
-                        />
-                      </Suspense>
-                    </Show>
-                  </FieldGroup>
-                </>
-              )}
-            </div>
+                      <Show when={modalItemKind() === "bookmark"}>
+                        <Field required invalid={!!errors().url}>
+                          <FieldLabel>
+                            {t("webAddress")}
+                            <FieldRequiredIndicator />
+                          </FieldLabel>
+                          <Input
+                            ref={(element) => (urlInputRef = element)}
+                            name="url"
+                            inputMode="url"
+                            dir="ltr"
+                            type="url"
+                            placeholder="https://example.com"
+                            value={modalData()?.url || ""}
+                            onInput={handleInput}
+                            onBlur={() => validateField("url")}
+                          />
+                          <Show when={errors().url}>
+                            {(error) => <FieldError>{t(error())}</FieldError>}
+                          </Show>
+                          <Show when={duplicateUrl()}>
+                            <FieldHelperText
+                              role="status"
+                              class="flex items-start gap-1.5 text-sm leading-5 text-warning-foreground"
+                            >
+                              <CircleAlertIcon
+                                class="mt-0.5 size-4 shrink-0"
+                                aria-hidden="true"
+                              />
+                              {t("duplicateWarning")}
+                            </FieldHelperText>
+                          </Show>
+                        </Field>
+                      </Show>
+                      <Show
+                        when={
+                          modalItemKind() === "bookmark" && hasFolders()
+                            ? folderTree()
+                            : undefined
+                        }
+                      >
+                        {(root) => (
+                          <FolderSelector
+                            root={root()}
+                            value={modalData()?.parentId}
+                            onChange={setModalParentFolder}
+                          />
+                        )}
+                      </Show>
+                      <Show when={modalItemKind() === "folder"}>
+                        <Suspense>
+                          <IconSelector
+                            value={modalData()?.icon}
+                            onChange={setModalFolderIcon}
+                          />
+                        </Suspense>
+                      </Show>
+                    </FieldGroup>
+                  </>
+                )}
+              </div>
+            </fieldset>
           </Dialog.Body>
 
+          <Show when={saveError()}>
+            {(error) => (
+              <InlineError class="max-h-[30svh] shrink-0 overflow-y-auto px-(--space) pt-3 pb-4">
+                {t(error())}
+              </InlineError>
+            )}
+          </Show>
           <Dialog.Footer>
             <Dialog.Close
               asChild={(closeProps) => (
                 <Button
                   {...closeProps()}
                   ref={(element) => (cancelButtonRef = element)}
+                  onMouseDown={keepFieldFocus}
+                  disabled={saving()}
                   variant="outline"
                 >
                   {cancelLabel()}
@@ -255,6 +287,7 @@ export const InputModal = () => {
             />
             <Button
               type="submit"
+              disabled={saving()}
               variant={
                 modalType()?.type === "DELETE" ? "destructive" : "default"
               }

@@ -1,0 +1,190 @@
+/// The active tab, six inactive tabs and plus button are slices of one 3x Chromium window.
+/// Keep the selected tab still as each background tab opens. The plus follows the last tab.
+namespace bloodshot.fluorine
+
+priv fn visible_portion(x:f32,y:f32,w:f32,h:f32) -> ui.Rect {
+    let left=if x<0.0 {0.0} else {x}
+    let top=if y<0.0 {0.0} else {y}
+    let right=if x+w>960.0 {960.0} else {x+w}
+    let bottom=if y+h>540.0 {540.0} else {y+h}
+    rect(left,top,right-left,bottom-top)
+}
+
+priv fn tab_rail(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,frame:ui.Rect,h:f32,t:f32) {
+    let z=h/126.0
+    let x=frame.x
+    let y=frame.y
+    let bg=BLACK
+    let clipped=visible_portion(x,y,frame.w,h)
+    if clipped.h<0.15 {return}
+    let seam=visible_portion(x,y+120.0*z,frame.w,6.0*z)
+    box(mut v,"strip",clipped.x,clipped.y,clipped.w,clipped.h,bg)
+    box(mut v,"seam",seam.x,seam.y,seam.w,seam.h,ui.Color.from_rgb(0x453139u32,1.0))
+    if t>=1.68 {
+        // At rest the strip is a single source image, including every close button.
+        img(mut s,143u32,x,y,frame.w,h)
+        return
+    }
+    wipe(mut s,143u32,x,y,4096.0*z,h,visible_portion(x,y,668.0*z,h),1.0)
+    let width=668.0
+    for i in 0..6u64 {
+        let q=ease(t,i.to_f32()*0.1875,0.352)
+        let src=if i==0 {668.0} else {1178.0+534.0*(i.to_f32()-1.0)}
+        let len=if i==0 {510.0} else {534.0}
+        let w=len*q
+        if q>0.001 {
+            let p=x+width*z
+            let alpha=ease(q,0.18,0.80)
+            wipe(mut s,143u32,p-src*z,y,4096.0*z,h,rect(p,y,w*z,h),alpha)
+        }
+        width=width+w
+    }
+    let plus=x+width*z
+    wipe(mut s,143u32,plus-3848.0*z,y,4096.0*z,h,visible_portion(plus,y,199.0*z,h),1.0)
+}
+
+/// D and E use this same window. The grid moves with the browser as Work opens.
+priv fn shelf(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,begin:f32,open:f32,aim:f32,link:bool) {
+    let panel=work_window(open)
+    let roll=2.4*(1.0-begin)
+    let z=0.976+0.024*begin
+    let up=9.0*(1.0-begin)
+    let rad=mix(22.0,15.0,open)
+    layer(mut s,v,676.0,270.0,z,up,0.0,roll)
+    shade(mut v,"grid",panel,rad,0.38)
+    s.layer_end(v)
+    let h=mix(37.0,27.43945,open)
+    layer(mut s,v,676.0,270.0,z,up,0.0,roll)
+    tab_rail(mut v,mut s,panel,h,-1.0)
+    shape(mut s,panel,rad)
+    s.layer_end(v)
+    let scale=1.0-0.28*open
+    let count=if link {11u64} else {10u64}
+    let alpha=1.0-ease(open,0.0,0.52)
+    layer(mut s,v,510.5,175.5,scale,-89.0*open,47.0*open,roll,alpha)
+    for i in 0..count {
+        let n=if i==9 {51u32} else if i==10 {50u32} else {i.to_u32()+41u32}
+        let x=460.0+110.0*(i%4).to_f32()
+        let y=125.0+110.0*(i/4).to_f32()
+        let a=if i==0 {aim} else {0.0}
+        loose_tile(mut v,mut s,n,x+50.5,y+50.5,101.0+6.0*a)
+        if a>0.0 {
+            s.layer_end(v)
+            layer(mut s,v,510.5,175.5,scale,-89.0*open,47.0*open,roll,alpha)
+            box(mut v,"glow",x-3.0*a,y-3.0*a,101.0+6.0*a,101.0+6.0*a,tint(LIGHT,0.14*a),13.0)
+            edge(mut v,"drop",x-3.0*a,y-3.0*a,101.0+6.0*a,101.0+6.0*a,tint(LIGHT,a),13.0,2.3)
+        }
+    }
+    s.layer_end(v)
+}
+
+priv fn organize(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    backdrop(mut v,mut s,3u32,BLACK)
+    let open=ease(t,3.07,0.94)
+    let hover=ease(t,1.74,0.35)-ease(t,2.38,0.43)
+
+    if open<1.0 {
+        let a=out(t,0.0,0.55)
+        let b=out(t,0.12,0.52)
+        let c=out(t,0.29,0.62)
+        let hide=ease(t,3.09,0.46)
+        layer(mut s,v,220.0,256.0,1.0,-36.0*hide,0.0,0.0,1.0-hide)
+        brand(mut v,mut s,r,48.0,41.0,15.0,PAPER)
+        line(mut v,mut s,r.book,"verb","Drag it",44.0,137.0+24.0*(1.0-a),73.0,tint(PAPER,a),-0.03)
+        line(mut v,mut s,r.italic,"where","into Work.",42.0,206.0+23.0*(1.0-b),82.0,tint(LIGHT,b),-0.027)
+        line(mut v,mut s,r.sans,"prompt","Move links and folders",48.0,345.0,21.0,tint(PAPER,c),-0.018)
+        line(mut v,mut s,r.sans,"prompt2","right on your new tab.",48.0,373.0,21.0,tint(PAPER,c),-0.018)
+        s.layer_end(v)
+        shelf(mut v,mut s,1.0,open,hover,true)
+        let path=ease(t,0.72,1.40)
+        let arc=std.f32.sin(path*3.14159265)
+        let lift=ease(t,0.49,0.39)
+        let release=ease(t,2.23,0.42)
+        let cx=840.5-330.0*path-8.0*arc
+        let cy=395.5-220.0*path-82.0*arc
+        let size=(101.0+7.0*std.f32.sin(lift*3.14159)-34.0*lift)*(1.0-0.81*release)
+        if release<1.0 {
+            layer(mut s,v)
+            loose_tile(mut v,mut s,52u32,cx+14.0*lift*(1.0-release),cy+13.0*lift*(1.0-release),size,1.0-release,-7.5*arc)
+            s.layer_end(v)
+        }
+        layer(mut s,v)
+        cursor(mut v,mut s,cx+18.0-18.0*path,cy+5.0-5.0*path,
+            if t<1.6 {t-0.49} else if t<2.82 {t-2.23} else {t-3.07},1.0-ease(t,3.13,0.34),1.32)
+        s.layer_end(v)
+    }
+    if open>0.28 { launch(mut v,mut s,r,t,open) }
+}
+
+priv fn work_window(open:f32) -> ui.Rect {
+    rect(438.0-404.0*open,61.0+31.0*open,475.0+417.0*open,418.0-2.0*open)
+}
+
+/// Work is a full-height capture. The camera tracks the menu without cropping the
+/// breadcrumb or chopping off the dial corners. Only the outer window masks the shot.
+priv fn launch(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32,open:f32) {
+    let dive=ease(t,4.43,1.08)
+    let away=ease(t,7.02,0.92)
+    let focus=dive*(1.0-away)
+    let appear=ease(open,0.28,0.72)
+    let rest=work_window(open)
+    let mid=rest.x+rest.w*0.5
+    let cam=1.0+1.68*focus
+    let width=rest.w*cam
+    let h=mix(37.0,27.439453,open)*cam
+    let size=rest.h*cam-h
+    let scale=size/600.0
+    let y=rest.y+(h+316.0*scale)/cam+74.75*focus
+    let base=y-316.0*scale
+    let frame=rect(mid-0.5*width,base-h,width,size+h)
+    let menu=t>=5.57 && t<7.02
+    let detail=ease(t,5.0,0.17)*(1.0-ease(t,7.20,0.18))
+    let close=if menu {if t>=6.47 {148u32} else {53u32}} else if t>5.20 && t<5.57 {144u32} else {147u32}
+    let title=if t>7.02 {"Six sites. One click."} else {"Open a whole folder."}
+    let show=ease(open,0.58,1.0-0.58)*(1.0-ease(focus,0.0,0.055))
+    if show>0.001 {
+        layer(mut s,v)
+        label(mut v,mut s,r.bold,"openTitle",title,480.0,23.0+14.0*(1.0-show),36.0,tint(PAPER,show),-0.042)
+        s.layer_end(v)
+    }
+    if open>=1.0 {
+        let clipped=visible_portion(frame.x,frame.y,width,frame.h)
+        let radius=15.0*(1.0-ease(focus,0.02,0.055))
+        layer(mut s,v)
+        shade(mut v,"grid",clipped,radius,0.38)
+        s.layer_end(v)
+        let rail=ease(base,0.0,40.0)
+        if rail>0.001 {
+            layer(mut s,v,mid,y,1.0,0.0,0.0,0.0,rail)
+            tab_rail(mut v,mut s,frame,h,t-7.92)
+            if radius>0.01 {shape(mut s,clipped,radius)}
+            s.layer_end(v)
+        }
+    }
+    layer(mut s,v,mid,y,1.0,0.0,0.0,0.0,appear)
+    let uw=960.0*scale
+    let dx=mid-uw*0.5
+    // Empty plum between the original toolbar and the grid extends to the wider viewport.
+    let cx=mid-183.0*scale
+    let cy=base+75.0*scale
+    let center=visible_portion(cx,cy,366.0*scale,520.0*scale)
+    // The 7× center capture shares exactly the same CSS coordinates as the wide shot.
+    if detail<1.0 {wipe(mut s,16u32,dx,base,uw,size,center,1.0)}
+    if detail>0.0 {wipe(mut s,close,cx,cy,366.0*scale,520.0*scale,center,detail)}
+    let left=frame.x
+    let right=frame.x+frame.w
+    wipe(mut s,16u32,left,base,uw,size,visible_portion(left,base,218.0*scale,72.0*scale),1.0)
+    wipe(mut s,16u32,right-uw,base,uw,size,visible_portion(right-182.0*scale,base,182.0*scale,72.0*scale),1.0)
+    s.layer_end(v)
+    if t<7.65 {
+        let flight=ease(t,4.0,1.35)
+        // Approach the command from above, then settle in the padding at its right.
+        let across=ease(t,5.76,0.77)
+        let down=ease(t,6.15,0.585)
+        let px=mid+scale*(mix(-54.0,-17.5,flight)+151.0*across)
+        let py=y+scale*(mix(143.0,-186.0,flight)+42.0*down-44.0*std.f32.sin(flight*3.141593)-6.0*std.f32.sin(across*3.141593))
+        layer(mut s,v)
+        cursor(mut v,mut s,px,py,if t<6.4 {t-5.57} else {t-7.02},appear*(1.0-ease(t,7.05,0.44)),1.32+0.14*focus-0.24*across)
+        s.layer_end(v)
+    }
+}

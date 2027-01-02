@@ -1,0 +1,252 @@
+/// Attributed review excerpts, paired browser views, and a closing lockup.
+namespace bloodshot.fluorine
+
+priv fn star(mut s:bloodshot.Stage,x:f32,y:f32,r:f32,c:ui.Color) {
+    let center=ui.canvas.Pt.new(x,y)
+    for i in 0..10u64 {
+        let t=0.6283185*i.to_f32()-1.5707963
+        let a:f32=if i%2==0 {r} else {r*0.47}
+        let b:f32=if i%2==0 {r*0.47} else {r}
+        s.fill_polygon([center,ui.canvas.Pt.new(x+a*std.f32.cos(t),y+a*std.f32.sin(t)),
+          ui.canvas.Pt.new(x+b*std.f32.cos(t+0.6283185),y+b*std.f32.sin(t+0.6283185))],c,1.0)
+    }
+}
+priv fn reviews(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    let first=t<4.0
+    let u=if first {t} else {t-4.0}
+    let c=if first {BLACK} else {PAPER}
+    let accent=if first {RASPBERRY} else {LIGHT}
+    backdrop(mut v,mut s,if first {2u32} else {3u32},if first {PAPER} else {BLACK})
+    let k=out(u,0.0,0.55)
+    let z=1.0+0.048*ease(u,0.0,4.0)
+    layer(mut s,v)
+    for j in 0..5u64 {
+        let p=over(u,j.to_f32()*0.07,0.45)
+        star(mut s,65.0+j.to_f32()*31.0,79.0,12.8*p,accent)
+    }
+    line(mut v,mut s,r.mono,"source","CHROME WEB STORE",903.0,71.0,14.0,c,0.055,1.0)
+    box(mut v,"rule",53.0,117.0,852.0,0.8,tint(c,0.36))
+    s.layer_end(v)
+    layer(mut s,v,53.0,269.0,z,0.0,26.0*(1.0-k),0.0,0.64+0.36*k)
+    if first {
+        line(mut v,mut s,r.book,"t1","“I just love how easy",48.0,153.0,81.0,c,-0.027)
+        line(mut v,mut s,r.italic,"t2","this makes bookmarks.”",48.0,242.0,83.0,accent,-0.029)
+    } else {
+        line(mut v,mut s,r.book,"t1","“Simple, fast and does exactly",48.0,159.0,69.0,c,-0.024)
+        line(mut v,mut s,r.italic,"t2","what a speed dial should.”",48.0,243.0,75.0,accent,-0.024)
+    }
+    s.layer_end(v)
+    layer(mut s,v)
+    let a=out(u,0.18,0.5)
+    line(mut v,mut s,r.bold,"by",if first {"Helen"} else {"Tanya"},54.0,421.0,28.0,tint(c,a),-0.025)
+    img(mut s,1u32,851.0,413.0,53.0,53.0)
+    s.layer_end(v)
+}
+/// J. A dial travels into its matching bookmark. The last change goes the other way.
+priv fn matched(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32,still:bool) {
+    let ids=[41u32,44u32,45u32,46u32,47u32,51u32]
+    let titles=["Work","SolidJS","WXT","Tailwind CSS","Vite","MDN Docs"]
+    let hosts=["Folder","solidjs.com","wxt.dev","tailwindcss.com","vite.dev","developer.mozilla.org"]
+    let pad=ui.Color.from_rgb(0xfffaf3u32,1.0)
+    let copper=ui.Color.from_rgb(0x39232bu32,1.0)
+    let gap=ui.Color.from_rgb(0xe8d4d0u32,1.0)
+    let u=if still {1.0} else {out(t,0.06,0.86)}
+    let right=if still {1.0} else {out(t,0.34,0.92)}
+    let x=46.0
+    let b=536.0
+    let y=171.0
+    let w=378.0
+    let h=270.0
+    let reorder=if still {0.0} else {ease(t,5.27,0.93)}
+    let lift=if still {0.0} else {ease(t,5.12,0.3)-ease(t,6.16,0.34)}
+    let reply=if still {0.0} else {ease(t,6.10,0.96)}
+    let picked=if still {0.0} else {ease(t,4.82,0.36)-ease(t,7.18,0.68)}
+    let leftShift=23.0*(1.0-u)
+    let rightShift=24.0*(1.0-right)
+    layer(mut s,v,0.0,0.0,1.0,0.0,leftShift,0.0,u)
+    box(mut v,"shadowA",x-2.0,y+5.0,w+4.0,h+2.0,tint(BLACK,0.046),22.0)
+    box(mut v,"shadowB",x-1.0,y+2.0,w+2.0,h+1.0,tint(BLACK,0.08),21.0)
+    box(mut v,"browser",x,y,w,h,PLUM,20.0)
+    s.layer_end(v)
+    layer(mut s,v,0.0,0.0,1.0,0.0,leftShift,0.0,u)
+    tab_rail(mut v,mut s,rect(x,y,w,h),32.0,-1.0)
+    shape(mut s,rect(x,y,w,h),20.0)
+    s.layer_end(v)
+    // On the return trip MDN travels over its neighbours. They each move one slot.
+    for i in 0..6u64 {
+        let n=i.to_f32()
+        let echo=if i==5 {picked*ease(t,5.98,0.41)} else {0.0}
+        let wave=if still {if i==0 {1.0} else {0.0}} else {ease(t,0.56+0.5*n,0.26)-ease(t,1.19+0.5*n,0.51)}
+        let trace=wave+echo
+        let land=if still {1.0} else {over(t,0.15+0.058*n,0.54)}
+        let fade=if still {1.0} else {out(t,0.15+0.058*n,0.46)}
+        let arc=std.f32.sin(reply*3.141593)
+        let lead=if i==5 {1.0} else {0.0}
+        let col=(i%3).to_f32()+(if i<3 {0.0} else if i==5 {-2.0*reply} else {reply})
+        let cx=x+80.0+109.0*col
+        let cy=y+92.0+109.0*(i/3).to_f32()-60.0*arc*lead
+        let size=98.0*(0.82+0.18*land)+4.0*trace+6.0*arc*lead
+        layer(mut s,v,cx,cy,1.0,0.0,leftShift,0.0,fade*u)
+        if i==5 {box(mut v,"liftShadow",cx-54.0,cy-45.0,108.0,106.0,tint(NIGHT,0.5*arc),15.0)}
+        loose_tile(mut v,mut s,ids[i],cx,cy,size)
+        s.layer_end(v)
+        layer(mut s,v,cx,cy,1.0,0.0,leftShift)
+        edge(mut v,"trace$i",cx-size*0.5-1.0,cy-size*0.5-1.0,size+2.0,size+2.0,tint(LIGHT,trace),12.6,2.15)
+        s.layer_end(v)
+    }
+    layer(mut s,v,0.0,0.0,1.0,0.0,rightShift,0.0,right)
+    box(mut v,"shadowC",b-2.0,y+5.0,w+4.0,h+2.0,tint(BLACK,0.046),22.0)
+    box(mut v,"shadowD",b-1.0,y+2.0,w+2.0,h+1.0,tint(BLACK,0.06),21.0)
+    box(mut v,"library",b,y,w,h,pad,20.0)
+    edge(mut v,"trim",b,y,w,h,tint(BLACK,0.15),20.0,0.8)
+    let bookmark=[ui.canvas.Pt.new(b+23.0,y+15.0),ui.canvas.Pt.new(b+34.5,y+15.0),ui.canvas.Pt.new(b+34.5,y+32.0),ui.canvas.Pt.new(b+28.75,y+28.0),ui.canvas.Pt.new(b+23.0,y+32.0)]
+    s.fill_polygon(bookmark,RASPBERRY,1.0)
+    line(mut v,mut s,r.bold,"group","Browser bookmarks",b+47.0,y+11.0,18.0,BLACK,-0.029)
+    box(mut v,"border",b+20.0,y+43.0,w-40.0,1.0,gap)
+    s.layer_end(v)
+    for i in 0..6u64 {
+        let n=i.to_f32()
+        let idx=if i==5 {5.0-2.0*reorder} else if i==4 {4.0+ease(reorder,0.04,0.51)} else if i==3 {3.0+ease(reorder,0.43,0.54)} else {n}
+        let iy=y+48.0+idx*35.4
+        let on=1.41+0.5*n
+        let active=if still {if i==0 {1.0} else {0.0}} else {out(t,on,0.24)-ease(t,on+0.27,0.45)}
+        let chosen=if i==5 {lift} else {0.0}
+        let row=if still {1.0} else {out(t,on,0.46)}
+        let drift=13.0*(1.0-row)+chosen*6.0
+        let alpha=if i==5 {active+picked} else {active}
+        layer(mut s,v,b+0.5*w,iy+17.0,1.0,0.0,rightShift,0.0,right*(1.0-row))
+        box(mut v,"slot$i",b+23.0,iy+11.0,12.0,12.0,tint(gap,0.71),4.0)
+        box(mut v,"page$i",b+53.0,iy+13.0,106.0-9.0*n,8.0,tint(gap,0.51),4.0)
+        s.layer_end(v)
+        layer(mut s,v,b+0.5*w,iy+17.0,1.0+0.023*chosen,drift,rightShift,0.0,row)
+        if i==5 {
+            box(mut v,"float",b+9.0,iy+3.8,w-18.0,36.0,tint(BLACK,0.16*chosen),8.0)
+            box(mut v,"back",b+10.0,iy+0.6,w-20.0,34.0,tint(pad,chosen),8.0)
+        }
+        box(mut v,"pick$i",b+10.0,iy+0.6,w-20.0,34.0,tint(ROSE,alpha*0.17),8.0)
+        if i==5 {edge(mut v,"selection",b+10.0,iy+0.6,w-20.0,34.0,tint(RASPBERRY,0.45*chosen),8.0,1.15)}
+        if i==0 {
+            box(mut v,"folderTab",b+22.0,iy+9.0,9.0,8.0,RASPBERRY,2.2)
+            box(mut v,"folder",b+22.0,iy+11.5,18.0,12.0,RASPBERRY,2.4)
+        } else {sticker(mut v,mut s,if i==5 {5u64} else {i-1},b+31.0,iy+17.0,18.0)}
+        line(mut v,mut s,r.bold,"item$i",titles[i],b+55.0,iy+6.6,16.5,BLACK,-0.022)
+        line(mut v,mut s,r.sans,"host$i",hosts[i],b+w-21.0,iy+8.5,14.1,copper,-0.008,1.0)
+        s.layer_end(v)
+    }
+    let appear=if still {1.0} else {out(t,0.53,0.55)}
+    let x0=480.0
+    let y0=306.0
+    let rotate=if still {0.0} else {180.0*ease(t,0.81,3.39)-180.0*ease(t,5.74,1.39)}
+    layer(mut s,v,x0,y0,1.0,0.0,0.0,rotate,appear)
+    box(mut v,"button",x0-26.0,y0-26.0,52.0,52.0,ui.Color.from_rgb(0xffd6dcu32,1.0),26.0)
+    edge(mut v,"round",x0-26.0,y0-26.0,52.0,52.0,tint(RASPBERRY,0.32),26.0)
+    for i in 0..2u64 {
+        let d=if i==0 {1.0} else {-1.0}
+        let py=y0-5.0*d
+        box(mut v,"shaft$i",x0-10.0,py-1.25,20.0,2.5,RASPBERRY,1.25)
+        s.fill_polygon([ui.canvas.Pt.new(x0+d*12.5,py),ui.canvas.Pt.new(x0+d*5.5,py-5.3),ui.canvas.Pt.new(x0+d*5.5,py+5.3)],RASPBERRY,1.0)
+    }
+    s.layer_end(v)
+    if still {return}
+    for i in 0..6u64 {
+        let depart=0.72+0.5*i.to_f32()
+        let distance=ramp(t,depart,0.78)
+        let p=distance*distance*(3.0-2.0*distance)
+        let visible=out(t,depart,0.13)*(1.0-ease(t,depart+0.65,0.17))
+        if visible>0.001 {
+            let sx=x+80.0+109.0*(i%3).to_f32()
+            let sy=y+92.0+109.0*(i/3).to_f32()
+            let a=std.f32.sin(3.141593*p)
+            let cx=mix(sx,b+31.0,p)
+            let cy=mix(sy,y+65.0+i.to_f32()*35.4,p)-a*(46.0+6.0*(i%3).to_f32())
+            let d=94.0-68.0*p*(0.48+0.52*p)
+            layer(mut s,v,cx,cy,1.0,0.0,0.0,-8.0*a,visible)
+            box(mut v,"flightShade$i",cx-d*0.5-2.0,cy-d*0.5+3.4,d+4.0,d+4.0,tint(BLACK,0.16*a),0.16*d)
+            loose_tile(mut v,mut s,ids[i],cx,cy,d)
+            s.layer_end(v)
+        }
+    }
+    if t>4.37 && t<6.95 {
+        let show=out(t,4.38,0.30)*(1.0-ease(t,6.38,0.44))
+        let on=ease(t,4.39,0.73)
+        let px=812.0-105.0*on+9.0*lift+13.0*std.f32.sin(3.14159*reorder)
+        let py=386.0+29.0*on-70.8*reorder
+        layer(mut s,v)
+        cursor(mut v,mut s,px,py,if t<5.8 {t-5.12} else {t-6.20},show,1.24)
+        s.layer_end(v)
+    }
+}
+priv fn map_links(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    backdrop(mut v,mut s,2u32,PAPER)
+    let a=out(t,0.0,0.67)
+    let left=width(r.book,"Real browser",68.0,-0.032)
+    let x=480.0-0.5*(left+13.0+width(r.italic,"bookmarks.",68.0,-0.028))
+    layer(mut s,v,480.0,70.0,1.0,0.0,15.0*(1.0-a),0.0,0.75+0.25*a)
+    line(mut v,mut s,r.book,"real","Real browser",x,22.0,68.0,BLACK,-0.032)
+    line(mut v,mut s,r.italic,"links","bookmarks.",x+left+13.0,22.0,68.0,RASPBERRY,-0.028)
+    label(mut v,mut s,r.sans,"where","Turn on browser bookmark sync to use your links across devices.",480.0,114.0,21.5,tint(BLACK,out(t,0.2,0.65)),-0.017)
+    s.layer_end(v)
+    matched(mut v,mut s,r,t,false)
+    layer(mut s,v)
+    let note=out(t,4.42,0.73)
+    label(mut v,mut s,r.sans,"custom","Your layout, folder icons and wallpaper stay on this device.",480.0,474.0+9.0*(1.0-note),18.0,tint(BLACK,note),-0.012)
+    s.layer_end(v)
+}
+
+/// Preserve the real corner radius even when a captured dial travels off its native backdrop.
+priv fn loose_tile(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,slot:u32,x:f32,y:f32,z:f32,a:f32=1.0,deg:f32=0.0) {
+    if a<=0.005 || z<1.0 {return}
+    let plate=slot+79u32
+    if deg==0.0 {img(mut s,plate,x-z*0.5,y-z*0.5,z,z,a)}
+    else {
+        layer(mut s,v,x,y,1.0,0.0,0.0,deg)
+        img(mut s,plate,x-z*0.5,y-z*0.5,z,z,a)
+        s.layer_end(v)
+    }
+}
+
+/// One store, one rating snapshot. Shared by the closing frame and the two listing sizes.
+priv fn proof(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,x:f32,y:f32,z:f32,a:f32) {
+    layer(mut s,v,0.0,0.0,z,x-300.0*z,y,0.0,a)
+    let soft=tint(LIGHT,0.45)
+    box(mut v,"l-rule",46.0,10.0,138.0,1.0,soft)
+    box(mut v,"r-rule",416.0,10.0,138.0,1.0,soft)
+    label(mut v,mut s,r.mono,"who","CHROME WEB STORE",300.0,1.0,14.0,LIGHT,0.105)
+    label(mut v,mut s,r.bold,"average","4.6",82.0,32.0,31.0,PAPER,-0.038)
+    star(mut s,126.0,51.5,15.4,LIGHT)
+    box(mut v,"midL",170.0,39.0,1.0,25.0,soft)
+    label(mut v,mut s,r.bold,"reviews","40 ratings",262.0,34.0,27.0,PAPER,-0.031)
+    box(mut v,"midR",355.0,39.0,1.0,25.0,soft)
+    label(mut v,mut s,r.bold,"fans","1,000+ users",464.0,34.0,27.0,PAPER,-0.031)
+    s.layer_end(v)
+}
+priv fn closing(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    backdrop(mut v,mut s,3u32,BLACK)
+    let pull=ease(t,0.08,2.04)
+    if t<2.0 {
+        for i in 0..12u64 {
+            let u=ease(t,0.55+i.to_f32()*0.043,0.93)
+            let angle=i.to_f32()*0.523599+t*0.24+u*0.46
+            let sx=480.0+362.0*std.f32.cos(angle)*(1.0-u)
+            let sy=246.0+176.0*std.f32.sin(angle)*(1.0-u)-155.0*pull
+            let size=82.0*(1.0-0.79*u)
+            loose_tile(mut v,mut s,i.to_u32()+41u32,sx,sy,size,1.0-ease(u,0.43,0.52),0.0)
+        }
+    }
+    let y=206.0-115.0*pull
+    let z=140.0-44.0*pull
+    layer(mut s,v,480.0,y,1.0,0.0,0.0,6.0*(1.0-pull))
+    img(mut s,1u32,480.0-z*0.5,y-z*0.5,z,z)
+    s.layer_end(v)
+    let a=out(t,1.45,0.66)
+    layer(mut s,v)
+    label(mut v,mut s,r.bold,"title","Nice Speed Dials",480.0,147.0+22.0*(1.0-a),68.0,tint(PAPER,a),-0.052)
+    label(mut v,mut s,r.sans,"trust","Free and open source. No ads. No account. No analytics.",480.0,237.0,21.0,tint(LIGHT,out(t,1.78,0.62)),-0.014)
+    s.layer_end(v)
+    let b=out(t,1.97,0.65)
+    if b>0.0 { proof(mut v,mut s,r,480.0,300.0+13.0*(1.0-b),1.0,b) }
+    let c=out(t,2.25,0.66)
+    layer(mut s,v)
+    label(mut v,mut s,r.bold,"stores","Get it for Chrome, Firefox and Edge.",480.0,434.0+15.0*(1.0-c),27.0,tint(W,c),-0.028)
+    s.layer_end(v)
+}

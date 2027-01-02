@@ -1,0 +1,30 @@
+/// Campaign art. Both sizes use the same title, rating line, quote authors and artwork as the film.
+namespace bloodshot.fluorine
+
+priv fn endcard(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,deep:bool) {
+    backdrop(mut v,mut s,3u32,BLACK)
+    let z=if deep {68.0} else {54.0}
+    let y=if deep {26.0} else {15.0}
+    layer(mut s,v)
+    img(mut s,1u32,320.0-z*0.5,y,z,z)
+    label(mut v,mut s,r.bold,"title","Nice Speed Dials",320.0,y+z+2.0,if deep {45.0} else {38.0},PAPER,-0.052)
+    if deep {label(mut v,mut s,r.sans,"tag","Your favorite sites on every new tab.",320.0,154.0,16.5,LIGHT,-0.016)}
+    s.layer_end(v)
+    proof(mut v,mut s,r,320.0,if deep {198.0} else {129.0},if deep {0.8} else {0.744},1.0)
+    let top=if deep {282.0} else {197.0}
+    layer(mut s,v)
+    box(mut v,"divider",319.5,top+3.0,0.8,if deep {80.0} else {76.0},tint(LIGHT,0.35))
+    label(mut v,mut s,r.book,"one","“I just love how easy",164.0,top-1.0,23.4,PAPER,-0.016)
+    label(mut v,mut s,r.italic,"two","this makes bookmarks.”",164.0,top+24.0,24.0,LIGHT,-0.015)
+    label(mut v,mut s,r.book,"three","“Simple, fast and does exactly",475.0,top+1.0,21.6,PAPER,-0.022)
+    label(mut v,mut s,r.italic,"four","what a speed dial should.”",475.0,top+25.0,22.8,LIGHT,-0.018)
+    let ty=top+65.0
+    for i in 0..2u64 {
+        let who=if i==0 {"Helen"} else {"Tanya"}
+        let center=if i==0 {164.0} else {475.0}
+        let start=center-0.5*(56.75+width(r.bold,who,13.0,-0.016))
+        for j in 0..5u64 {star(mut s,start+11.5*j.to_f32(),ty+7.6,5.25,LIGHT)}
+        line(mut v,mut s,r.bold,"by$i",who,start+62.0,ty,13.0,PAPER,-0.016)
+    }
+    s.layer_end(v)
+}

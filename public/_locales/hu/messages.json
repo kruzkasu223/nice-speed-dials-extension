@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "Új lap"
+  },
+  "settings": {
+    "message": "Beállítások"
+  },
+  "language": {
+    "message": "Nyelv"
+  },
+  "browserLanguage": {
+    "message": "A böngésző nyelve"
+  },
+  "languageError": {
+    "message": "Nem sikerült megváltoztatni a nyelvet. Próbáld újra."
+  },
+  "openSettings": {
+    "message": "Beállítások megnyitása"
+  },
+  "close": {
+    "message": "Elvetés"
+  },
+  "about": {
+    "message": "Névjegy"
+  },
+  "whatsNew": {
+    "message": "Újdonságok (v$value$)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Automatikus"
+  },
+  "presets": {
+    "message": "Alapértelmezett"
+  },
+  "bgColor": {
+    "message": "Háttérszín"
+  },
+  "textColor": {
+    "message": "Szöveg színe"
+  },
+  "or": {
+    "message": "VAGY"
+  },
+  "upload": {
+    "message": "Kép feltöltése"
+  },
+  "chooseImage": {
+    "message": "Fájl kiválasztása"
+  },
+  "replace": {
+    "message": "Csere"
+  },
+  "reset": {
+    "message": "Visszaállítás az alapértékre"
+  },
+  "resetAll": {
+    "message": "A beállítások visszaállítása"
+  },
+  "columns": {
+    "message": "Oszlopok"
+  },
+  "none": {
+    "message": "Nincs"
+  },
+  "shortcuts": {
+    "message": "Gyorsbillentyűk"
+  },
+  "openItem": {
+    "message": "Megnyitás"
+  },
+  "home": {
+    "message": "Kezdőlap"
+  },
+  "search": {
+    "message": "Könyvjelzők keresése"
+  },
+  "noResults": {
+    "message": "Nincs találat"
+  },
+  "undo": {
+    "message": "Visszavonás"
+  },
+  "retry": {
+    "message": "Újra"
+  },
+  "folder": {
+    "message": "Mappa"
+  },
+  "untitled": {
+    "message": "Névtelen"
+  },
+  "empty": {
+    "message": "Ez a mappa üres"
+  },
+  "duplicateWarning": {
+    "message": "Ez a parancsikon már létezik."
+  },
+  "edit": {
+    "message": "Szerkesztés"
+  },
+  "delete": {
+    "message": "Törlés"
+  },
+  "duplicate": {
+    "message": "Másodpéldány"
+  },
+  "addDial": {
+    "message": "Parancsikon hozzáadása"
+  },
+  "addFolder": {
+    "message": "Mappa hozzáadása"
+  },
+  "editDial": {
+    "message": "Parancsikon szerkesztése"
+  },
+  "saveChanges": {
+    "message": "Módosítások mentése"
+  },
+  "discard": {
+    "message": "Elvetés"
+  },
+  "cancel": {
+    "message": "Mégse"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Egyedi név"
+  },
+  "description": {
+    "message": "Testreszabható új lap parancsikonokkal és mappákkal. Támogatja a böngésző könyvjelzőinek szinkronizálását."
+  },
+  "addPage": {
+    "message": "Hozzáadás a Speed Dialshoz"
+  },
+  "addLink": {
+    "message": "Link mentése a Speed Dialsba"
+  },
+  "toggleSettings": {
+    "message": "Beállítások megjelenítése vagy elrejtése"
+  },
+  "settingsIntro": {
+    "message": "Az új lap megjelenésének és működésének beállítása."
+  },
+  "aboutHint": {
+    "message": "Írj véleményt, hogy minél többen megismerjék a Nice Speed Dials bővítményt! Elég egy mondat arról, hogy miért használod továbbra is. Ezzel másoknak is segítesz eldönteni, hogy kipróbálják-e."
+  },
+  "review": {
+    "message": "Vélemény írása"
+  },
+  "support": {
+    "message": "A fejlesztés támogatása"
+  },
+  "supportHint": {
+    "message": "Ha szinte mindennap használod a Nice Speed Dials bővítményt, és szívesen meghívnál egy kávéra, köszönöm! A támogatásoddal az apró javításokra és az ehhez hasonló frissítésekre is tudok időt szánni."
+  },
+  "releaseNotes": {
+    "message": "Kiadási megjegyzések"
+  },
+  "isHere": {
+    "message": "Megjelent a(z) $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Az új lap legújabb fejlesztései."
+  },
+  "watch": {
+    "message": "Megtekintés a YouTube-on"
+  },
+  "homeFolder": {
+    "message": "Kezdőmappa"
+  },
+  "sourceHint": {
+    "message": "Az új lapok itt nyílnak meg, és ide kerülnek a jobb kattintással mentett linkek. A módosítások a könyvjelzőkre is érvényesek."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (alapértelmezett)"
+  },
+  "chooseFolder": {
+    "message": "Mappa kiválasztása"
+  },
+  "restoreSource": {
+    "message": "Alapértelmezett mappa használata"
+  },
+  "sourceError": {
+    "message": "Nem sikerült kiválasztani a mappát. Próbáld újra."
+  },
+  "loadError": {
+    "message": "A könyvjelzők nem nyithatók meg. Próbáld újra, vagy válassz másik mappát a beállításokban."
+  },
+  "mainBg": {
+    "message": "Háttér"
+  },
+  "bgHint": {
+    "message": "A kép felülírja a háttérszínt."
+  },
+  "dropImage": {
+    "message": "Húzz ide egy képet, vagy válassz egy fájlt."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "A háttér előnézete"
+  },
+  "imageActive": {
+    "message": "Háttérkép használatban"
+  },
+  "customImage": {
+    "message": "Saját kép"
+  },
+  "imageHint": {
+    "message": "A kép felülírja a háttérszínt."
+  },
+  "removeImage": {
+    "message": "Háttérkép eltávolítása"
+  },
+  "imageError": {
+    "message": "A kép nem használható"
+  },
+  "oneImage": {
+    "message": "Egyszerre egy képet válassz."
+  },
+  "imageFile": {
+    "message": "Válassz képfájlt."
+  },
+  "tooLarge": {
+    "message": "Válassz 1,5 MB-nál kisebb képet."
+  },
+  "tooSmall": {
+    "message": "Üres fájl. Válassz másikat."
+  },
+  "badFile": {
+    "message": "A kép nem olvasható. Válassz másikat."
+  },
+  "fileExists": {
+    "message": "Ezt a képet már kiválasztottad."
+  },
+  "dim": {
+    "message": "Háttér sötétítése"
+  },
+  "blur": {
+    "message": "Háttér elmosása"
+  },
+  "textHint": {
+    "message": "Az új lap szövegszínét módosítja."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Alapértelmezett",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Szín kiválasztása a képernyőről"
+  },
+  "dark": {
+    "message": "Sötét mód"
+  },
+  "grid": {
+    "message": "Rács"
+  },
+  "gridHint": {
+    "message": "Add meg az oszlopok számát. A sorok száma automatikusan változik."
+  },
+  "layoutError": {
+    "message": "Nem sikerült menteni az elrendezést. Próbáld újra."
+  },
+  "responsive": {
+    "message": "Oszlopok igazítása az ablakhoz"
+  },
+  "responsiveHint": {
+    "message": "Ha kevés a hely, kevesebb oszlop jelenik meg. A beállított oszlopszám a felső határ."
+  },
+  "foldersFirst": {
+    "message": "Mappák előre"
+  },
+  "foldersFirstHint": {
+    "message": "A mappák a linkek előtt jelennek meg. A könyvjelzők sorrendje a böngészőben nem változik."
+  },
+  "size": {
+    "message": "Parancsikonok mérete"
+  },
+  "sizeHint": {
+    "message": "Állítsd be az egyes ikonok helyigényét."
+  },
+  "radius": {
+    "message": "Sarkok lekerekítése"
+  },
+  "textSize": {
+    "message": "Címek betűmérete"
+  },
+  "textSizeHint": {
+    "message": "A legkisebb állás elrejti a címeket."
+  },
+  "showAdd": {
+    "message": "Hozzáadás gomb megjelenítése"
+  },
+  "showSettings": {
+    "message": "Beállítások gomb megjelenítése"
+  },
+  "settingsHint": {
+    "message": "A beállításokat jobb kattintással is megnyithatod ezen az oldalon."
+  },
+  "showSearch": {
+    "message": "Gyorskeresés megjelenítése"
+  },
+  "remember": {
+    "message": "Legutóbbi mappa megjegyzése"
+  },
+  "rememberHint": {
+    "message": "Új lapok megnyitása a legutóbbi mappában."
+  },
+  "openNew": {
+    "message": "Linkek megnyitása új lapon"
+  },
+  "disableDrag": {
+    "message": "Húzás letiltása"
+  },
+  "focusHint": {
+    "message": "A billentyűk az aktív oldalon működnek. A címsávból a Tab billentyűvel léphetsz ki."
+  },
+  "navigate": {
+    "message": "Mozgás a parancsikonok között"
+  },
+  "escapeHint": {
+    "message": "Keresés bezárása vagy ugrás egy szinttel feljebb"
+  },
+  "aboutSetting": {
+    "message": "Névjegy · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Visszaállítás az alapértékre · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Elem hozzáadása"
+  },
+  "addLabel": {
+    "message": "Parancsikon vagy mappa hozzáadása"
+  },
+  "getStarted": {
+    "message": "Kezdéshez adj hozzá egy parancsikont vagy mappát."
+  },
+  "folderPath": {
+    "message": "Mappa elérési útja"
+  },
+  "openFolder": {
+    "message": "„$value$” mappa megnyitása",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "„$value$” megnyitása",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Műveletek: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Összes megnyitása új lapokon"
+  },
+  "copyName": {
+    "message": "$value$ (másolat)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Törölve: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Ellenőrizd az eredeti mappát, és próbáld újra a visszaállítást."
+  },
+  "copyError": {
+    "message": "Az elem másolása sikertelen."
+  },
+  "moveError": {
+    "message": "Az elem áthelyezése sikertelen."
+  },
+  "metadataError": {
+    "message": "Könyvjelzők mentve, néhány mappabeállítás mentése sikertelen."
+  },
+  "saveError": {
+    "message": "Nem sikerült menteni. Ellenőrizd a mappát és próbáld újra."
+  },
+  "deleteError": {
+    "message": "Nem sikerült törölni. Próbáld újra."
+  },
+  "addAnyway": {
+    "message": "Hozzáadás mégis"
+  },
+  "editFolder": {
+    "message": "Mappa szerkesztése"
+  },
+  "deleteFolder": {
+    "message": "Mappa törlése"
+  },
+  "deleteDial": {
+    "message": "Parancsikon törlése"
+  },
+  "addHint": {
+    "message": "Mit szeretnél a mappához adni?"
+  },
+  "deleteHint": {
+    "message": "Az elem a böngésző könyvjelzői közül is törlődik."
+  },
+  "editFolderHint": {
+    "message": "Módosítsd a mappa nevét vagy ikonját."
+  },
+  "editDialHint": {
+    "message": "Módosítsd a nevet, a webcímet vagy a mappát."
+  },
+  "keepFolder": {
+    "message": "Mappa megtartása"
+  },
+  "keepDial": {
+    "message": "Parancsikon megtartása"
+  },
+  "confirmFolder": {
+    "message": "Törlöd a(z) „$value$” mappát a tartalmával együtt?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Törlöd a következőt: „$value$”?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Elem típusa"
+  },
+  "dial": {
+    "message": "Parancsikon"
+  },
+  "folderName": {
+    "message": "Mappa neve"
+  },
+  "enterFolder": {
+    "message": "Adj meg egy mappanevet."
+  },
+  "enterDial": {
+    "message": "Adj nevet a parancsikonnak."
+  },
+  "enterAddress": {
+    "message": "Adj meg egy webcímet."
+  },
+  "invalidAddress": {
+    "message": "Adj meg érvényes webcímet, például https://example.com."
+  },
+  "folderIcon": {
+    "message": "Mappaikon"
+  },
+  "available": {
+    "message": "Elérhető: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Ikonok keresése"
+  },
+  "noIcons": {
+    "message": "Nincs ilyen ikon: „$value$”.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Mappaikonok"
+  },
+  "more": {
+    "message": "További $value$ megjelenítése",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Beállítások bezárása"
+  },
+  "general": {
+    "message": "Általános"
+  },
+  "appearance": {
+    "message": "Megjelenés"
+  },
+  "layout": {
+    "message": "Elrendezés"
+  },
+  "languageCode": {
+    "message": "hu"
+  }
+}

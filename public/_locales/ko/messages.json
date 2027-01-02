@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "새 탭"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "language": {
+    "message": "언어"
+  },
+  "browserLanguage": {
+    "message": "브라우저 언어 사용"
+  },
+  "languageError": {
+    "message": "언어를 변경하지 못했습니다. 다시 시도해 주세요."
+  },
+  "openSettings": {
+    "message": "설정 열기"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "about": {
+    "message": "정보"
+  },
+  "whatsNew": {
+    "message": "버전 $value$의 새로운 기능",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "자동"
+  },
+  "presets": {
+    "message": "기본"
+  },
+  "bgColor": {
+    "message": "배경 색상"
+  },
+  "textColor": {
+    "message": "텍스트 색상"
+  },
+  "or": {
+    "message": "또는"
+  },
+  "upload": {
+    "message": "이미지 업로드"
+  },
+  "chooseImage": {
+    "message": "파일 선택"
+  },
+  "replace": {
+    "message": "바꾸기"
+  },
+  "reset": {
+    "message": "기본 설정으로 돌아가기"
+  },
+  "resetAll": {
+    "message": "설정 초기화"
+  },
+  "columns": {
+    "message": "열"
+  },
+  "none": {
+    "message": "없음"
+  },
+  "shortcuts": {
+    "message": "단축키"
+  },
+  "openItem": {
+    "message": "열기"
+  },
+  "home": {
+    "message": "홈페이지"
+  },
+  "search": {
+    "message": "북마크 검색"
+  },
+  "noResults": {
+    "message": "검색 결과 없음"
+  },
+  "undo": {
+    "message": "실행취소"
+  },
+  "retry": {
+    "message": "다시 시도하세요."
+  },
+  "folder": {
+    "message": "폴더"
+  },
+  "untitled": {
+    "message": "제목 없음"
+  },
+  "empty": {
+    "message": "폴더가 비어 있습니다."
+  },
+  "duplicateWarning": {
+    "message": "바로가기가 이미 존재합니다."
+  },
+  "edit": {
+    "message": "수정"
+  },
+  "delete": {
+    "message": "삭제"
+  },
+  "duplicate": {
+    "message": "새 탭에서 보기"
+  },
+  "addDial": {
+    "message": "바로가기 추가"
+  },
+  "addFolder": {
+    "message": "폴더 추가"
+  },
+  "editDial": {
+    "message": "바로가기 수정"
+  },
+  "saveChanges": {
+    "message": "변경사항 저장"
+  },
+  "discard": {
+    "message": "삭제"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "닉네임"
+  },
+  "description": {
+    "message": "새 탭을 원하는 대로 꾸미고 바로가기를 폴더별로 정리하세요. 브라우저의 북마크 동기화 기능도 지원합니다."
+  },
+  "addPage": {
+    "message": "Speed Dials에 추가"
+  },
+  "addLink": {
+    "message": "링크를 Speed Dials에 저장"
+  },
+  "toggleSettings": {
+    "message": "설정 표시 또는 숨기기"
+  },
+  "settingsIntro": {
+    "message": "새 탭의 모양과 동작을 설정하세요."
+  },
+  "aboutHint": {
+    "message": "리뷰를 남겨 더 많은 분께 Nice Speed Dials를 알려 주세요. 계속 쓰시는 이유를 한 줄만 적어 주셔도 써 볼지 고민하는 분들께 도움이 됩니다."
+  },
+  "review": {
+    "message": "리뷰 작성"
+  },
+  "support": {
+    "message": "개발 후원하기"
+  },
+  "supportHint": {
+    "message": "Nice Speed Dials를 거의 매일 쓰시면서 커피 한 잔 사 주고 싶다는 생각이 드셨다면, 감사합니다. 덕분에 작은 오류를 고치고 이번과 같은 업데이트를 준비할 시간을 낼 수 있어요."
+  },
+  "releaseNotes": {
+    "message": "출시 노트"
+  },
+  "isHere": {
+    "message": "$value$ 출시",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "새 탭 페이지의 달라진 점을 확인하세요."
+  },
+  "watch": {
+    "message": "YouTube에서 보기"
+  },
+  "homeFolder": {
+    "message": "시작 폴더"
+  },
+  "sourceHint": {
+    "message": "새 탭에서 열리고 마우스 오른쪽 버튼으로 저장한 링크가 추가되는 폴더입니다. 변경사항은 브라우저 북마크에도 적용됩니다."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials(기본값)"
+  },
+  "chooseFolder": {
+    "message": "폴더 선택"
+  },
+  "restoreSource": {
+    "message": "기본 폴더 사용"
+  },
+  "sourceError": {
+    "message": "폴더를 선택할 수 없습니다. 다시 시도하세요."
+  },
+  "loadError": {
+    "message": "북마크를 열 수 없습니다. 다시 시도하거나 설정에서 다른 폴더를 선택하세요."
+  },
+  "mainBg": {
+    "message": "배경"
+  },
+  "bgHint": {
+    "message": "이미지를 선택하면 배경색 대신 표시됩니다."
+  },
+  "dropImage": {
+    "message": "이미지를 여기에 놓거나 파일을 선택하세요."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "배경 미리보기"
+  },
+  "imageActive": {
+    "message": "배경 이미지 사용 중"
+  },
+  "customImage": {
+    "message": "맞춤 이미지"
+  },
+  "imageHint": {
+    "message": "이미지를 선택하면 배경색 대신 표시됩니다."
+  },
+  "removeImage": {
+    "message": "배경 이미지 삭제"
+  },
+  "imageError": {
+    "message": "이 이미지를 사용할 수 없습니다"
+  },
+  "oneImage": {
+    "message": "이미지는 한 번에 하나만 선택하세요."
+  },
+  "imageFile": {
+    "message": "이미지 파일을 선택하세요."
+  },
+  "tooLarge": {
+    "message": "1.5MB 미만의 이미지를 선택하세요."
+  },
+  "tooSmall": {
+    "message": "빈 파일입니다. 다른 파일을 선택하세요."
+  },
+  "badFile": {
+    "message": "이미지를 읽을 수 없습니다. 다른 이미지를 선택하세요."
+  },
+  "fileExists": {
+    "message": "이미 선택한 이미지입니다."
+  },
+  "dim": {
+    "message": "배경 어둡게"
+  },
+  "blur": {
+    "message": "배경 흐림"
+  },
+  "textHint": {
+    "message": "새 탭의 텍스트 색상을 변경합니다."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · 기본",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "화면에서 색상 선택"
+  },
+  "dark": {
+    "message": "어두운 모드"
+  },
+  "grid": {
+    "message": "그리드"
+  },
+  "gridHint": {
+    "message": "열 수를 설정하세요. 행 수는 자동으로 조정됩니다."
+  },
+  "layoutError": {
+    "message": "레이아웃을 저장할 수 없습니다. 다시 시도하세요."
+  },
+  "responsive": {
+    "message": "창 너비에 맞게 열 조정"
+  },
+  "responsiveHint": {
+    "message": "공간이 부족하면 표시되는 열 수가 줄어듭니다. 설정한 열 수가 최댓값입니다."
+  },
+  "foldersFirst": {
+    "message": "폴더 먼저 표시"
+  },
+  "foldersFirstHint": {
+    "message": "링크보다 폴더를 먼저 표시합니다. 브라우저의 북마크 순서는 바뀌지 않습니다."
+  },
+  "size": {
+    "message": "바로가기 크기"
+  },
+  "sizeHint": {
+    "message": "각 바로가기가 차지하는 공간을 조정합니다."
+  },
+  "radius": {
+    "message": "모서리 둥글기"
+  },
+  "textSize": {
+    "message": "제목 글자 크기"
+  },
+  "textSizeHint": {
+    "message": "가장 작은 값으로 설정하면 제목이 숨겨집니다."
+  },
+  "showAdd": {
+    "message": "추가 버튼 표시"
+  },
+  "showSettings": {
+    "message": "설정 버튼 표시"
+  },
+  "settingsHint": {
+    "message": "페이지에서 마우스 오른쪽 버튼을 클릭해도 설정을 열 수 있습니다."
+  },
+  "showSearch": {
+    "message": "빠른 검색 표시"
+  },
+  "remember": {
+    "message": "마지막으로 연 폴더 기억"
+  },
+  "rememberHint": {
+    "message": "새 탭에서 마지막으로 방문한 폴더를 엽니다."
+  },
+  "openNew": {
+    "message": "새 탭에서 링크 열기"
+  },
+  "disableDrag": {
+    "message": "드래그 앤 드롭 사용 중지"
+  },
+  "focusHint": {
+    "message": "페이지에 포커스가 있을 때 사용하세요. Tab 키를 누르면 주소 표시줄에서 벗어납니다."
+  },
+  "navigate": {
+    "message": "바로가기 간 이동"
+  },
+  "escapeHint": {
+    "message": "검색 닫기 또는 상위 폴더로 이동"
+  },
+  "aboutSetting": {
+    "message": "정보 · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "기본 설정으로 돌아가기 · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "항목 추가"
+  },
+  "addLabel": {
+    "message": "바로가기 또는 폴더 추가"
+  },
+  "getStarted": {
+    "message": "바로가기나 폴더를 추가하여 시작하세요."
+  },
+  "folderPath": {
+    "message": "폴더 경로"
+  },
+  "openFolder": {
+    "message": "‘$value$’ 폴더 열기",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "‘$value$’ 열기",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "‘$value$’ 작업",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "모두 새 탭에서 열기"
+  },
+  "copyName": {
+    "message": "$value$ (사본)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "‘$value$’ 삭제됨",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "원래 폴더를 확인하고 다시 복원해 보세요."
+  },
+  "copyError": {
+    "message": "항목을 복제할 수 없습니다."
+  },
+  "moveError": {
+    "message": "항목을 이동할 수 없습니다."
+  },
+  "metadataError": {
+    "message": "북마크는 저장했지만 일부 폴더 설정을 저장할 수 없습니다."
+  },
+  "saveError": {
+    "message": "저장할 수 없습니다. 폴더를 확인하고 다시 시도하세요."
+  },
+  "deleteError": {
+    "message": "삭제할 수 없습니다. 다시 시도하세요."
+  },
+  "addAnyway": {
+    "message": "그래도 추가"
+  },
+  "editFolder": {
+    "message": "폴더 수정"
+  },
+  "deleteFolder": {
+    "message": "폴더 삭제"
+  },
+  "deleteDial": {
+    "message": "바로가기 삭제"
+  },
+  "addHint": {
+    "message": "폴더에 추가할 항목을 선택하세요."
+  },
+  "deleteHint": {
+    "message": "브라우저 북마크에서도 삭제됩니다."
+  },
+  "editFolderHint": {
+    "message": "폴더 이름이나 아이콘을 변경하세요."
+  },
+  "editDialHint": {
+    "message": "이름, 주소 또는 폴더를 변경하세요."
+  },
+  "keepFolder": {
+    "message": "폴더 유지"
+  },
+  "keepDial": {
+    "message": "바로가기 유지"
+  },
+  "confirmFolder": {
+    "message": "‘$value$’ 및 모든 내용을 삭제하시겠습니까?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "‘$value$’ 항목을 삭제하시겠습니까?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "항목 유형"
+  },
+  "dial": {
+    "message": "바로가기"
+  },
+  "folderName": {
+    "message": "폴더 이름"
+  },
+  "enterFolder": {
+    "message": "폴더 이름을 입력하세요."
+  },
+  "enterDial": {
+    "message": "바로가기 이름을 입력하세요."
+  },
+  "enterAddress": {
+    "message": "웹 주소를 입력하세요."
+  },
+  "invalidAddress": {
+    "message": "올바른 주소를 입력하세요(예: https://example.com)."
+  },
+  "folderIcon": {
+    "message": "폴더 아이콘"
+  },
+  "available": {
+    "message": "사용 가능: $value$개",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "아이콘 검색"
+  },
+  "noIcons": {
+    "message": "‘$value$’에 해당하는 아이콘이 없습니다.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "폴더 아이콘 목록"
+  },
+  "more": {
+    "message": "$value$개 더보기",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "설정 닫기"
+  },
+  "general": {
+    "message": "일반"
+  },
+  "appearance": {
+    "message": "모양"
+  },
+  "layout": {
+    "message": "레이아웃"
+  },
+  "languageCode": {
+    "message": "ko"
+  }
+}

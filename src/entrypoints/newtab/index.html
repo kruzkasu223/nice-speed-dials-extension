@@ -3,10 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="color-scheme" content="light dark" />
+    <script src="/appearance.js"></script>
     <link rel="icon" href="favicon.svg" />
     <title>New Tab</title>
   </head>
-  <body>
+  <body class="relative isolate bg-(--app-background-color,#2C2124)">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
+      <div
+        id="wallpaper"
+        class="absolute inset-[calc(-2*var(--wallpaper-blur,0px))] bg-cover bg-center bg-no-repeat [background-image:var(--app-background-image,none)] [filter:blur(var(--wallpaper-blur,0px))_brightness(var(--wallpaper-dim,1))]"
+      ></div>
+    </div>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
     <script src="../../index.tsx" type="module"></script>

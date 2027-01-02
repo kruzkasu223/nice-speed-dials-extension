@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "علامة تبويب جديدة"
+  },
+  "settings": {
+    "message": "الإعدادات"
+  },
+  "language": {
+    "message": "اللغة"
+  },
+  "browserLanguage": {
+    "message": "لغة المتصفح تلقائيًا"
+  },
+  "languageError": {
+    "message": "تعذّر تغيير اللغة. يُرجى إعادة المحاولة."
+  },
+  "openSettings": {
+    "message": "فتح الإعدادات"
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "about": {
+    "message": "لمحة"
+  },
+  "whatsNew": {
+    "message": "ما الجديد في الإصدار $value$؟",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "تلقائي"
+  },
+  "presets": {
+    "message": "تلقائي"
+  },
+  "bgColor": {
+    "message": "لون الخلفية"
+  },
+  "textColor": {
+    "message": "لون النص"
+  },
+  "or": {
+    "message": "أو"
+  },
+  "upload": {
+    "message": "تحميل صورة"
+  },
+  "chooseImage": {
+    "message": "اختيار ملف"
+  },
+  "replace": {
+    "message": "استبدال"
+  },
+  "reset": {
+    "message": "إعادة الضبط على الإعداد التلقائي"
+  },
+  "resetAll": {
+    "message": "إعادة ضبط الإعدادات"
+  },
+  "columns": {
+    "message": "الأعمدة"
+  },
+  "none": {
+    "message": "بدون هوامش"
+  },
+  "shortcuts": {
+    "message": "الاختصارات"
+  },
+  "openItem": {
+    "message": "فتح"
+  },
+  "home": {
+    "message": "الصفحة الرئيسية"
+  },
+  "search": {
+    "message": "بحث في الإشارات المرجعية"
+  },
+  "noResults": {
+    "message": "لم يتم العثور على نتائج."
+  },
+  "undo": {
+    "message": "تراجع"
+  },
+  "retry": {
+    "message": "إعادة المحاولة"
+  },
+  "folder": {
+    "message": "المجلد"
+  },
+  "untitled": {
+    "message": "بلا عنوان"
+  },
+  "empty": {
+    "message": "هذا المجلد فارغ"
+  },
+  "duplicateWarning": {
+    "message": "الاختصار موجود من قَبل"
+  },
+  "edit": {
+    "message": "تعديل"
+  },
+  "delete": {
+    "message": "حذف"
+  },
+  "duplicate": {
+    "message": "تكرار"
+  },
+  "addDial": {
+    "message": "إضافة اختصار"
+  },
+  "addFolder": {
+    "message": "إضافة مجلد"
+  },
+  "editDial": {
+    "message": "تعديل الاختصار"
+  },
+  "saveChanges": {
+    "message": "حفظ التغييرات"
+  },
+  "discard": {
+    "message": "تجاهل"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "webAddress": {
+    "message": "‏عنوان URL"
+  },
+  "dialName": {
+    "message": "اللقب"
+  },
+  "description": {
+    "message": "خصّص صفحة علامة التبويب الجديدة، ونظّم اختصاراتك في مجلدات، واستفد من مزامنة الإشارات المرجعية في متصفّحك."
+  },
+  "addPage": {
+    "message": "إضافة إلى Speed Dials"
+  },
+  "addLink": {
+    "message": "حفظ الرابط في Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "إظهار الإعدادات أو إخفاؤها"
+  },
+  "settingsIntro": {
+    "message": "خصِّص مظهر علامة التبويب الجديدة وطريقة عملها."
+  },
+  "aboutHint": {
+    "message": "ساعدنا في تعريف المزيد من الناس بإضافة Nice Speed Dials بكتابة مراجعة. حتى سطر واحد تذكر فيه لماذا ما زلت تستخدم الإضافة قد يساعد شخصًا آخر على اتخاذ قرار بتجربتها."
+  },
+  "review": {
+    "message": "كتابة مراجعة"
+  },
+  "support": {
+    "message": "دعم التطوير"
+  },
+  "supportHint": {
+    "message": "إذا كنت تستخدم Nice Speed Dials معظم أيام الأسبوع وأحببت أن تدعوني إلى فنجان قهوة، فشكرًا لك. يساعدني دعمك على تخصيص وقت للإصلاحات الصغيرة ولتحديثات مثل هذا التحديث."
+  },
+  "releaseNotes": {
+    "message": "ملاحظات الإصدار"
+  },
+  "isHere": {
+    "message": "يتوفر الآن الإصدار ⁨$value$⁩",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "تعرّف على تحسينات صفحة علامة التبويب الجديدة."
+  },
+  "watch": {
+    "message": "المشاهدة على YouTube"
+  },
+  "homeFolder": {
+    "message": "المجلد الرئيسي"
+  },
+  "sourceHint": {
+    "message": "تُفتح علامات التبويب الجديدة هنا وتُحفظ في هذا المجلد الروابط التي تضيفها بالنقر بزر الماوس الأيمن. تنطبق التغييرات أيضًا على إشاراتك المرجعية."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (تلقائي)"
+  },
+  "chooseFolder": {
+    "message": "اختيار مجلد"
+  },
+  "restoreSource": {
+    "message": "استخدام المجلد التلقائي"
+  },
+  "sourceError": {
+    "message": "تعذّر اختيار المجلد. حاوِل مرة أخرى."
+  },
+  "loadError": {
+    "message": "تعذّر فتح الإشارات المرجعية. حاوِل مرة أخرى أو اختَر مجلدًا آخر في الإعدادات."
+  },
+  "mainBg": {
+    "message": "الخلفية"
+  },
+  "bgHint": {
+    "message": "تحلّ الصورة محلّ لون الخلفية."
+  },
+  "dropImage": {
+    "message": "أفلِت صورة هنا أو اختَر ملفًا."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "معاينة الخلفية"
+  },
+  "imageActive": {
+    "message": "صورة الخلفية قيد الاستخدام"
+  },
+  "customImage": {
+    "message": "صورة مخصّصة"
+  },
+  "imageHint": {
+    "message": "تحلّ الصورة محلّ لون الخلفية."
+  },
+  "removeImage": {
+    "message": "إزالة صورة الخلفية"
+  },
+  "imageError": {
+    "message": "تعذّر استخدام هذه الصورة"
+  },
+  "oneImage": {
+    "message": "اختَر صورة واحدة فقط."
+  },
+  "imageFile": {
+    "message": "اختَر ملف صورة."
+  },
+  "tooLarge": {
+    "message": "اختَر صورة أصغر من 1.5 ميغابايت."
+  },
+  "tooSmall": {
+    "message": "الملف فارغ. اختَر ملفًا آخر."
+  },
+  "badFile": {
+    "message": "تعذّرت قراءة الصورة. اختَر صورة أخرى."
+  },
+  "fileExists": {
+    "message": "سبق اختيار هذه الصورة."
+  },
+  "dim": {
+    "message": "تعتيم الخلفية"
+  },
+  "blur": {
+    "message": "تمويه الخلفية"
+  },
+  "textHint": {
+    "message": "يغيّر لون النص في علامة التبويب الجديدة."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · تلقائي",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "اختيار لون من الشاشة"
+  },
+  "dark": {
+    "message": "الوضع الداكن"
+  },
+  "grid": {
+    "message": "الشبكة"
+  },
+  "gridHint": {
+    "message": "حدِّد عدد الأعمدة. يتغير عدد الصفوف تلقائيًا."
+  },
+  "layoutError": {
+    "message": "تعذّر حفظ التنسيق. حاوِل مرة أخرى."
+  },
+  "responsive": {
+    "message": "ضبط الأعمدة حسب عرض النافذة"
+  },
+  "responsiveHint": {
+    "message": "يقلّ عدد الأعمدة عند ضيق المساحة. ويظلّ العدد الذي تحدّده هو الحد الأقصى."
+  },
+  "foldersFirst": {
+    "message": "عرض المجلدات أولًا"
+  },
+  "foldersFirstHint": {
+    "message": "تظهر المجلدات قبل الروابط من دون تغيير ترتيب الإشارات المرجعية في المتصفح."
+  },
+  "size": {
+    "message": "حجم الاختصارات"
+  },
+  "sizeHint": {
+    "message": "حدِّد المساحة التي يشغلها كل اختصار."
+  },
+  "radius": {
+    "message": "استدارة الزوايا"
+  },
+  "textSize": {
+    "message": "حجم خط العناوين"
+  },
+  "textSizeHint": {
+    "message": "اختَر حجم الخط أو أقل قيمة لإخفاء العناوين."
+  },
+  "showAdd": {
+    "message": "إظهار زر الإضافة"
+  },
+  "showSettings": {
+    "message": "إظهار زر الإعدادات"
+  },
+  "settingsHint": {
+    "message": "يمكنك أيضًا فتح الإعدادات بالنقر بزر الماوس الأيمن على الصفحة."
+  },
+  "showSearch": {
+    "message": "إظهار البحث السريع"
+  },
+  "remember": {
+    "message": "تذكّر آخر مجلد مفتوح"
+  },
+  "rememberHint": {
+    "message": "فتح علامات التبويب الجديدة في آخر مجلد فتحته."
+  },
+  "openNew": {
+    "message": "فتح الروابط في علامة تبويب جديدة"
+  },
+  "disableDrag": {
+    "message": "إيقاف السحب والإفلات"
+  },
+  "focusHint": {
+    "message": "تعمل المفاتيح عندما يكون التركيز على الصفحة. اضغط على Tab لمغادرة شريط العناوين."
+  },
+  "navigate": {
+    "message": "التنقل بين الاختصارات"
+  },
+  "escapeHint": {
+    "message": "إغلاق البحث أو الانتقال إلى المجلد الأعلى"
+  },
+  "aboutSetting": {
+    "message": "لمحة · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "إعادة الضبط على الإعداد التلقائي · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "إضافة عنصر"
+  },
+  "addLabel": {
+    "message": "إضافة اختصار أو مجلد"
+  },
+  "getStarted": {
+    "message": "أضِف اختصارًا أو مجلدًا للبدء."
+  },
+  "folderPath": {
+    "message": "مسار المجلد"
+  },
+  "openFolder": {
+    "message": "فتح المجلد «⁨$value$⁩»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "فتح «⁨$value$⁩»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "إجراءات «⁨$value$⁩»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "فتح الكل في علامات تبويب جديدة"
+  },
+  "copyName": {
+    "message": "⁨$value$⁩ (نسخة)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "تم حذف «⁨$value$⁩»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "تحقَّق من المجلد الأصلي وحاوِل الاستعادة مرة أخرى."
+  },
+  "copyError": {
+    "message": "تعذّر إنشاء نسخة من العنصر."
+  },
+  "moveError": {
+    "message": "تعذّر نقل العنصر."
+  },
+  "metadataError": {
+    "message": "تم حفظ الإشارات المرجعية، لكن تعذّر حفظ بعض إعدادات المجلدات."
+  },
+  "saveError": {
+    "message": "تعذّر الحفظ. تحقَّق من المجلد وحاوِل مرة أخرى."
+  },
+  "deleteError": {
+    "message": "تعذّر الحذف. حاوِل مرة أخرى."
+  },
+  "addAnyway": {
+    "message": "الإضافة على أي حال"
+  },
+  "editFolder": {
+    "message": "تعديل المجلد"
+  },
+  "deleteFolder": {
+    "message": "حذف المجلد"
+  },
+  "deleteDial": {
+    "message": "حذف الاختصار"
+  },
+  "addHint": {
+    "message": "اختَر ما تريد إضافته إلى هذا المجلد."
+  },
+  "deleteHint": {
+    "message": "سيُحذف العنصر أيضًا من الإشارات المرجعية في المتصفّح."
+  },
+  "editFolderHint": {
+    "message": "غيِّر اسم المجلد أو رمزه."
+  },
+  "editDialHint": {
+    "message": "غيِّر الاسم أو عنوان الويب أو المجلد."
+  },
+  "keepFolder": {
+    "message": "الاحتفاظ بالمجلد"
+  },
+  "keepDial": {
+    "message": "الاحتفاظ بالاختصار"
+  },
+  "confirmFolder": {
+    "message": "هل تريد حذف «⁨$value$⁩» وكل محتوياته؟",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "هل تريد حذف «⁨$value$⁩»؟",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "نوع العنصر"
+  },
+  "dial": {
+    "message": "اختصار"
+  },
+  "folderName": {
+    "message": "اسم المجلد"
+  },
+  "enterFolder": {
+    "message": "أدخِل اسم المجلد."
+  },
+  "enterDial": {
+    "message": "أدخِل اسم الاختصار."
+  },
+  "enterAddress": {
+    "message": "أدخِل عنوان ويب."
+  },
+  "invalidAddress": {
+    "message": "أدخِل عنوانًا صالحًا مثل ⁦https://example.com⁩."
+  },
+  "folderIcon": {
+    "message": "رمز المجلد"
+  },
+  "available": {
+    "message": "عدد الرموز المتاحة: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "البحث عن رموز"
+  },
+  "noIcons": {
+    "message": "لم يتم العثور على رموز تطابق «⁨$value$⁩».",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "رموز المجلدات"
+  },
+  "more": {
+    "message": "عرض المزيد ($value$)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "إغلاق الإعدادات"
+  },
+  "general": {
+    "message": "عام"
+  },
+  "appearance": {
+    "message": "المظهر"
+  },
+  "layout": {
+    "message": "التنسيق"
+  },
+  "languageCode": {
+    "message": "ar"
+  }
+}

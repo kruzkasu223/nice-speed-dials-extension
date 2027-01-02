@@ -6,5 +6,5 @@
     "types": ["vite/client"],
     "paths": { "~": ["./src"], "~/*": ["./src/*"] }
   },
-  "include": ["src"]
+  "include": ["src", ".wxt/wxt.d.ts"]
 }

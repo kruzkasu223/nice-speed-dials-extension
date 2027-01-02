@@ -1,3 +1,5 @@
+import { languagePreference } from "~/utils/language"
+import { sourceFolderId } from "~/utils/speedDialBookmarks"
 import { resetFolderLayouts } from "./useFolderLayout"
 import { createSignal } from "solid-js"
 import { storage } from "wxt/utils/storage"
@@ -5,6 +7,11 @@ import type { ColorPreference } from "~/utils/appearanceColors"
 
 // Default values for reset functionality
 export const DEFAULT_VALUES = {
+  showSearch: true,
+  responsiveGrid: false,
+  foldersFirst: false,
+  dimming: 0,
+  blur: 0,
   gridColumns: undefined,
   dialSize: 112,
   dialRadius: "lg",
@@ -21,6 +28,21 @@ export const DEFAULT_VALUES = {
   mainTextColor: null,
   mainBackgroundImage: undefined,
 }
+
+export const showSearch = storage.defineItem<boolean>("local:showSearch", {
+  fallback: true,
+})
+export const responsiveGrid = storage.defineItem<boolean>(
+  "local:responsiveGrid",
+  { fallback: false }
+)
+export const foldersFirst = storage.defineItem<boolean>("local:foldersFirst", {
+  fallback: false,
+})
+export const dimming = storage.defineItem<number>("local:dimming", {
+  fallback: 0,
+})
+export const blur = storage.defineItem<number>("local:blur", { fallback: 0 })
 
 // Define storage items for all settings
 export const gridColumns = storage.defineItem<number | undefined>(
@@ -105,6 +127,13 @@ export const toggleSettingsDrawer = storage.defineItem<boolean>(
 // Reset all settings to defaults
 export const resetAllSettings = async () => {
   await Promise.all([
+    languagePreference.removeValue(),
+    sourceFolderId.removeValue(),
+    showSearch.removeValue(),
+    responsiveGrid.removeValue(),
+    foldersFirst.removeValue(),
+    dimming.removeValue(),
+    blur.removeValue(),
     gridColumns.setValue(DEFAULT_VALUES.gridColumns),
     resetFolderLayouts(),
     dialSize.setValue(DEFAULT_VALUES.dialSize),
@@ -131,6 +160,16 @@ export const resetSetting = async (
 ) => {
   const defaultValue = DEFAULT_VALUES[settingName]
   switch (settingName) {
+    case "showSearch":
+      return showSearch.removeValue()
+    case "responsiveGrid":
+      return responsiveGrid.removeValue()
+    case "foldersFirst":
+      return foldersFirst.removeValue()
+    case "dimming":
+      return dimming.removeValue()
+    case "blur":
+      return blur.removeValue()
     case "gridColumns":
       await gridColumns.setValue(defaultValue as number)
       break

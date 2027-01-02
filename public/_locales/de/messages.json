@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "Neuer Tab"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "browserLanguage": {
+    "message": "Browsersprache"
+  },
+  "languageError": {
+    "message": "Die Sprache konnte nicht geändert werden. Versuche es erneut."
+  },
+  "openSettings": {
+    "message": "Einstellungen öffnen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "about": {
+    "message": "Über"
+  },
+  "whatsNew": {
+    "message": "Was ist neu in Version $value$?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Auto"
+  },
+  "presets": {
+    "message": "Standard"
+  },
+  "bgColor": {
+    "message": "Hintergrundfarbe"
+  },
+  "textColor": {
+    "message": "Schriftfarbe"
+  },
+  "or": {
+    "message": "ODER"
+  },
+  "upload": {
+    "message": "Bild hochladen"
+  },
+  "chooseImage": {
+    "message": "Datei auswählen"
+  },
+  "replace": {
+    "message": "Ersetzen"
+  },
+  "reset": {
+    "message": "Auf Standardeinstellungen zurücksetzen"
+  },
+  "resetAll": {
+    "message": "Einstellungen zurücksetzen"
+  },
+  "columns": {
+    "message": "Spalten"
+  },
+  "none": {
+    "message": "Keine"
+  },
+  "shortcuts": {
+    "message": "Tastenkürzel"
+  },
+  "openItem": {
+    "message": "Öffnen"
+  },
+  "home": {
+    "message": "Startseite"
+  },
+  "search": {
+    "message": "In Lesezeichen suchen"
+  },
+  "noResults": {
+    "message": "Keine Ergebnisse gefunden"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "retry": {
+    "message": "Noch einmal versuchen"
+  },
+  "folder": {
+    "message": "Ordner"
+  },
+  "untitled": {
+    "message": "Unbenannt"
+  },
+  "empty": {
+    "message": "Dieser Ordner ist leer"
+  },
+  "duplicateWarning": {
+    "message": "Verknüpfung ist bereits vorhanden"
+  },
+  "edit": {
+    "message": "Bearbeiten"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "duplicate": {
+    "message": "Duplizieren"
+  },
+  "addDial": {
+    "message": "Neue Verknüpfung"
+  },
+  "addFolder": {
+    "message": "Ordner hinzufügen"
+  },
+  "editDial": {
+    "message": "Verknüpfung bearbeiten"
+  },
+  "saveChanges": {
+    "message": "Änderungen speichern"
+  },
+  "discard": {
+    "message": "Verwerfen"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Alias"
+  },
+  "description": {
+    "message": "Gestalte deinen neuen Tab mit Verknüpfungen und Ordnern und nutze die Lesezeichen-Synchronisierung deines Browsers."
+  },
+  "addPage": {
+    "message": "Zu Speed Dials hinzufügen"
+  },
+  "addLink": {
+    "message": "Link in Speed Dials speichern"
+  },
+  "toggleSettings": {
+    "message": "Einstellungen ein- oder ausblenden"
+  },
+  "settingsIntro": {
+    "message": "Passe Aussehen und Verhalten neuer Tabs an."
+  },
+  "aboutHint": {
+    "message": "Hilf mit einer Rezension, Nice Speed Dials bekannter zu machen. Du kannst zum Beispiel kurz schreiben, warum du die Erweiterung behalten hast. Schon ein Satz hilft anderen bei der Entscheidung, ob sich ein Versuch lohnt."
+  },
+  "review": {
+    "message": "Rezension schreiben"
+  },
+  "support": {
+    "message": "Entwicklung unterstützen"
+  },
+  "supportHint": {
+    "message": "Wenn du Nice Speed Dials fast täglich nutzt und mir einen Kaffee spendieren möchtest, vielen Dank! So kann ich mir Zeit für kleine Korrekturen und für Updates wie dieses nehmen."
+  },
+  "releaseNotes": {
+    "message": "Versionshinweise"
+  },
+  "isHere": {
+    "message": "$value$ ist da",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Diese Verbesserungen erwarten dich in neuen Tabs."
+  },
+  "watch": {
+    "message": "Auf YouTube ansehen"
+  },
+  "homeFolder": {
+    "message": "Startordner"
+  },
+  "sourceHint": {
+    "message": "Hier starten neue Tabs und hier landen per Rechtsklick gespeicherte Links. Änderungen betreffen deine Lesezeichen."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (Standard)"
+  },
+  "chooseFolder": {
+    "message": "Ordner wählen"
+  },
+  "restoreSource": {
+    "message": "Standardordner verwenden"
+  },
+  "sourceError": {
+    "message": "Ordner konnte nicht ausgewählt werden. Versuche es erneut."
+  },
+  "loadError": {
+    "message": "Lesezeichen nicht verfügbar. Versuche es erneut oder wähle in den Einstellungen einen anderen Ordner."
+  },
+  "mainBg": {
+    "message": "Hintergrund"
+  },
+  "bgHint": {
+    "message": "Ein Bild ersetzt die Hintergrundfarbe."
+  },
+  "dropImage": {
+    "message": "Bild hier ablegen oder Datei auswählen."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Hintergrundvorschau"
+  },
+  "imageActive": {
+    "message": "Hintergrundbild aktiv"
+  },
+  "customImage": {
+    "message": "Eigenes Bild"
+  },
+  "imageHint": {
+    "message": "Ein Bild ersetzt die Hintergrundfarbe."
+  },
+  "removeImage": {
+    "message": "Hintergrundbild entfernen"
+  },
+  "imageError": {
+    "message": "Bild konnte nicht verwendet werden"
+  },
+  "oneImage": {
+    "message": "Wähle nur ein Bild aus."
+  },
+  "imageFile": {
+    "message": "Wähle eine Bilddatei aus."
+  },
+  "tooLarge": {
+    "message": "Wähle ein Bild unter 1,5 MB."
+  },
+  "tooSmall": {
+    "message": "Die Datei ist leer. Wähle eine andere."
+  },
+  "badFile": {
+    "message": "Bild nicht lesbar. Wähle ein anderes."
+  },
+  "fileExists": {
+    "message": "Dieses Bild ist bereits ausgewählt."
+  },
+  "dim": {
+    "message": "Hintergrund abdunkeln"
+  },
+  "blur": {
+    "message": "Hintergrund weichzeichnen"
+  },
+  "textHint": {
+    "message": "Ändert die Textfarbe in neuen Tabs."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Standard",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Farbe vom Bildschirm aufnehmen"
+  },
+  "dark": {
+    "message": "Dunkler Modus"
+  },
+  "grid": {
+    "message": "Raster"
+  },
+  "gridHint": {
+    "message": "Lege die Spaltenzahl fest. Die Zeilen passen sich automatisch an."
+  },
+  "layoutError": {
+    "message": "Layout konnte nicht gespeichert werden. Versuche es erneut."
+  },
+  "responsive": {
+    "message": "Spalten ans Fenster anpassen"
+  },
+  "responsiveHint": {
+    "message": "Bei wenig Platz werden weniger Spalten angezeigt. Die eingestellte Anzahl bleibt die Obergrenze."
+  },
+  "foldersFirst": {
+    "message": "Ordner zuerst anzeigen"
+  },
+  "foldersFirstHint": {
+    "message": "Ordner erscheinen vor den Links. Die Reihenfolge deiner Lesezeichen im Browser bleibt gleich."
+  },
+  "size": {
+    "message": "Größe der Kacheln"
+  },
+  "sizeHint": {
+    "message": "Lege fest, wie viel Platz jede Kachel einnimmt."
+  },
+  "radius": {
+    "message": "Eckenradius der Kacheln"
+  },
+  "textSize": {
+    "message": "Schriftgröße der Titel"
+  },
+  "textSizeHint": {
+    "message": "Wähle die Schriftgröße oder blende die Titel mit der ersten Stufe aus."
+  },
+  "showAdd": {
+    "message": "Hinzufügen anzeigen"
+  },
+  "showSettings": {
+    "message": "Einstellungen anzeigen"
+  },
+  "settingsHint": {
+    "message": "Die Einstellungen lassen sich auch per Rechtsklick auf diese Seite öffnen."
+  },
+  "showSearch": {
+    "message": "Schnellsuche anzeigen"
+  },
+  "remember": {
+    "message": "Letzten Ordner merken"
+  },
+  "rememberHint": {
+    "message": "Neue Tabs im zuletzt geöffneten Ordner starten."
+  },
+  "openNew": {
+    "message": "Links in neuem Tab öffnen"
+  },
+  "disableDrag": {
+    "message": "Ziehen und Ablegen deaktivieren"
+  },
+  "focusHint": {
+    "message": "Die Seite muss den Fokus haben. Verlasse die Adressleiste mit der Tabulatortaste."
+  },
+  "navigate": {
+    "message": "Zwischen Kacheln wechseln"
+  },
+  "escapeHint": {
+    "message": "Suche schließen oder eine Ebene höher"
+  },
+  "aboutSetting": {
+    "message": "Über · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Auf Standardeinstellungen zurücksetzen · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Element hinzufügen"
+  },
+  "addLabel": {
+    "message": "Verknüpfung oder Ordner hinzufügen"
+  },
+  "getStarted": {
+    "message": "Füge zuerst eine Verknüpfung oder einen Ordner hinzu."
+  },
+  "folderPath": {
+    "message": "Ordnerpfad"
+  },
+  "openFolder": {
+    "message": "Ordner „$value$“ öffnen",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "„$value$“ öffnen",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Aktionen für „$value$“",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Alle in neuen Tabs öffnen"
+  },
+  "copyName": {
+    "message": "$value$ (Kopie)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "„$value$“ gelöscht",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Prüfe den ursprünglichen Ordner und versuche die Wiederherstellung erneut."
+  },
+  "copyError": {
+    "message": "Element konnte nicht dupliziert werden."
+  },
+  "moveError": {
+    "message": "Element konnte nicht verschoben werden."
+  },
+  "metadataError": {
+    "message": "Lesezeichen gespeichert. Einige Ordnereinstellungen fehlen."
+  },
+  "saveError": {
+    "message": "Speichern fehlgeschlagen. Prüfe den Ordner und versuche es erneut."
+  },
+  "deleteError": {
+    "message": "Löschen fehlgeschlagen. Versuche es erneut."
+  },
+  "addAnyway": {
+    "message": "Trotzdem hinzufügen"
+  },
+  "editFolder": {
+    "message": "Ordner bearbeiten"
+  },
+  "deleteFolder": {
+    "message": "Ordner löschen"
+  },
+  "deleteDial": {
+    "message": "Verknüpfung löschen"
+  },
+  "addHint": {
+    "message": "Was möchtest du diesem Ordner hinzufügen?"
+  },
+  "deleteHint": {
+    "message": "Das Element wird auch aus deinen Lesezeichen entfernt."
+  },
+  "editFolderHint": {
+    "message": "Ändere den Ordnernamen oder das Symbol."
+  },
+  "editDialHint": {
+    "message": "Ändere Name, Webadresse oder Ordner."
+  },
+  "keepFolder": {
+    "message": "Ordner behalten"
+  },
+  "keepDial": {
+    "message": "Verknüpfung behalten"
+  },
+  "confirmFolder": {
+    "message": "„$value$“ samt Inhalt löschen?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "„$value$“ löschen?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Art des Elements"
+  },
+  "dial": {
+    "message": "Verknüpfung"
+  },
+  "folderName": {
+    "message": "Ordnername"
+  },
+  "enterFolder": {
+    "message": "Gib einen Ordnernamen ein."
+  },
+  "enterDial": {
+    "message": "Gib einen Namen für die Verknüpfung ein."
+  },
+  "enterAddress": {
+    "message": "Gib eine Webadresse ein."
+  },
+  "invalidAddress": {
+    "message": "Gib eine gültige Adresse wie https://example.com ein."
+  },
+  "folderIcon": {
+    "message": "Ordnersymbol"
+  },
+  "available": {
+    "message": "$value$ verfügbar",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Symbole suchen"
+  },
+  "noIcons": {
+    "message": "Keine Symbole für „$value$“ gefunden.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Ordnersymbole"
+  },
+  "more": {
+    "message": "$value$ weitere anzeigen",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Einstellungen schließen"
+  },
+  "general": {
+    "message": "Allgemein"
+  },
+  "appearance": {
+    "message": "Darstellung"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "languageCode": {
+    "message": "de"
+  }
+}

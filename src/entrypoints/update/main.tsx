@@ -1,4 +1,6 @@
 /* @refresh reload */
+import { t } from "~/utils/i18n"
+import { LocalizedPage } from "~/components/LocalizedPage"
 import "~/index.css"
 import { render } from "solid-js/web"
 import { UpdateApp } from "~/UpdateApp"
@@ -9,4 +11,11 @@ const UpdatePage = () => {
   return <UpdateApp />
 }
 
-render(() => <UpdatePage />, document.getElementById("root")!)
+render(
+  () => (
+    <LocalizedPage title={() => `${t("releaseNotes")} | Nice Speed Dials`}>
+      <UpdatePage />
+    </LocalizedPage>
+  ),
+  document.getElementById("root")!
+)

@@ -40,7 +40,8 @@
       })),
     }),
   }
-  const find = (id, node = tree) =>
+  const root = { id: "0", title: "", children: [tree] }
+  const find = (id, node = root) =>
     node.id === id
       ? node
       : node.children?.map((child) => find(id, child)).find(Boolean)
@@ -63,6 +64,10 @@
     ].map((name) => [name, events()])
   )
   Object.assign(bookmarks, {
+    async getTree() {
+      count("getTree")
+      return [clone(root)]
+    },
     async search() {
       count("search")
       return [shallow(tree)]
@@ -89,7 +94,8 @@
         index: parent.children.length,
         ...(!data.url ? { children: [] } : {}),
       }
-      parent.children.push(result)
+      parent.children.splice(data.index ?? parent.children.length, 0, result)
+      parent.children.forEach((child, index) => (child.index = index))
       bookmarks.onCreated.emit(result.id, shallow(result))
       return shallow(result)
     },
@@ -105,7 +111,11 @@
       const oldParent = node(item.parentId)
       oldParent.children = oldParent.children.filter((child) => child.id !== id)
       const parent = node(data.parentId ?? item.parentId)
-      parent.children.splice(data.index ?? parent.children.length, 0, item)
+      const before = data.index ?? parent.children.length
+      const index =
+        parent === oldParent && data.index > item.index ? before - 1 : before
+      parent.children.splice(index, 0, item)
+      oldParent.children.forEach((child, index) => (child.index = index))
       item.parentId = parent.id
       parent.children.forEach((child, index) => {
         child.index = index
@@ -113,15 +123,18 @@
       bookmarks.onMoved.emit(id, data)
       return shallow(item)
     },
-    async remove(id) {
+    async remove(id, recursive = false) {
       count("remove")
       const item = node(id)
+      if (!recursive && item.children?.length)
+        throw Error("Folder is not empty")
       const parent = node(item.parentId)
       parent.children = parent.children.filter((child) => child.id !== id)
+      parent.children.forEach((child, index) => (child.index = index))
       bookmarks.onRemoved.emit(id, { parentId: parent.id, node: shallow(item) })
     },
     async removeTree(id) {
-      return bookmarks.remove(id)
+      return bookmarks.remove(id, true)
     },
   })
   const values = {}
@@ -159,6 +172,18 @@
   }
   const api = {
     bookmarks,
+    i18n: {
+      getUILanguage: () => window.__locale ?? "en",
+      getMessage: (key, value) =>
+        key === "@@bidi_dir"
+          ? window.__locale === "ar"
+            ? "rtl"
+            : "ltr"
+          : (window.__messages[key]?.message ?? key).replace(
+              "$value$",
+              () => value
+            ),
+    },
     storage: { local, onChanged: changed },
     runtime: {
       id: "mock",
@@ -172,6 +197,7 @@
   window.chrome = Object.assign(window.chrome ?? {}, api)
   window.__fixture = {
     tree,
+    root,
     calls,
     listeners: changed.count,
     bookmarks,

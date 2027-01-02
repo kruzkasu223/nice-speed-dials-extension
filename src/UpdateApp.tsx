@@ -1,5 +1,6 @@
+import { t } from "~/utils/i18n"
 import { ExternalLinkIcon } from "lucide-solid"
-import { For, onMount, Show, type JSX } from "solid-js"
+import { For, Show, type JSX } from "solid-js"
 import changelog from "../CHANGELOG.md?raw"
 import { AppreciationActions } from "~/components/AppreciationActions"
 import { buttonVariants } from "~/components/ui/button"
@@ -61,10 +62,6 @@ const releaseVideos: Record<string, string> = {
 export const UpdateApp = () => {
   const latestRelease = releases[0]
 
-  onMount(() => {
-    document.title = "Release notes | Nice Speed Dials"
-  })
-
   return (
     <div class="min-h-screen w-full bg-(--app-background-color,var(--background)) bg-no-repeat p-4 text-foreground [background-image:var(--app-background-image,none)] bg-position-(--app-background-position,auto) bg-size-(--app-background-size,auto) sm:p-8">
       <main class="mx-auto w-full max-w-3xl">
@@ -72,11 +69,11 @@ export const UpdateApp = () => {
           <p class="mb-3 font-medium text-primary text-sm">NICE SPEED DIALS</p>
           <h1 class="max-w-xl font-heading font-semibold text-3xl tracking-tight sm:text-4xl">
             {latestRelease
-              ? `${latestRelease.version} is here`
-              : "Release notes"}
+              ? t("isHere", latestRelease.version)
+              : t("releaseNotes")}
           </h1>
           <p class="mt-3 max-w-2xl text-base text-muted-foreground leading-6">
-            A fresh round of improvements for the new tab you use every day.
+            {t("releaseIntro")}
           </p>
 
           <div class="mt-6">
@@ -93,7 +90,7 @@ export const UpdateApp = () => {
             id="release-notes-title"
             class="mb-7 font-heading font-semibold text-xl"
           >
-            Release notes
+            {t("releaseNotes")}
           </h2>
 
           <div class="overflow-hidden rounded-2xl border border-border bg-background/88 shadow-sm/5">
@@ -121,9 +118,9 @@ export const UpdateApp = () => {
                         href={`https://www.youtube.com/watch?v=${videoId()}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Watch on YouTube — ${release.version}`}
+                        aria-label={`${t("watch")} — ${release.version}`}
                       >
-                        Watch on YouTube <ExternalLinkIcon aria-hidden="true" />
+                        {t("watch")} <ExternalLinkIcon aria-hidden="true" />
                       </a>
                     )}
                   </Show>

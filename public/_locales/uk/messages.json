@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "Нова вкладка"
+  },
+  "settings": {
+    "message": "Налаштування"
+  },
+  "language": {
+    "message": "Мова"
+  },
+  "browserLanguage": {
+    "message": "Мова браузера"
+  },
+  "languageError": {
+    "message": "Не вдалося змінити мову. Спробуйте ще раз."
+  },
+  "openSettings": {
+    "message": "Відкрити налаштування"
+  },
+  "close": {
+    "message": "Закрити"
+  },
+  "about": {
+    "message": "Про розширення"
+  },
+  "whatsNew": {
+    "message": "Що нового у версії $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Автоматично"
+  },
+  "presets": {
+    "message": "За умовчанням"
+  },
+  "bgColor": {
+    "message": "Колір фону"
+  },
+  "textColor": {
+    "message": "Колір тексту"
+  },
+  "or": {
+    "message": "АБО"
+  },
+  "upload": {
+    "message": "Завантажити зображення"
+  },
+  "chooseImage": {
+    "message": "Вибрати файл"
+  },
+  "replace": {
+    "message": "Замінити"
+  },
+  "reset": {
+    "message": "Відновити тему за умовчанням"
+  },
+  "resetAll": {
+    "message": "Скинути налаштування"
+  },
+  "columns": {
+    "message": "Стовпці"
+  },
+  "none": {
+    "message": "Немає"
+  },
+  "shortcuts": {
+    "message": "Сполучення клавіш"
+  },
+  "openItem": {
+    "message": "Відкрити"
+  },
+  "home": {
+    "message": "Головна сторінка"
+  },
+  "search": {
+    "message": "Пошук закладок"
+  },
+  "noResults": {
+    "message": "Результатів не знайдено"
+  },
+  "undo": {
+    "message": "Відмінити"
+  },
+  "retry": {
+    "message": "Повтори спробу"
+  },
+  "folder": {
+    "message": "Папка"
+  },
+  "untitled": {
+    "message": "Без імені"
+  },
+  "empty": {
+    "message": "Ця папка порожня"
+  },
+  "duplicateWarning": {
+    "message": "Ярлик уже є"
+  },
+  "edit": {
+    "message": "Редагувати"
+  },
+  "delete": {
+    "message": "Видалити"
+  },
+  "duplicate": {
+    "message": "Створити копію"
+  },
+  "addDial": {
+    "message": "Додати ярлик"
+  },
+  "addFolder": {
+    "message": "Додати папку"
+  },
+  "editDial": {
+    "message": "Змінити ярлик"
+  },
+  "saveChanges": {
+    "message": "Зберегти зміни"
+  },
+  "discard": {
+    "message": "Відхилити"
+  },
+  "cancel": {
+    "message": "Скасувати"
+  },
+  "webAddress": {
+    "message": "URL-адреса"
+  },
+  "dialName": {
+    "message": "Псевдонім"
+  },
+  "description": {
+    "message": "Налаштуйте нову вкладку на свій смак, упорядкуйте ярлики в папках і синхронізуйте закладки через браузер."
+  },
+  "addPage": {
+    "message": "Додати до Speed Dials"
+  },
+  "addLink": {
+    "message": "Зберегти посилання у Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Показати або сховати налаштування"
+  },
+  "settingsIntro": {
+    "message": "Налаштуйте вигляд і роботу нової вкладки."
+  },
+  "aboutHint": {
+    "message": "Залиште відгук, щоб більше людей дізналися про Nice Speed Dials. Навіть одне речення про те, чому ви й далі користуєтеся розширенням, допоможе комусь вирішити, чи варто його спробувати."
+  },
+  "review": {
+    "message": "Залишити відгук"
+  },
+  "support": {
+    "message": "Підтримати розробку"
+  },
+  "supportHint": {
+    "message": "Якщо ви користуєтеся Nice Speed Dials майже щодня й хочете пригостити мене кавою, дякую! Завдяки вашій підтримці я можу знайти час і на дрібні виправлення, і на такі оновлення, як це."
+  },
+  "releaseNotes": {
+    "message": "Історія змін"
+  },
+  "isHere": {
+    "message": "Вийшла версія $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Дізнайтеся, що змінилося на сторінці нової вкладки."
+  },
+  "watch": {
+    "message": "Переглянути на YouTube"
+  },
+  "homeFolder": {
+    "message": "Початкова папка"
+  },
+  "sourceHint": {
+    "message": "Тут відкриваються нові вкладки та зберігаються посилання з контекстного меню. Зміни стосуються й закладок браузера."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (типова)"
+  },
+  "chooseFolder": {
+    "message": "Вибрати папку"
+  },
+  "restoreSource": {
+    "message": "Використовувати типову папку"
+  },
+  "sourceError": {
+    "message": "Не вдалося вибрати папку. Спробуйте ще раз."
+  },
+  "loadError": {
+    "message": "Не вдалося відкрити закладки. Спробуйте ще раз або виберіть іншу папку в налаштуваннях."
+  },
+  "mainBg": {
+    "message": "Фон сторінки"
+  },
+  "bgHint": {
+    "message": "Зображення замінює колір фону."
+  },
+  "dropImage": {
+    "message": "Перетягніть сюди зображення або виберіть файл."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Попередній перегляд фону"
+  },
+  "imageActive": {
+    "message": "Фонове зображення активне"
+  },
+  "customImage": {
+    "message": "Власне зображення"
+  },
+  "imageHint": {
+    "message": "Зображення замінює колір фону."
+  },
+  "removeImage": {
+    "message": "Прибрати фонове зображення"
+  },
+  "imageError": {
+    "message": "Не вдалося використати зображення"
+  },
+  "oneImage": {
+    "message": "Виберіть одне зображення."
+  },
+  "imageFile": {
+    "message": "Виберіть файл зображення."
+  },
+  "tooLarge": {
+    "message": "Виберіть зображення розміром до 1,5 МБ."
+  },
+  "tooSmall": {
+    "message": "Файл порожній. Виберіть інший."
+  },
+  "badFile": {
+    "message": "Не вдалося прочитати файл. Виберіть інший."
+  },
+  "fileExists": {
+    "message": "Це зображення вже вибрано."
+  },
+  "dim": {
+    "message": "Затемнення фону"
+  },
+  "blur": {
+    "message": "Розмиття фону"
+  },
+  "textHint": {
+    "message": "Змінює колір тексту на новій вкладці."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · За умовчанням",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Вибрати колір на екрані"
+  },
+  "dark": {
+    "message": "Темний режим"
+  },
+  "grid": {
+    "message": "Сітка"
+  },
+  "gridHint": {
+    "message": "Укажіть кількість стовпців. Рядки додаються автоматично."
+  },
+  "layoutError": {
+    "message": "Не вдалося зберегти макет. Спробуйте ще раз."
+  },
+  "responsive": {
+    "message": "Уміщувати стовпці у вікні"
+  },
+  "responsiveHint": {
+    "message": "Якщо місця замало, стовпців буде менше. Указана кількість стовпців є максимальною."
+  },
+  "foldersFirst": {
+    "message": "Спочатку показувати папки"
+  },
+  "foldersFirstHint": {
+    "message": "Папки відображаються перед посиланнями. Порядок закладок у браузері не змінюється."
+  },
+  "size": {
+    "message": "Розмір ярликів"
+  },
+  "sizeHint": {
+    "message": "Укажіть, скільки місця займає ярлик."
+  },
+  "radius": {
+    "message": "Заокруглення кутів"
+  },
+  "textSize": {
+    "message": "Розмір підписів"
+  },
+  "textSizeHint": {
+    "message": "Виберіть розмір шрифту. Найменше значення приховує підписи."
+  },
+  "showAdd": {
+    "message": "Показувати кнопку додавання"
+  },
+  "showSettings": {
+    "message": "Показувати кнопку налаштувань"
+  },
+  "settingsHint": {
+    "message": "Налаштування також можна відкрити правою кнопкою миші на сторінці."
+  },
+  "showSearch": {
+    "message": "Показувати швидкий пошук"
+  },
+  "remember": {
+    "message": "Запам’ятовувати останню папку"
+  },
+  "rememberHint": {
+    "message": "Відкривати нові вкладки в останній відвіданій папці."
+  },
+  "openNew": {
+    "message": "Відкривати посилання в новій вкладці"
+  },
+  "disableDrag": {
+    "message": "Вимкнути перетягування"
+  },
+  "focusHint": {
+    "message": "Клавіші працюють, коли фокус на сторінці. Натисніть Tab, щоб вийти з адресного рядка."
+  },
+  "navigate": {
+    "message": "Перехід між ярликами"
+  },
+  "escapeHint": {
+    "message": "Закрити пошук або перейти на рівень вище"
+  },
+  "aboutSetting": {
+    "message": "Про параметр «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Відновити тему за умовчанням · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Додати елемент"
+  },
+  "addLabel": {
+    "message": "Додати ярлик або папку"
+  },
+  "getStarted": {
+    "message": "Спочатку додайте ярлик або папку."
+  },
+  "folderPath": {
+    "message": "Шлях до папки"
+  },
+  "openFolder": {
+    "message": "Відкрити папку «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Відкрити «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Дії з «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Відкрити все в нових вкладках"
+  },
+  "copyName": {
+    "message": "$value$ (копія)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Видалено «$value$»",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Перевірте початкову папку та повторіть відновлення."
+  },
+  "copyError": {
+    "message": "Не вдалося створити копію."
+  },
+  "moveError": {
+    "message": "Не вдалося перемістити елемент."
+  },
+  "metadataError": {
+    "message": "Закладки збережено, але деякі налаштування папок не збереглися."
+  },
+  "saveError": {
+    "message": "Помилка збереження. Перевірте папку й спробуйте ще раз."
+  },
+  "deleteError": {
+    "message": "Не вдалося видалити елемент. Спробуйте ще раз."
+  },
+  "addAnyway": {
+    "message": "Усе одно додати"
+  },
+  "editFolder": {
+    "message": "Змінити папку"
+  },
+  "deleteFolder": {
+    "message": "Видалити папку"
+  },
+  "deleteDial": {
+    "message": "Видалити ярлик"
+  },
+  "addHint": {
+    "message": "Виберіть, що додати до папки."
+  },
+  "deleteHint": {
+    "message": "Елемент також буде видалено із закладок браузера."
+  },
+  "editFolderHint": {
+    "message": "Змініть назву або значок папки."
+  },
+  "editDialHint": {
+    "message": "Змініть назву, адресу або папку."
+  },
+  "keepFolder": {
+    "message": "Залишити папку"
+  },
+  "keepDial": {
+    "message": "Залишити ярлик"
+  },
+  "confirmFolder": {
+    "message": "Видалити «$value$» і весь вміст?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Видалити «$value$»?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Тип елемента"
+  },
+  "dial": {
+    "message": "Ярлик"
+  },
+  "folderName": {
+    "message": "Назва папки"
+  },
+  "enterFolder": {
+    "message": "Введіть назву папки."
+  },
+  "enterDial": {
+    "message": "Введіть назву ярлика."
+  },
+  "enterAddress": {
+    "message": "Введіть вебадресу."
+  },
+  "invalidAddress": {
+    "message": "Введіть дійсну адресу, наприклад https://example.com."
+  },
+  "folderIcon": {
+    "message": "Значок папки"
+  },
+  "available": {
+    "message": "Доступно: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Пошук значків"
+  },
+  "noIcons": {
+    "message": "За запитом «$value$» значків не знайдено.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Значки папок"
+  },
+  "more": {
+    "message": "Показати ще $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Закрити налаштування"
+  },
+  "general": {
+    "message": "Загальні"
+  },
+  "appearance": {
+    "message": "Вигляд"
+  },
+  "layout": {
+    "message": "Макет"
+  },
+  "languageCode": {
+    "message": "uk"
+  }
+}

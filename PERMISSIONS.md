@@ -4,20 +4,30 @@ Privacy practices dashboard copy for Nice Speed Dials.
 
 ## bookmarks
 
-Nice Speed Dials reads and updates a folder in the user's browser bookmarks to
-display and organize speed dials. The browser can sync these bookmarks across
-devices and keeps them after the extension is removed.
+Each speed dial is a browser bookmark. Nice Speed Dials needs read access to
+list folders when the user chooses Home and to show, search and check for
+duplicate bookmarks within that folder and its subfolders. It needs write access
+so users can add, edit, move, copy, delete and restore bookmarks and folders
+from the new tab page.
+
+The browser can sync these bookmarks across devices and keeps them after the
+extension is removed.
 
 ## contextMenus
 
-The right-click menu provides **Toggle Settings** on the new tab page. On
-webpages it provides **Add to Speed Dials**.
+The new tab's right-click menu includes **Toggle Settings**. On other pages,
+**Add to Speed Dials** saves the current page and **Save link to Speed Dials**
+saves a link's destination without opening it. Both use the Home folder.
 
 ## storage
 
-Nice Speed Dials saves preferences in local extension storage, including grid
-layout, dial size, light or dark mode, background and text color choices, and
-uploaded background images. These preferences stay on the device.
+Nice Speed Dials stores the Home folder ID, language, folder icons, grid
+layouts, dial size, theme, colors and background image on the device. If the
+user turns on **Remember last opened folder**, it also stores that folder's ID.
+
+When a right-click save needs confirmation or fails, browser session storage
+passes the title, address and duplicate status to the editor. The editor removes
+the draft from session storage after loading it.
 
 ## activeTab
 

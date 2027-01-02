@@ -1,0 +1,13 @@
+[
+  {"id":"A","name":"On every new tab","file":"new-tab","at":0,"thumb":1.65,"look":"The opening","action":"Press Ctrl+T to see your favorites, then open Work and the Dev docs subfolder.","seconds":8},
+  {"id":"B","name":"The keycap","file":"keycap","at":8,"thumb":5.18,"look":"Cinematic 3D","action":"A rose inlay and a mechanical key reveal Nice Speed Dials.","seconds":8},
+  {"id":"C","name":"Add sites and folders","file":"add-dials","at":16,"thumb":7.57,"look":"Home and folder icons","action":"Choose a bookmark folder or press A to add a site or folder. Pick a name and icon.","seconds":8},
+  {"id":"D","name":"Save as you browse","file":"save-link","at":24,"thumb":5.95,"look":"Pages and links","action":"Save an open page, then save a link without visiting it.","seconds":8},
+  {"id":"E","name":"One folder, six tabs","file":"six-tabs","at":32,"thumb":9.42,"look":"Drag and launch","action":"Follow kruz.me into Work. From the Dev docs menu, open all six sites in background tabs.","seconds":10},
+  {"id":"F","name":"From the keyboard","file":"keyboard","at":42,"thumb":2.25,"look":"A four-second shortcut","action":"With the new tab focused, press /, type Dev docs and press Enter to open the folder.","seconds":4},
+  {"id":"G","name":"Make it yours","file":"color-study","at":46,"thumb":4.19,"look":"Themes and wallpaper","action":"Change color, corners and wallpaper. Hide labels, dim the background and adjust blur.","seconds":8},
+  {"id":"H","name":"A grid that fits","file":"adaptive-layout","at":54,"thumb":3.59,"look":"Layout and language","action":"Fit the columns to a smaller window, group folders first and cycle through all 20 language choices.","seconds":10},
+  {"id":"I","name":"In their words","file":"reviews","at":64,"thumb":2.25,"look":"Store reviews","action":"Two five-star Chrome Web Store excerpts with first-name attribution.","seconds":8},
+  {"id":"J","name":"Real browser bookmarks","file":"bookmarks","at":72,"thumb":4.49,"look":"Browser sync","action":"Watch the Work folder and five sites fill the bookmark list. Move MDN Docs and the grid follows.","seconds":8},
+  {"id":"K","name":"Get Nice Speed Dials","file":"outro","at":80,"thumb":5.4,"look":"The invitation","action":"The dials fold into the mark. The last frame shows the rating, user count and supported browsers.","seconds":8}
+]

@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "Nova guia"
+  },
+  "settings": {
+    "message": "Configurações"
+  },
+  "language": {
+    "message": "Idioma"
+  },
+  "browserLanguage": {
+    "message": "Idioma do navegador"
+  },
+  "languageError": {
+    "message": "Não foi possível mudar o idioma. Tente novamente."
+  },
+  "openSettings": {
+    "message": "Abrir configurações"
+  },
+  "close": {
+    "message": "Dispensar"
+  },
+  "about": {
+    "message": "Sobre"
+  },
+  "whatsNew": {
+    "message": "Novidades da versão $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Automática"
+  },
+  "presets": {
+    "message": "Padrão"
+  },
+  "bgColor": {
+    "message": "Cor do plano de fundo"
+  },
+  "textColor": {
+    "message": "Cor do texto"
+  },
+  "or": {
+    "message": "OU"
+  },
+  "upload": {
+    "message": "Fazer upload de uma imagem"
+  },
+  "chooseImage": {
+    "message": "Selecionar arquivo"
+  },
+  "replace": {
+    "message": "Substituir"
+  },
+  "reset": {
+    "message": "Redefinir para os valores padrão"
+  },
+  "resetAll": {
+    "message": "Redefinir configurações"
+  },
+  "columns": {
+    "message": "Colunas"
+  },
+  "none": {
+    "message": "Nenhuma"
+  },
+  "shortcuts": {
+    "message": "Atalhos"
+  },
+  "openItem": {
+    "message": "Abrir"
+  },
+  "home": {
+    "message": "Página inicial"
+  },
+  "search": {
+    "message": "Pesquisar favoritos"
+  },
+  "noResults": {
+    "message": "Nenhum resultado encontrado"
+  },
+  "undo": {
+    "message": "Desfazer"
+  },
+  "retry": {
+    "message": "Tente outra vez"
+  },
+  "folder": {
+    "message": "Pasta"
+  },
+  "untitled": {
+    "message": "Sem título"
+  },
+  "empty": {
+    "message": "Esta pasta está vazia"
+  },
+  "duplicateWarning": {
+    "message": "O atalho já existe"
+  },
+  "edit": {
+    "message": "Editar"
+  },
+  "delete": {
+    "message": "Excluir"
+  },
+  "duplicate": {
+    "message": "Duplicar"
+  },
+  "addDial": {
+    "message": "Criar atalho"
+  },
+  "addFolder": {
+    "message": "Adicionar pasta"
+  },
+  "editDial": {
+    "message": "Editar atalho"
+  },
+  "saveChanges": {
+    "message": "Salvar alterações"
+  },
+  "discard": {
+    "message": "Descartar"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Apelido"
+  },
+  "description": {
+    "message": "Personalize a nova guia, organize seus atalhos em pastas e sincronize seus favoritos pelo navegador."
+  },
+  "addPage": {
+    "message": "Adicionar ao Speed Dials"
+  },
+  "addLink": {
+    "message": "Salvar link no Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Mostrar ou ocultar configurações"
+  },
+  "settingsIntro": {
+    "message": "Personalize a página de nova guia."
+  },
+  "aboutHint": {
+    "message": "Ajude o Nice Speed Dials a crescer deixando uma avaliação. Uma frase sobre por que você continua usando a extensão já ajuda outras pessoas a decidir se vale a pena experimentar."
+  },
+  "review": {
+    "message": "Escrever uma avaliação"
+  },
+  "support": {
+    "message": "Apoiar o desenvolvimento"
+  },
+  "supportHint": {
+    "message": "Se você usa o Nice Speed Dials quase todo dia e quiser me pagar um café, muito obrigado! Com o seu apoio, consigo reservar tempo para pequenas correções e para atualizações como esta."
+  },
+  "releaseNotes": {
+    "message": "Notas da versão"
+  },
+  "isHere": {
+    "message": "Chegou a versão $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Confira as melhorias da página de nova guia."
+  },
+  "watch": {
+    "message": "Assistir no YouTube"
+  },
+  "homeFolder": {
+    "message": "Pasta inicial"
+  },
+  "sourceHint": {
+    "message": "Novas guias e links salvos com o botão direito usam esta pasta. As alterações afetam seus favoritos."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (padrão)"
+  },
+  "chooseFolder": {
+    "message": "Escolher pasta"
+  },
+  "restoreSource": {
+    "message": "Usar pasta padrão"
+  },
+  "sourceError": {
+    "message": "Não foi possível selecionar a pasta. Tente de novo."
+  },
+  "loadError": {
+    "message": "Não foi possível abrir os favoritos. Tente de novo ou escolha outra pasta nas configurações."
+  },
+  "mainBg": {
+    "message": "Plano de fundo"
+  },
+  "bgHint": {
+    "message": "A imagem substitui a cor de fundo."
+  },
+  "dropImage": {
+    "message": "Solte uma imagem aqui ou escolha um arquivo."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Prévia do plano de fundo"
+  },
+  "imageActive": {
+    "message": "Imagem de fundo em uso"
+  },
+  "customImage": {
+    "message": "Imagem personalizada"
+  },
+  "imageHint": {
+    "message": "A imagem substitui a cor de fundo."
+  },
+  "removeImage": {
+    "message": "Remover imagem de fundo"
+  },
+  "imageError": {
+    "message": "Não foi possível usar a imagem"
+  },
+  "oneImage": {
+    "message": "Escolha uma imagem por vez."
+  },
+  "imageFile": {
+    "message": "Escolha um arquivo de imagem."
+  },
+  "tooLarge": {
+    "message": "Escolha uma imagem com menos de 1,5 MB."
+  },
+  "tooSmall": {
+    "message": "Arquivo vazio. Escolha outro."
+  },
+  "badFile": {
+    "message": "Não foi possível ler a imagem. Escolha outra."
+  },
+  "fileExists": {
+    "message": "Imagem já selecionada."
+  },
+  "dim": {
+    "message": "Escurecer o fundo"
+  },
+  "blur": {
+    "message": "Desfoque do fundo"
+  },
+  "textHint": {
+    "message": "Altera a cor do texto das novas guias."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Padrão",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Selecionar uma cor na tela"
+  },
+  "dark": {
+    "message": "Modo escuro"
+  },
+  "grid": {
+    "message": "Grade"
+  },
+  "gridHint": {
+    "message": "Escolha o número de colunas. As linhas se ajustam automaticamente."
+  },
+  "layoutError": {
+    "message": "Não foi possível salvar o layout. Tente de novo."
+  },
+  "responsive": {
+    "message": "Ajustar colunas à janela"
+  },
+  "responsiveHint": {
+    "message": "Se faltar espaço, menos colunas serão exibidas. O número escolhido é o limite máximo."
+  },
+  "foldersFirst": {
+    "message": "Mostrar pastas primeiro"
+  },
+  "foldersFirstHint": {
+    "message": "Mostra as pastas antes dos links sem alterar a ordem dos favoritos no navegador."
+  },
+  "size": {
+    "message": "Tamanho dos atalhos"
+  },
+  "sizeHint": {
+    "message": "Ajuste o espaço de cada atalho."
+  },
+  "radius": {
+    "message": "Arredondamento dos cantos"
+  },
+  "textSize": {
+    "message": "Tamanho dos títulos"
+  },
+  "textSizeHint": {
+    "message": "Ajuste o tamanho dos títulos ou selecione o mínimo para ocultá-los."
+  },
+  "showAdd": {
+    "message": "Mostrar botão Adicionar"
+  },
+  "showSettings": {
+    "message": "Mostrar botão Configurações"
+  },
+  "settingsHint": {
+    "message": "Você também pode abrir as configurações clicando com o botão direito nesta página."
+  },
+  "showSearch": {
+    "message": "Mostrar pesquisa rápida"
+  },
+  "remember": {
+    "message": "Lembrar a última pasta"
+  },
+  "rememberHint": {
+    "message": "Abrir novas guias na última pasta visitada."
+  },
+  "openNew": {
+    "message": "Abrir links em nova guia"
+  },
+  "disableDrag": {
+    "message": "Desativar arrastar e soltar"
+  },
+  "focusHint": {
+    "message": "Use as teclas com o foco na página. Pressione Tab para sair da barra de endereço."
+  },
+  "navigate": {
+    "message": "Navegar pelos atalhos"
+  },
+  "escapeHint": {
+    "message": "Fechar a pesquisa ou subir um nível"
+  },
+  "aboutSetting": {
+    "message": "Sobre · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Redefinir para os valores padrão · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Adicionar item"
+  },
+  "addLabel": {
+    "message": "Adicionar atalho ou pasta"
+  },
+  "getStarted": {
+    "message": "Adicione um atalho ou uma pasta para começar."
+  },
+  "folderPath": {
+    "message": "Caminho da pasta"
+  },
+  "openFolder": {
+    "message": "Abrir pasta “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Abrir “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Ações de “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Abrir tudo em novas guias"
+  },
+  "copyName": {
+    "message": "$value$ (cópia)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "“$value$” removido",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Confira a pasta original e tente restaurar novamente."
+  },
+  "copyError": {
+    "message": "Não foi possível duplicar o item."
+  },
+  "moveError": {
+    "message": "Não foi possível mover o item."
+  },
+  "metadataError": {
+    "message": "Favoritos salvos. Algumas configurações da pasta não foram salvas."
+  },
+  "saveError": {
+    "message": "Falha ao salvar. Confira a pasta e tente de novo."
+  },
+  "deleteError": {
+    "message": "Falha ao excluir. Tente de novo."
+  },
+  "addAnyway": {
+    "message": "Adicionar mesmo assim"
+  },
+  "editFolder": {
+    "message": "Editar pasta"
+  },
+  "deleteFolder": {
+    "message": "Excluir pasta"
+  },
+  "deleteDial": {
+    "message": "Excluir atalho"
+  },
+  "addHint": {
+    "message": "Escolha o que adicionar a esta pasta."
+  },
+  "deleteHint": {
+    "message": "O item também será removido dos favoritos."
+  },
+  "editFolderHint": {
+    "message": "Altere o nome ou o ícone da pasta."
+  },
+  "editDialHint": {
+    "message": "Altere o nome, o endereço ou a pasta."
+  },
+  "keepFolder": {
+    "message": "Manter pasta"
+  },
+  "keepDial": {
+    "message": "Manter atalho"
+  },
+  "confirmFolder": {
+    "message": "Excluir “$value$” e todo o conteúdo?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Excluir “$value$”?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Tipo de item"
+  },
+  "dial": {
+    "message": "Atalho"
+  },
+  "folderName": {
+    "message": "Nome da pasta"
+  },
+  "enterFolder": {
+    "message": "Digite um nome para a pasta."
+  },
+  "enterDial": {
+    "message": "Digite um nome para o atalho."
+  },
+  "enterAddress": {
+    "message": "Digite um endereço da Web."
+  },
+  "invalidAddress": {
+    "message": "Digite um endereço válido, como https://example.com."
+  },
+  "folderIcon": {
+    "message": "Ícone da pasta"
+  },
+  "available": {
+    "message": "Disponíveis: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Pesquisar ícones"
+  },
+  "noIcons": {
+    "message": "Nenhum ícone para “$value$”.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Ícones de pasta"
+  },
+  "more": {
+    "message": "Mostrar mais $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Fechar configurações"
+  },
+  "general": {
+    "message": "Geral"
+  },
+  "appearance": {
+    "message": "Aparência"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "languageCode": {
+    "message": "pt-BR"
+  }
+}

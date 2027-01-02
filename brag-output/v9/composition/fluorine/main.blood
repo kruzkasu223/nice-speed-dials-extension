@@ -1,0 +1,111 @@
+/// Fluorine. Nice Speed Dials, version nine.
+namespace bloodshot.fluorine
+
+impl bloodshot.Painter for Album {
+    fn draw(r:Album,sample:bloodshot.Sample,mut s:bloodshot.Stage,mut v:ui.View<bloodshot.PreviewMsg>) {
+        let t=bloodshot.secs(sample.t_ns)
+        let root = v.open_stack("film",ui.Box { w:ui.Sizing.Fill,h:ui.Sizing.Fill })
+        if r.take>5.5 && r.take<6.5 {matched(mut v,mut s,r,1.62,true)}
+        else if r.take>6.5 && r.take<7.5 {matte(mut v,mut s,t)}
+        else if r.take>7.5 && r.take<8.5 {board(mut v,mut s,r)}
+        else if s.canvas.w!=960.0 {art(mut v,mut s,r,t)}
+        else if r.take>8.5 {poster(mut v,mut s,r)}
+        else if t<8.0 { first_tab(mut v,mut s,r,t) }
+        else if t<14.0 { img(mut s,59u32,0.0,0.0,960.0,540.0) }
+        else if t<16.0 { reveal(mut v,mut s,r,t-14.0) }
+        else if t<24.0 { editorial(mut v,mut s,r,t-16.0) }
+        else if t<32.0 { save(mut v,mut s,r,t-24.0) }
+        else if t<42.0 { organize(mut v,mut s,r,t-32.0) }
+        else if t<46.0 { keyboard(mut v,mut s,r,t-42.0) }
+        else if t<54.0 { colors(mut v,mut s,r,t-46.0) }
+        else if t<64.0 { adjust(mut v,mut s,r,t-54.0) }
+        else if t<72.0 { reviews(mut v,mut s,r,t-64.0) }
+        else if t<80.0 { map_links(mut v,mut s,r,t-72.0) }
+        else { closing(mut v,mut s,r,t-80.0) }
+        v.end(move root)
+    }
+}
+priv fn film(take:f32,uhd:bool) -> bloodshot.Scene<Album> needs { bloodshot.TextHost } fails { bloodshot.Error } {
+    let f1="../../composition/fonts/dm-sans-500.ttf"
+    let f2="../../composition/fonts/dm-sans-750.ttf"
+    let f3="../../composition/fonts/instrument.ttf"
+    let f4="../../composition/fonts/instrument-italic.ttf"
+    let f5="assets/fonts/anton.ttf"
+    let f6="assets/fonts/ibm-plex-mono-400.ttf"
+    let rig=Album {take,sans:typeface(f1,16u8)?,bold:typeface(f2,17u8)?,book:typeface(f3,18u8)?,italic:typeface(f4,19u8)?,tall:typeface(f5,20u8)?,mono:typeface(f6,21u8)?}
+    let fonts:Vec<bloodshot.FontSpec>=[bloodshot.FontSpec {slot:16u8,spec:f1},bloodshot.FontSpec {slot:17u8,spec:f2},
+        bloodshot.FontSpec {slot:18u8,spec:f3},bloodshot.FontSpec {slot:19u8,spec:f4},
+        bloodshot.FontSpec {slot:20u8,spec:f5},bloodshot.FontSpec {slot:21u8,spec:f6}]
+    let images:Vec<bloodshot.ImageSpec>=[]
+    let slots=[1u32,2u32,3u32,5u32,7u32,8u32,9u32,16u32,17u32,20u32,22u32,23u32,24u32,31u32,
+        32u32,33u32,34u32,35u32,41u32,42u32,43u32,44u32,45u32,46u32,47u32,48u32,49u32,50u32,
+        51u32,52u32,53u32,54u32,55u32,56u32,58u32,59u32,60u32,61u32,74u32,143u32,144u32,145u32,
+        146u32,147u32,148u32]
+    let names=["logo.png","ivory.jpg","ink.jpg","home.png","docs.png","work.png","menu.png",
+        "inside.png","ready.png","daily.png","choose.png","chosen.png","layout.png","aqua.png",
+        "violet.png","plum.png","wallpaper.png","blur.png","tile-Work.png","tile-Reading.png","tile-Reference.png",
+        "tile-SolidJS.png","tile-WXT.png","tile-Tailwind.png","tile-Vite.png","tile-Ark.png","tile-Lucide.png","tile-ArchWiki.png",
+        "tile-MDN.png","tile-kruz.me.png","inside-menu.png","layout-fit.png","narrow.png","effects.png","docs-layout.png",
+        "keylight.jpg","layout-group.png","add.png","dev-code.png","chrome-tabs.png","inside-hover.png","home-panel.png",
+        "locale-auto.png","inside-detail.png","inside-command.png"]
+    for i in 0..names.len {
+        let name=names[i]
+        images.push(bloodshot.ImageSpec { slot:slots[i],path:"../../composition/assets/$name" })
+    }
+    if take>7.5 && take<8.5 {
+        let order=["A","B","C","D","E","F","G","H","I","I2","J","K"]
+        for i in 0..order.len {
+            let id=order[i]
+            images.push(bloodshot.ImageSpec {slot:76u32+i.to_u32(),path:"../../demos/stills/$id.jpg"})
+        }
+    }
+    let locales=["id","cs","de","en","es","fr","it","hu","nl","pl","pt_BR","vi","tr","ru","uk","ar","zh_CN","zh_TW","ja","ko"]
+    for i in 0..locales.len {
+        let lang=locales[i]
+        images.push(bloodshot.ImageSpec {slot:150u32+i.to_u32(),path:"../../composition/assets/locale-$lang.png"})
+    }
+    let sites=["solidjs.com.png","wxt.dev.png","tailwindcss.com.png","vite.dev.png","ark-ui.com.png","developer.mozilla.org.png","kruz.me.png","lucide.dev.png","wiki.archlinux.org.png","typescriptlang.org.png"]
+    for i in 0..sites.len {
+        let file=sites[i]
+        images.push(bloodshot.ImageSpec {slot:100u32+i.to_u32(),path:"../../composition/icons/$file"})
+    }
+    let tabs=["tab-home.png","tab-work.png","tab-docs.png","new-folder.png","design-0.png","design-1.png","design-2.png","design-3.png","album.png"]
+    for i in 0..tabs.len {
+        let file=tabs[i]
+        images.push(bloodshot.ImageSpec {slot:111u32+i.to_u32(),path:"../../composition/assets/$file"})
+    }
+    if take<6.5 || take>7.5 {
+        for i in 0..12u64 {
+            images.push(bloodshot.ImageSpec {slot:120u32+i.to_u32(),path:"../../composition/assets/round-$i.png"})
+        }
+    }
+    for i in 0..8u64 {
+        images.push(bloodshot.ImageSpec {slot:134u32+i.to_u32(),path:"../../composition/assets/path-$i.png"})
+    }
+    if take<5.5 {images.push(bloodshot.ImageSpec {slot:142u32,path:"../../composition/assets/pair.png"})}
+    let seq=bloodshot.Seq.new()
+    let _=seq.beat("Opening")
+    seq.seek(bloodshot.ms(88000))
+    let hd=bloodshot.CanvasSpec.hd1080p60()
+    let spec=if uhd {bloodshot.CanvasSpec {width_px:bloodshot.EvenPx(3840u32),height_px:bloodshot.EvenPx(2160u32),scale:.FourX,..hd}} else {hd}
+    bloodshot.Scene<Album> {title:"Nice Speed Dials / Fluorine",spec,
+        duration_ns:bloodshot.ms(88000),tl:seq.compile_timeline()?,rig:move rig,fonts:move fonts,images:move images,
+        auto_glide:true,audio:[],
+        cuts:[bloodshot.ms(3266),bloodshot.ms(8000),bloodshot.ms(14000),bloodshot.ms(16000),bloodshot.ms(19500),bloodshot.ms(24000),
+        bloodshot.ms(28000),bloodshot.ms(42000),bloodshot.ms(46000),bloodshot.ms(54000),bloodshot.ms(58500),
+        bloodshot.ms(64000),bloodshot.ms(68000),bloodshot.ms(72000),bloodshot.ms(80000)] }
+}
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        let params=try { bloodshot.FilmParams.parse(std.os.args())? } catch { u => return cli.report(u) }
+        try {
+            params.apply_cli_overrides()?
+            let take=params.float(bloodshot.FloatParam {name:"take",domain:.Look,initial:0.0,min:0.0,max:9.0,help:"0 film, 6 paired views, 7 transparent dial plates, 8 contact sheet, 9 poster"})?
+            let uhd=params.float(bloodshot.FloatParam {name:"uhd",domain:.Look,initial:0.0,min:0.0,max:1.0,help:"Draw a 4K canvas at four physical pixels per point"})?
+            let .Some(opts)=params.finish()? else {return 0u8}
+            let scene=film(take.to_f32(),uhd>0.5)?
+            if opts.uses_audio() {scene.audio=soundtrack()?}
+            bloodshot.run_scene_cli(scene,opts)
+        } catch { e => {std.sys.Stdio.eprintln(e.detail);1u8} }
+    }
+}

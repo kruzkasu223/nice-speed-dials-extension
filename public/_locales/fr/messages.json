@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "Nouvel onglet"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "browserLanguage": {
+    "message": "Langue du navigateur"
+  },
+  "languageError": {
+    "message": "Impossible de changer de langue. Réessayez."
+  },
+  "openSettings": {
+    "message": "Ouvrir les paramètres"
+  },
+  "close": {
+    "message": "Ignorer"
+  },
+  "about": {
+    "message": "À propos"
+  },
+  "whatsNew": {
+    "message": "Nouveautés de la version $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Auto"
+  },
+  "presets": {
+    "message": "Par défaut"
+  },
+  "bgColor": {
+    "message": "Couleur de l'arrière-plan"
+  },
+  "textColor": {
+    "message": "Couleur du texte"
+  },
+  "or": {
+    "message": "OU"
+  },
+  "upload": {
+    "message": "Importer une image"
+  },
+  "chooseImage": {
+    "message": "Sélectionner un fichier"
+  },
+  "replace": {
+    "message": "Remplacer"
+  },
+  "reset": {
+    "message": "Rétablir le thème par défaut"
+  },
+  "resetAll": {
+    "message": "Réinitialiser les paramètres"
+  },
+  "columns": {
+    "message": "Colonnes"
+  },
+  "none": {
+    "message": "Aucune"
+  },
+  "shortcuts": {
+    "message": "Raccourcis"
+  },
+  "openItem": {
+    "message": "Ouvrir"
+  },
+  "home": {
+    "message": "Page d'accueil"
+  },
+  "search": {
+    "message": "Rechercher dans les favoris"
+  },
+  "noResults": {
+    "message": "Aucun résultat trouvé"
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "retry": {
+    "message": "Réessayer"
+  },
+  "folder": {
+    "message": "Dossier"
+  },
+  "untitled": {
+    "message": "Sans titre"
+  },
+  "empty": {
+    "message": "Ce dossier est vide"
+  },
+  "duplicateWarning": {
+    "message": "Le raccourci existe déjà"
+  },
+  "edit": {
+    "message": "Modifier"
+  },
+  "delete": {
+    "message": "Supprimer"
+  },
+  "duplicate": {
+    "message": "Dupliquer"
+  },
+  "addDial": {
+    "message": "Ajouter un raccourci"
+  },
+  "addFolder": {
+    "message": "Ajouter un dossier"
+  },
+  "editDial": {
+    "message": "Modifier le raccourci"
+  },
+  "saveChanges": {
+    "message": "Enregistrer les modifications"
+  },
+  "discard": {
+    "message": "Supprimer"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "webAddress": {
+    "message": "URL"
+  },
+  "dialName": {
+    "message": "Nom de la carte"
+  },
+  "description": {
+    "message": "Personnalisez le nouvel onglet, classez vos raccourcis par dossier et synchronisez vos favoris via votre navigateur."
+  },
+  "addPage": {
+    "message": "Ajouter à Speed Dials"
+  },
+  "addLink": {
+    "message": "Enregistrer le lien dans Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Afficher ou masquer les paramètres"
+  },
+  "settingsIntro": {
+    "message": "Personnalisez la page de nouvel onglet."
+  },
+  "aboutHint": {
+    "message": "Laissez un avis pour faire connaître Nice Speed Dials. Une phrase sur ce qui vous a donné envie de garder l’extension peut aider quelqu’un d’autre à se décider à l’essayer."
+  },
+  "review": {
+    "message": "Donner mon avis"
+  },
+  "support": {
+    "message": "Soutenir le développement"
+  },
+  "supportHint": {
+    "message": "Vous utilisez Nice Speed Dials presque tous les jours et vous avez envie de m’offrir un café ? Merci ! Votre soutien me permet de dégager du temps pour les petites corrections comme pour les mises à jour de ce genre."
+  },
+  "releaseNotes": {
+    "message": "Notes de version"
+  },
+  "isHere": {
+    "message": "$value$ est disponible",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Découvrez les améliorations apportées aux nouveaux onglets."
+  },
+  "watch": {
+    "message": "Regarder sur YouTube"
+  },
+  "homeFolder": {
+    "message": "Dossier d’accueil"
+  },
+  "sourceHint": {
+    "message": "Ce dossier sert aux nouveaux onglets et aux liens ajoutés par clic droit. Toute modification s’applique à vos favoris."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (par défaut)"
+  },
+  "chooseFolder": {
+    "message": "Choisir un dossier"
+  },
+  "restoreSource": {
+    "message": "Utiliser le dossier par défaut"
+  },
+  "sourceError": {
+    "message": "Impossible de sélectionner ce dossier. Réessayez."
+  },
+  "loadError": {
+    "message": "Favoris inaccessibles. Réessayez ou choisissez un autre dossier dans les paramètres."
+  },
+  "mainBg": {
+    "message": "Arrière-plan"
+  },
+  "bgHint": {
+    "message": "L’image remplace la couleur de fond."
+  },
+  "dropImage": {
+    "message": "Déposez une image ici ou choisissez un fichier."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Aperçu du fond"
+  },
+  "imageActive": {
+    "message": "Image de fond active"
+  },
+  "customImage": {
+    "message": "Image personnalisée"
+  },
+  "imageHint": {
+    "message": "L’image remplace la couleur de fond."
+  },
+  "removeImage": {
+    "message": "Supprimer l’image de fond"
+  },
+  "imageError": {
+    "message": "Impossible d’utiliser cette image"
+  },
+  "oneImage": {
+    "message": "Choisissez une seule image."
+  },
+  "imageFile": {
+    "message": "Choisissez un fichier image."
+  },
+  "tooLarge": {
+    "message": "Choisissez une image de moins de 1,5 Mo."
+  },
+  "tooSmall": {
+    "message": "Le fichier est vide. Choisissez-en un autre."
+  },
+  "badFile": {
+    "message": "Image illisible. Choisissez-en une autre."
+  },
+  "fileExists": {
+    "message": "Cette image est déjà sélectionnée."
+  },
+  "dim": {
+    "message": "Assombrir le fond"
+  },
+  "blur": {
+    "message": "Flou d’arrière-plan"
+  },
+  "textHint": {
+    "message": "Modifie la couleur du texte des nouveaux onglets."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Par défaut",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Prélever une couleur à l’écran"
+  },
+  "dark": {
+    "message": "Mode sombre"
+  },
+  "grid": {
+    "message": "Grille"
+  },
+  "gridHint": {
+    "message": "Choisissez le nombre de colonnes. Les lignes s’adaptent automatiquement."
+  },
+  "layoutError": {
+    "message": "Impossible d’enregistrer la disposition. Réessayez."
+  },
+  "responsive": {
+    "message": "Adapter les colonnes à la fenêtre"
+  },
+  "responsiveHint": {
+    "message": "Si l’espace manque, le nombre de colonnes diminue. Le nombre choisi reste le maximum."
+  },
+  "foldersFirst": {
+    "message": "Afficher les dossiers en premier"
+  },
+  "foldersFirstHint": {
+    "message": "Affiche les dossiers avant les liens sans modifier l’ordre des favoris du navigateur."
+  },
+  "size": {
+    "message": "Taille des raccourcis"
+  },
+  "sizeHint": {
+    "message": "Réglez l’espace occupé par chaque raccourci."
+  },
+  "radius": {
+    "message": "Arrondi des angles"
+  },
+  "textSize": {
+    "message": "Taille des titres"
+  },
+  "textSizeHint": {
+    "message": "Réglez la taille des titres ou placez le curseur au minimum pour les masquer."
+  },
+  "showAdd": {
+    "message": "Afficher le bouton Ajouter"
+  },
+  "showSettings": {
+    "message": "Afficher le bouton Paramètres"
+  },
+  "settingsHint": {
+    "message": "Vous pouvez aussi accéder aux paramètres par un clic droit sur cette page."
+  },
+  "showSearch": {
+    "message": "Afficher la recherche rapide"
+  },
+  "remember": {
+    "message": "Mémoriser le dernier dossier"
+  },
+  "rememberHint": {
+    "message": "Ouvrir les nouveaux onglets dans le dernier dossier consulté."
+  },
+  "openNew": {
+    "message": "Ouvrir les liens dans un nouvel onglet"
+  },
+  "disableDrag": {
+    "message": "Désactiver le glisser-déposer"
+  },
+  "focusHint": {
+    "message": "Ces touches fonctionnent sur la page. Appuyez sur Tab pour quitter la barre d’adresse."
+  },
+  "navigate": {
+    "message": "Parcourir les raccourcis"
+  },
+  "escapeHint": {
+    "message": "Fermer la recherche ou remonter d’un niveau"
+  },
+  "aboutSetting": {
+    "message": "À propos · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Rétablir le thème par défaut · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Ajouter un élément"
+  },
+  "addLabel": {
+    "message": "Ajouter un raccourci ou un dossier"
+  },
+  "getStarted": {
+    "message": "Ajoutez un raccourci ou un dossier pour commencer."
+  },
+  "folderPath": {
+    "message": "Chemin du dossier"
+  },
+  "openFolder": {
+    "message": "Ouvrir le dossier « $value$ »",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Ouvrir « $value$ »",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Actions pour « $value$ »",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Tout ouvrir dans de nouveaux onglets"
+  },
+  "copyName": {
+    "message": "$value$ (copie)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "« $value$ » supprimé",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Vérifiez le dossier d’origine et réessayez de restaurer l’élément."
+  },
+  "copyError": {
+    "message": "Impossible de dupliquer l’élément."
+  },
+  "moveError": {
+    "message": "Impossible de déplacer l’élément."
+  },
+  "metadataError": {
+    "message": "Favoris enregistrés. Certains paramètres du dossier n’ont pas été enregistrés."
+  },
+  "saveError": {
+    "message": "Échec de l’enregistrement. Vérifiez le dossier et réessayez."
+  },
+  "deleteError": {
+    "message": "Échec de la suppression. Réessayez."
+  },
+  "addAnyway": {
+    "message": "Ajouter quand même"
+  },
+  "editFolder": {
+    "message": "Modifier le dossier"
+  },
+  "deleteFolder": {
+    "message": "Supprimer le dossier"
+  },
+  "deleteDial": {
+    "message": "Supprimer le raccourci"
+  },
+  "addHint": {
+    "message": "Que voulez-vous ajouter à ce dossier ?"
+  },
+  "deleteHint": {
+    "message": "Cet élément sera aussi supprimé de vos favoris."
+  },
+  "editFolderHint": {
+    "message": "Modifiez le nom ou l’icône du dossier."
+  },
+  "editDialHint": {
+    "message": "Modifiez le nom, l’adresse ou le dossier."
+  },
+  "keepFolder": {
+    "message": "Conserver le dossier"
+  },
+  "keepDial": {
+    "message": "Conserver le raccourci"
+  },
+  "confirmFolder": {
+    "message": "Supprimer « $value$ » et tout son contenu ?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Supprimer « $value$ » ?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Type d’élément"
+  },
+  "dial": {
+    "message": "Raccourci"
+  },
+  "folderName": {
+    "message": "Nom du dossier"
+  },
+  "enterFolder": {
+    "message": "Saisissez un nom de dossier."
+  },
+  "enterDial": {
+    "message": "Nommez le raccourci."
+  },
+  "enterAddress": {
+    "message": "Saisissez une adresse web."
+  },
+  "invalidAddress": {
+    "message": "Saisissez une adresse valide, par exemple https://example.com."
+  },
+  "folderIcon": {
+    "message": "Icône du dossier"
+  },
+  "available": {
+    "message": "Disponibles : $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Rechercher des icônes"
+  },
+  "noIcons": {
+    "message": "Aucune icône pour « $value$ ».",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Icônes de dossier"
+  },
+  "more": {
+    "message": "Afficher $value$ de plus",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Fermer les paramètres"
+  },
+  "general": {
+    "message": "Général"
+  },
+  "appearance": {
+    "message": "Apparence"
+  },
+  "layout": {
+    "message": "Disposition"
+  },
+  "languageCode": {
+    "message": "fr"
+  }
+}

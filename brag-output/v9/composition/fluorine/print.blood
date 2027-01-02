@@ -1,0 +1,163 @@
+/// Store plates. Separate compositions at the exact output aspect, with 2 physical pixels per point.
+namespace bloodshot.fluorine
+
+priv fn mast(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,ink:ui.Color) {
+    brand(mut v,mut s,r,29.0,28.0,12.0,ink)
+}
+priv fn plate(mut s:bloodshot.Stage,v:ui.View<bloodshot.PreviewMsg>,slot:u32,b:ui.Rect,cx:f32,cy:f32,z:f32,tilt:f32=0.0) {
+    let x=b.x+0.5*b.w
+    let y=b.y+0.5*b.h
+    layer(mut s,v,x,y,1.0,0.0,0.0,tilt)
+    crop(mut s,slot,cx,cy,z,x,y,b)
+    shape(mut s,b,12.0,0.46)
+    s.layer_end(v)
+}
+priv fn art(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,t:f32) {
+    let w=s.canvas.w
+    if w==640.0 && t>8.0 {home_art(mut v,mut s,r,s.canvas.h==400.0);return}
+    if w==640.0 && (s.canvas.h==300.0 || t>7.0) {endcard(mut v,mut s,r,s.canvas.h==400.0);return}
+    if w==220.0 || w==700.0 {
+        let h=s.canvas.h
+        let z=if w==220.0 {h*1.25} else {w*0.5625}
+        img(mut s,59u32,(w-z*1.7777778)*0.5,(h-z)*0.5,z*1.7777778,z)
+        return
+    }
+    if w==800.0 {
+        backdrop(mut v,mut s,3u32,BLACK)
+        layer(mut s,v)
+        img(mut s,1u32,32.0,30.0,29.0,29.0)
+        line(mut v,mut s,r.mono,"free","FREE AND OPEN SOURCE",74.0,38.0,10.0,LIGHT,0.075)
+        line(mut v,mut s,r.book,"name","Nice Speed",30.0,63.0,52.0,PAPER,-0.024)
+        line(mut v,mut s,r.italic,"last","Dials",30.0+width(r.book,"Nice Speed",52.0,-0.024)+9.0,63.0,52.0,LIGHT,-0.024)
+        line(mut v,mut s,r.sans,"tag","A new tab for the sites you come back to.",33.0,138.0,15.0,LIGHT,-0.013)
+        wipe(mut s,59u32,372.0,-42.0,505.0,284.0625,rect(386.0,0.0,414.0,200.0),1.0)
+        s.layer_end(v)
+        return
+    }
+    if t<1.0 {
+        backdrop(mut v,mut s,2u32,PAPER)
+        layer(mut s,v)
+        mast(mut v,mut s,r,BLACK)
+        line(mut v,mut s,r.book,"a","Your",28.0,84.0,56.0,BLACK,-0.032)
+        line(mut v,mut s,r.book,"b","bookmarks.",28.0,137.0,52.0,BLACK,-0.034)
+        line(mut v,mut s,r.italic,"c","On every new tab.",26.0,200.0,38.5,RASPBERRY,-0.028)
+        line(mut v,mut s,r.sans,"d","Keep your favorite sites",31.0,282.0,15.7,BLACK,-0.014)
+        line(mut v,mut s,r.sans,"e","in one grid of shortcuts.",31.0,304.0,15.7,BLACK,-0.014)
+        box(mut v,"rule",31.0,348.0,190.0,0.8,tint(RASPBERRY,0.32))
+        line(mut v,mut s,r.bold,"free","Free and open source.",31.0,358.0,12.5,RASPBERRY,-0.016)
+        s.layer_end(v)
+        let b=rect(278.0,41.0,334.0,316.0)
+        plate(mut s,v,5u32,b,480.0,300.0,0.553,-2.5)
+    } else if t<2.0 {
+        backdrop(mut v,mut s,3u32,BLACK)
+        layer(mut s,v)
+        mast(mut v,mut s,r,PAPER)
+        line(mut v,mut s,r.book,"a","Save a site.",28.0,89.0,54.0,PAPER,-0.029)
+        line(mut v,mut s,r.italic,"b","Pick a folder.",26.0,148.0,52.0,LIGHT,-0.024)
+        line(mut v,mut s,r.sans,"d","Save the page you’re on",30.0,236.0,15.3,PAPER,-0.015)
+        line(mut v,mut s,r.sans,"e","or a link to visit later.",30.0,257.0,15.3,PAPER,-0.015)
+        key(mut v,mut s,r,"aKey","A",31.0,319.0,37.0,34.0,18.0,0.0)
+        line(mut v,mut s,r.sans,"hint","Add from a new tab",82.0,328.0,13.6,PAPER,-0.015)
+        s.layer_end(v)
+        plate(mut s,v,17u32,rect(296.0,28.0,311.0,344.0),480.0,300.0,0.617)
+    } else if t<3.0 {
+        backdrop(mut v,mut s,2u32,PAPER)
+        layer(mut s,v)
+        mast(mut v,mut s,r,BLACK)
+        line(mut v,mut s,r.book,"a","One folder.",28.0,91.0,53.0,BLACK,-0.03)
+        line(mut v,mut s,r.italic,"b","Six tabs.",27.0,148.0,58.0,RASPBERRY,-0.024)
+        line(mut v,mut s,r.sans,"d","Drag links into folders.",30.0,239.0,15.5,BLACK,-0.018)
+        line(mut v,mut s,r.sans,"e","Open them all at once.",30.0,260.0,15.5,BLACK,-0.018)
+        s.layer_end(v)
+        plate(mut s,v,9u32,rect(267.0,41.0,346.0,318.0),481.0,322.0,0.994)
+        layer(mut s,v)
+        for j in 0..6u64 {
+            let x=47.0+33.0*j.to_f32()
+            box(mut v,"back$j",x-15.0,315.0,30.0,30.0,PLUM,6.5)
+            sticker(mut v,mut s,j,x,330.0,17.0)
+        }
+        cursor(mut v,mut s,570.0,123.0,-1.0,1.0,0.90)
+        s.layer_end(v)
+    } else if t<4.0 {
+        backdrop(mut v,mut s,3u32,BLACK)
+        layer(mut s,v)
+        mast(mut v,mut s,r,PAPER)
+        line(mut v,mut s,r.book,"a","Make it",27.0,88.0,55.0,PAPER,-0.033)
+        line(mut v,mut s,r.italic,"b","yours.",27.0,144.0,65.0,LIGHT,-0.021)
+        line(mut v,mut s,r.sans,"d","Choose a theme or add",30.0,249.0,15.5,PAPER,-0.017)
+        line(mut v,mut s,r.sans,"e","your own wallpaper.",30.0,270.0,15.5,PAPER,-0.017)
+        line(mut v,mut s,r.sans,"f","Resize and round the dials.",30.0,305.0,15.5,LIGHT,-0.017)
+        s.layer_end(v)
+        plate(mut s,v,34u32,rect(251.0,25.0,365.0,226.0),800.0,383.0,0.596)
+        plate(mut s,v,58u32,rect(306.0,235.0,255.0,139.0),656.0,521.0,0.579)
+    } else if t<5.0 {
+        backdrop(mut v,mut s,2u32,PAPER)
+        layer(mut s,v)
+        mast(mut v,mut s,r,BLACK)
+        let left=width(r.book,"Real browser",47.0,-0.033)
+        let x=320.0-0.5*(left+9.0+width(r.italic,"bookmarks.",47.0,-0.027))
+        line(mut v,mut s,r.book,"a","Real browser",x,63.0,47.0,BLACK,-0.033)
+        line(mut v,mut s,r.italic,"b","bookmarks.",x+left+9.0,63.0,47.0,RASPBERRY,-0.027)
+        label(mut v,mut s,r.sans,"sync","Turn on browser bookmark sync to use your links across devices.",320.0,337.0,15.4,BLACK,-0.016)
+        label(mut v,mut s,r.sans,"local","Your layout, icons and wallpaper stay on this device.",320.0,361.0,13.0,RASPBERRY,-0.012)
+        s.layer_end(v)
+        img(mut s,142u32,5.6,29.0,628.8,353.7)
+    } else if t<6.0 {
+        backdrop(mut v,mut s,3u32,BLACK)
+        layer(mut s,v)
+        mast(mut v,mut s,r,PAPER)
+        line(mut v,mut s,r.book,"a","A folder",27.0,82.0,52.0,PAPER,-0.03)
+        line(mut v,mut s,r.italic,"b","for everything.",26.0,137.0,45.0,LIGHT,-0.024)
+        line(mut v,mut s,r.sans,"d","Nest folders inside folders.",30.0,229.0,15.2,PAPER,-0.016)
+        line(mut v,mut s,r.sans,"e","Give each one its own icon.",30.0,250.0,15.2,PAPER,-0.016)
+        for i in 0..3u64 {
+            img(mut s,120u32+i.to_u32(),30.0+72.0*i.to_f32(),299.0,66.0,66.0)
+        }
+        s.layer_end(v)
+        plate(mut s,v,119u32,rect(296.0,28.0,311.0,344.0),480.0,300.0,0.617)
+    } else {
+        backdrop(mut v,mut s,2u32,PAPER)
+        layer(mut s,v)
+        mast(mut v,mut s,r,BLACK)
+        line(mut v,mut s,r.book,"a","Your colors.",28.0,92.0,50.0,BLACK,-0.03)
+        line(mut v,mut s,r.italic,"b","Your layout.",27.0,147.0,50.0,RASPBERRY,-0.022)
+        line(mut v,mut s,r.sans,"d","Try a preset, switch to dark",30.0,244.0,15.2,BLACK,-0.017)
+        line(mut v,mut s,r.sans,"e","or bring your own image.",30.0,265.0,15.2,BLACK,-0.017)
+        line(mut v,mut s,r.sans,"f","Set columns for each folder.",30.0,307.0,15.0,RASPBERRY,-0.014)
+        s.layer_end(v)
+        plate(mut s,v,31u32,rect(272.0,31.0,255.0,171.0),800.0,383.0,0.453,-5.0)
+        plate(mut s,v,33u32,rect(315.0,116.0,255.0,171.0),800.0,383.0,0.453,3.2)
+        plate(mut s,v,34u32,rect(357.0,202.0,255.0,171.0),800.0,383.0,0.453,-2.7)
+    }
+}
+
+/// The real Home picker fills both frames. Preserve the browser bookmark warning.
+priv fn home_art(mut v:ui.View<bloodshot.PreviewMsg>,mut s:bloodshot.Stage,r:Album,tall:bool) {
+    backdrop(mut v,mut s,2u32,PAPER)
+    layer(mut s,v)
+    let y=if tall {86.0} else {58.0}
+    let x=if tall {29.0} else {35.0}
+    let pt=if tall {48.5} else {47.0}
+    brand(mut v,mut s,r,x+1.0,if tall {30.0} else {22.0},12.3,BLACK)
+    line(mut v,mut s,r.book,"pick","Pick a folder.",x-1.0,y,pt,BLACK,-0.03)
+    line(mut v,mut s,r.italic,"home","Make it Home.",x-3.0,y+pt,pt+0.5,RASPBERRY,-0.028)
+    let base=if tall {234.0} else {179.0}
+    line(mut v,mut s,r.sans,"a","Use your existing bookmarks",x+1.0,base,15.8,BLACK,-0.016)
+    line(mut v,mut s,r.sans,"b","on every new tab.",x+1.0,base+21.0,15.8,BLACK,-0.016)
+    let guide=if tall {335.0} else {252.0}
+    box(mut v,"rule",x+1.0,guide-13.0,223.0,0.65,tint(RASPBERRY,0.42))
+    line(mut v,mut s,r.bold,"where","Settings   /   General   /   Home folder",x+1.0,guide,12.25,RASPBERRY,-0.014)
+    s.layer_end(v)
+    let z=if tall {0.731} else {0.651}
+    let left=if tall {294.0} else {323.0}
+    let top=if tall {0.0} else {56.0}
+    let h=(445.0-top)*z
+    let k=rect(left,(s.canvas.h-h)*0.5,432.0*z,h)
+    layer(mut s,v)
+    wipe(mut s,145u32,left,k.y-top*z,444.0*z,458.0*z,k,1.0)
+    shape(mut s,k,14.0,0.49)
+    s.layer_end(v)
+    layer(mut s,v)
+    cursor(mut v,mut s,left+223.0*z,k.y+(359.0-top)*z,-1.0,1.0,0.80)
+    s.layer_end(v)
+}

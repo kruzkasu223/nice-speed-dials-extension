@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "Nová karta"
+  },
+  "settings": {
+    "message": "Nastavení"
+  },
+  "language": {
+    "message": "Jazyk"
+  },
+  "browserLanguage": {
+    "message": "Podle prohlížeče"
+  },
+  "languageError": {
+    "message": "Jazyk se nepodařilo změnit. Zkuste to znovu."
+  },
+  "openSettings": {
+    "message": "Otevřít Nastavení"
+  },
+  "close": {
+    "message": "Zavřít"
+  },
+  "about": {
+    "message": "Informace"
+  },
+  "whatsNew": {
+    "message": "Novinky ve verzi $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Automaticky"
+  },
+  "presets": {
+    "message": "Výchozí"
+  },
+  "bgColor": {
+    "message": "Barva pozadí"
+  },
+  "textColor": {
+    "message": "Barva textu"
+  },
+  "or": {
+    "message": "NEBO"
+  },
+  "upload": {
+    "message": "Nahrát obrázek"
+  },
+  "chooseImage": {
+    "message": "Vybrat soubor"
+  },
+  "replace": {
+    "message": "Nahradit"
+  },
+  "reset": {
+    "message": "Výchozí nastavení"
+  },
+  "resetAll": {
+    "message": "Resetovat nastavení"
+  },
+  "columns": {
+    "message": "Sloupce"
+  },
+  "none": {
+    "message": "Žádné"
+  },
+  "shortcuts": {
+    "message": "Zkratky"
+  },
+  "openItem": {
+    "message": "Otevřít"
+  },
+  "home": {
+    "message": "Domovská stránka"
+  },
+  "search": {
+    "message": "Hledat v záložkách"
+  },
+  "noResults": {
+    "message": "Nebyly nalezeny žádné výsledky"
+  },
+  "undo": {
+    "message": "Vrátit zpět"
+  },
+  "retry": {
+    "message": "Zkusit znovu"
+  },
+  "folder": {
+    "message": "Složka"
+  },
+  "untitled": {
+    "message": "Bez názvu"
+  },
+  "empty": {
+    "message": "Tato složka je prázdná"
+  },
+  "duplicateWarning": {
+    "message": "Tento zástupce už existuje."
+  },
+  "edit": {
+    "message": "Upravit"
+  },
+  "delete": {
+    "message": "Smazat"
+  },
+  "duplicate": {
+    "message": "Duplikovat"
+  },
+  "addDial": {
+    "message": "Přidat zástupce"
+  },
+  "addFolder": {
+    "message": "Přidat složku"
+  },
+  "editDial": {
+    "message": "Upravit zástupce"
+  },
+  "saveChanges": {
+    "message": "Uložit změny"
+  },
+  "discard": {
+    "message": "Zahodit"
+  },
+  "cancel": {
+    "message": "Zrušit"
+  },
+  "webAddress": {
+    "message": "Adresa URL"
+  },
+  "dialName": {
+    "message": "Přezdívka"
+  },
+  "description": {
+    "message": "Přizpůsobte si novou kartu, uspořádejte zástupce do složek a využijte synchronizaci záložek v prohlížeči."
+  },
+  "addPage": {
+    "message": "Přidat do Speed Dials"
+  },
+  "addLink": {
+    "message": "Uložit odkaz do Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Zobrazit nebo skrýt nastavení"
+  },
+  "settingsIntro": {
+    "message": "Upravte vzhled a chování nové karty."
+  },
+  "aboutHint": {
+    "message": "Napište recenzi, ať se o Nice Speed Dials dozví víc lidí. I jedna věta o tom, proč rozšíření pořád používáte, může někomu pomoct se rozhodnout, jestli ho vyzkoušet."
+  },
+  "review": {
+    "message": "Napsat recenzi"
+  },
+  "support": {
+    "message": "Podpořit vývoj"
+  },
+  "supportHint": {
+    "message": "Pokud Nice Speed Dials používáte skoro každý den a chcete mě pozvat na kávu, děkuju. Díky vaší podpoře si můžu udělat čas na drobné opravy i na aktualizace, jako je tahle."
+  },
+  "releaseNotes": {
+    "message": "Poznámky k vydání"
+  },
+  "isHere": {
+    "message": "Verze $value$ je tady",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Podívejte se, co se na nové kartě změnilo."
+  },
+  "watch": {
+    "message": "Přehrát na YouTube"
+  },
+  "homeFolder": {
+    "message": "Výchozí složka"
+  },
+  "sourceHint": {
+    "message": "Tady se otevírají nové karty a ukládají odkazy přidané pravým tlačítkem. Změny se projeví i v záložkách."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (výchozí)"
+  },
+  "chooseFolder": {
+    "message": "Vybrat složku"
+  },
+  "restoreSource": {
+    "message": "Použít původní složku"
+  },
+  "sourceError": {
+    "message": "Složku nelze vybrat. Zkuste to znovu."
+  },
+  "loadError": {
+    "message": "Záložky nelze otevřít. Zkuste to znovu nebo v nastavení vyberte jinou složku."
+  },
+  "mainBg": {
+    "message": "Pozadí"
+  },
+  "bgHint": {
+    "message": "Obrázek nahradí barvu pozadí."
+  },
+  "dropImage": {
+    "message": "Přetáhněte sem obrázek nebo vyberte soubor."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Náhled pozadí"
+  },
+  "imageActive": {
+    "message": "Obrázek na pozadí je aktivní"
+  },
+  "customImage": {
+    "message": "Vlastní obrázek"
+  },
+  "imageHint": {
+    "message": "Obrázek nahradí barvu pozadí."
+  },
+  "removeImage": {
+    "message": "Odstranit obrázek na pozadí"
+  },
+  "imageError": {
+    "message": "Obrázek nelze použít"
+  },
+  "oneImage": {
+    "message": "Vyberte jeden obrázek."
+  },
+  "imageFile": {
+    "message": "Vyberte obrázkový soubor."
+  },
+  "tooLarge": {
+    "message": "Vyberte obrázek menší než 1,5 MB."
+  },
+  "tooSmall": {
+    "message": "Soubor je prázdný. Vyberte jiný."
+  },
+  "badFile": {
+    "message": "Obrázek nelze načíst. Vyberte jiný."
+  },
+  "fileExists": {
+    "message": "Obrázek už je vybraný."
+  },
+  "dim": {
+    "message": "Ztmavení pozadí"
+  },
+  "blur": {
+    "message": "Rozostření pozadí"
+  },
+  "textHint": {
+    "message": "Změní barvu textu na nové kartě."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Výchozí",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Vybrat barvu z obrazovky"
+  },
+  "dark": {
+    "message": "Tmavý režim"
+  },
+  "grid": {
+    "message": "Mřížka"
+  },
+  "gridHint": {
+    "message": "Nastavte počet sloupců. Řádky se přizpůsobí automaticky."
+  },
+  "layoutError": {
+    "message": "Rozvržení se nepodařilo uložit. Zkuste to znovu."
+  },
+  "responsive": {
+    "message": "Přizpůsobit sloupce oknu"
+  },
+  "responsiveHint": {
+    "message": "Když je málo místa, zobrazí se méně sloupců. Nastavený počet je maximum."
+  },
+  "foldersFirst": {
+    "message": "Nejdřív zobrazit složky"
+  },
+  "foldersFirstHint": {
+    "message": "Složky se zobrazí před odkazy. Pořadí záložek v prohlížeči se nezmění."
+  },
+  "size": {
+    "message": "Velikost zástupců"
+  },
+  "sizeHint": {
+    "message": "Nastavte prostor pro každého zástupce."
+  },
+  "radius": {
+    "message": "Zaoblení rohů"
+  },
+  "textSize": {
+    "message": "Velikost názvů"
+  },
+  "textSizeHint": {
+    "message": "Nastavte velikost písma. Nejnižší hodnota skryje názvy."
+  },
+  "showAdd": {
+    "message": "Zobrazit tlačítko Přidat"
+  },
+  "showSettings": {
+    "message": "Zobrazit tlačítko Nastavení"
+  },
+  "settingsHint": {
+    "message": "Nastavení otevřete také pravým tlačítkem na stránce."
+  },
+  "showSearch": {
+    "message": "Zobrazit rychlé hledání"
+  },
+  "remember": {
+    "message": "Pamatovat poslední složku"
+  },
+  "rememberHint": {
+    "message": "Otevírat nové karty v poslední otevřené složce."
+  },
+  "openNew": {
+    "message": "Otevírat odkazy na nové kartě"
+  },
+  "disableDrag": {
+    "message": "Zakázat přetahování"
+  },
+  "focusHint": {
+    "message": "Klávesy fungují na aktivní stránce. Klávesou Tab opustíte adresní řádek."
+  },
+  "navigate": {
+    "message": "Pohyb mezi zástupci"
+  },
+  "escapeHint": {
+    "message": "Zavřít hledání nebo přejít o úroveň výš"
+  },
+  "aboutSetting": {
+    "message": "Informace · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Výchozí nastavení · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Přidat položku"
+  },
+  "addLabel": {
+    "message": "Přidat zástupce nebo složku"
+  },
+  "getStarted": {
+    "message": "Začněte přidáním zástupce nebo složky."
+  },
+  "folderPath": {
+    "message": "Cesta ke složce"
+  },
+  "openFolder": {
+    "message": "Otevřít složku „$value$“",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Otevřít „$value$“",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Akce pro „$value$“",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Otevřít vše na nových kartách"
+  },
+  "copyName": {
+    "message": "$value$ (kopie)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Odstraněno: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Zkontrolujte původní složku a zkuste obnovení znovu."
+  },
+  "copyError": {
+    "message": "Položku se nepodařilo zkopírovat."
+  },
+  "moveError": {
+    "message": "Položku se nepodařilo přesunout."
+  },
+  "metadataError": {
+    "message": "Záložky uloženy, některá nastavení složek se neuložila."
+  },
+  "saveError": {
+    "message": "Uložení se nezdařilo. Zkontrolujte složku a zkuste to znovu."
+  },
+  "deleteError": {
+    "message": "Odstranění se nezdařilo. Zkuste to znovu."
+  },
+  "addAnyway": {
+    "message": "Přesto přidat"
+  },
+  "editFolder": {
+    "message": "Upravit složku"
+  },
+  "deleteFolder": {
+    "message": "Odstranit složku"
+  },
+  "deleteDial": {
+    "message": "Odstranit zástupce"
+  },
+  "addHint": {
+    "message": "Vyberte, co do složky přidat."
+  },
+  "deleteHint": {
+    "message": "Položka se odstraní i ze záložek."
+  },
+  "editFolderHint": {
+    "message": "Změňte název nebo ikonu složky."
+  },
+  "editDialHint": {
+    "message": "Změňte název, adresu nebo složku."
+  },
+  "keepFolder": {
+    "message": "Ponechat složku"
+  },
+  "keepDial": {
+    "message": "Ponechat zástupce"
+  },
+  "confirmFolder": {
+    "message": "Odstranit „$value$“ včetně obsahu?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Odstranit „$value$“?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Typ položky"
+  },
+  "dial": {
+    "message": "Zástupce"
+  },
+  "folderName": {
+    "message": "Název složky"
+  },
+  "enterFolder": {
+    "message": "Zadejte název složky."
+  },
+  "enterDial": {
+    "message": "Zadejte název zástupce."
+  },
+  "enterAddress": {
+    "message": "Zadejte webovou adresu."
+  },
+  "invalidAddress": {
+    "message": "Zadejte platnou adresu, např. https://example.com."
+  },
+  "folderIcon": {
+    "message": "Ikona složky"
+  },
+  "available": {
+    "message": "K dispozici: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Hledat ikony"
+  },
+  "noIcons": {
+    "message": "Pro „$value$“ nebyly nalezeny žádné ikony.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Ikony složek"
+  },
+  "more": {
+    "message": "Zobrazit dalších $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Zavřít nastavení"
+  },
+  "general": {
+    "message": "Obecné"
+  },
+  "appearance": {
+    "message": "Vzhled"
+  },
+  "layout": {
+    "message": "Rozložení"
+  },
+  "languageCode": {
+    "message": "cs"
+  }
+}

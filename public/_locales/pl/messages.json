@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "Nowa karta"
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "language": {
+    "message": "Język"
+  },
+  "browserLanguage": {
+    "message": "Język przeglądarki"
+  },
+  "languageError": {
+    "message": "Nie udało się zmienić języka. Spróbuj ponownie."
+  },
+  "openSettings": {
+    "message": "Otwórz ustawienia"
+  },
+  "close": {
+    "message": "Zamknij"
+  },
+  "about": {
+    "message": "Informacje"
+  },
+  "whatsNew": {
+    "message": "Co nowego w wersji $value$?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Automatycznie"
+  },
+  "presets": {
+    "message": "Domyślne"
+  },
+  "bgColor": {
+    "message": "Kolor tła"
+  },
+  "textColor": {
+    "message": "Kolor tekstu"
+  },
+  "or": {
+    "message": "LUB"
+  },
+  "upload": {
+    "message": "Prześlij obraz"
+  },
+  "chooseImage": {
+    "message": "Wybierz plik"
+  },
+  "replace": {
+    "message": "Zastąp"
+  },
+  "reset": {
+    "message": "Przywróć domyślne"
+  },
+  "resetAll": {
+    "message": "Zresetuj ustawienia"
+  },
+  "columns": {
+    "message": "Kolumny"
+  },
+  "none": {
+    "message": "Brak"
+  },
+  "shortcuts": {
+    "message": "Skróty"
+  },
+  "openItem": {
+    "message": "Otwórz"
+  },
+  "home": {
+    "message": "Strona główna"
+  },
+  "search": {
+    "message": "Przeszukaj zakładki"
+  },
+  "noResults": {
+    "message": "Nie znaleziono wyników"
+  },
+  "undo": {
+    "message": "Cofnij"
+  },
+  "retry": {
+    "message": "Spróbuj ponownie"
+  },
+  "folder": {
+    "message": "Folder"
+  },
+  "untitled": {
+    "message": "Bez tytułu"
+  },
+  "empty": {
+    "message": "Ten folder jest pusty"
+  },
+  "duplicateWarning": {
+    "message": "Skrót już istnieje"
+  },
+  "edit": {
+    "message": "Edytuj"
+  },
+  "delete": {
+    "message": "Usuń"
+  },
+  "duplicate": {
+    "message": "Duplikuj"
+  },
+  "addDial": {
+    "message": "Dodaj skrót"
+  },
+  "addFolder": {
+    "message": "Dodaj folder"
+  },
+  "editDial": {
+    "message": "Edytuj skrót"
+  },
+  "saveChanges": {
+    "message": "Zapisz zmiany"
+  },
+  "discard": {
+    "message": "Odrzuć"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "webAddress": {
+    "message": "Adres URL"
+  },
+  "dialName": {
+    "message": "Pseudonim"
+  },
+  "description": {
+    "message": "Dostosuj nową kartę, uporządkuj skróty w folderach i korzystaj z synchronizacji zakładek w przeglądarce."
+  },
+  "addPage": {
+    "message": "Dodaj do Speed Dials"
+  },
+  "addLink": {
+    "message": "Zapisz link w Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Pokaż lub ukryj ustawienia"
+  },
+  "settingsIntro": {
+    "message": "Dostosuj wygląd i działanie nowej karty."
+  },
+  "aboutHint": {
+    "message": "Napisz opinię, żeby więcej osób dowiedziało się o Nice Speed Dials. Nawet jedno zdanie o tym, dlaczego nadal korzystasz z rozszerzenia, może pomóc komuś zdecydować, czy warto je wypróbować."
+  },
+  "review": {
+    "message": "Napisz opinię"
+  },
+  "support": {
+    "message": "Wesprzyj rozwój"
+  },
+  "supportHint": {
+    "message": "Jeśli korzystasz z Nice Speed Dials prawie codziennie i masz ochotę postawić mi kawę, dziękuję! Dzięki Twojemu wsparciu mam czas na drobne poprawki i na aktualizacje takie jak ta."
+  },
+  "releaseNotes": {
+    "message": "Informacje o wersji"
+  },
+  "isHere": {
+    "message": "Wersja $value$ jest dostępna",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "Zobacz, co zmieniło się na stronie nowej karty."
+  },
+  "watch": {
+    "message": "Obejrzyj w YouTube"
+  },
+  "homeFolder": {
+    "message": "Folder startowy"
+  },
+  "sourceHint": {
+    "message": "Tu otwierają się nowe karty i trafiają linki zapisane prawym przyciskiem myszy. Zmiany dotyczą też zakładek."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (domyślny)"
+  },
+  "chooseFolder": {
+    "message": "Wybierz folder"
+  },
+  "restoreSource": {
+    "message": "Użyj folderu domyślnego"
+  },
+  "sourceError": {
+    "message": "Nie udało się wybrać folderu. Spróbuj ponownie."
+  },
+  "loadError": {
+    "message": "Brak dostępu do zakładek. Spróbuj ponownie lub wybierz inny folder w ustawieniach."
+  },
+  "mainBg": {
+    "message": "Tło"
+  },
+  "bgHint": {
+    "message": "Obraz zastępuje kolor tła."
+  },
+  "dropImage": {
+    "message": "Upuść tu obraz lub wybierz plik."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, GIF ≤ 1.5 MB"
+  },
+  "preview": {
+    "message": "Podgląd tła"
+  },
+  "imageActive": {
+    "message": "Obraz tła jest aktywny"
+  },
+  "customImage": {
+    "message": "Własny obraz"
+  },
+  "imageHint": {
+    "message": "Obraz zastępuje kolor tła."
+  },
+  "removeImage": {
+    "message": "Usuń obraz tła"
+  },
+  "imageError": {
+    "message": "Nie można użyć tego obrazu"
+  },
+  "oneImage": {
+    "message": "Wybierz jeden obraz."
+  },
+  "imageFile": {
+    "message": "Wybierz plik obrazu."
+  },
+  "tooLarge": {
+    "message": "Wybierz obraz mniejszy niż 1,5 MB."
+  },
+  "tooSmall": {
+    "message": "Plik jest pusty. Wybierz inny."
+  },
+  "badFile": {
+    "message": "Nie można odczytać obrazu. Wybierz inny."
+  },
+  "fileExists": {
+    "message": "Ten obraz jest już wybrany."
+  },
+  "dim": {
+    "message": "Przyciemnienie tła"
+  },
+  "blur": {
+    "message": "Rozmycie tła"
+  },
+  "textHint": {
+    "message": "Zmienia kolor tekstu na nowej karcie."
+  },
+  "hex": {
+    "message": "$value$ (HEX)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ · Domyślne",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Pobierz kolor z ekranu"
+  },
+  "dark": {
+    "message": "Tryb ciemny"
+  },
+  "grid": {
+    "message": "Siatka"
+  },
+  "gridHint": {
+    "message": "Ustaw liczbę kolumn. Wiersze dopasują się automatycznie."
+  },
+  "layoutError": {
+    "message": "Nie udało się zapisać układu. Spróbuj ponownie."
+  },
+  "responsive": {
+    "message": "Dopasuj kolumny do okna"
+  },
+  "responsiveHint": {
+    "message": "Gdy brakuje miejsca, widać mniej kolumn. Wybrana liczba kolumn to maksimum."
+  },
+  "foldersFirst": {
+    "message": "Najpierw pokazuj foldery"
+  },
+  "foldersFirstHint": {
+    "message": "Wyświetla foldery przed linkami bez zmiany kolejności zakładek w przeglądarce."
+  },
+  "size": {
+    "message": "Rozmiar skrótów"
+  },
+  "sizeHint": {
+    "message": "Określ miejsce zajmowane przez skrót."
+  },
+  "radius": {
+    "message": "Zaokrąglenie rogów"
+  },
+  "textSize": {
+    "message": "Rozmiar tytułów"
+  },
+  "textSizeHint": {
+    "message": "Ustaw rozmiar tekstu lub wybierz minimum, aby ukryć tytuły."
+  },
+  "showAdd": {
+    "message": "Pokaż przycisk dodawania"
+  },
+  "showSettings": {
+    "message": "Pokaż przycisk ustawień"
+  },
+  "settingsHint": {
+    "message": "Ustawienia możesz też otworzyć prawym przyciskiem myszy na stronie."
+  },
+  "showSearch": {
+    "message": "Pokaż szybkie wyszukiwanie"
+  },
+  "remember": {
+    "message": "Zapamiętaj ostatni folder"
+  },
+  "rememberHint": {
+    "message": "Otwieraj nowe karty w ostatnio używanym folderze."
+  },
+  "openNew": {
+    "message": "Otwieraj linki w nowej karcie"
+  },
+  "disableDrag": {
+    "message": "Wyłącz przeciąganie"
+  },
+  "focusHint": {
+    "message": "Skróty działają na aktywnej stronie. Naciśnij Tab, aby opuścić pasek adresu."
+  },
+  "navigate": {
+    "message": "Przechodzenie między skrótami"
+  },
+  "escapeHint": {
+    "message": "Zamknij wyszukiwanie lub przejdź poziom wyżej"
+  },
+  "aboutSetting": {
+    "message": "Informacje · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Przywróć domyślne · $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "+1"
+  },
+  "decrement": {
+    "message": "−1"
+  },
+  "addItem": {
+    "message": "Dodaj element"
+  },
+  "addLabel": {
+    "message": "Dodaj skrót lub folder"
+  },
+  "getStarted": {
+    "message": "Dodaj skrót lub folder, aby rozpocząć."
+  },
+  "folderPath": {
+    "message": "Ścieżka folderu"
+  },
+  "openFolder": {
+    "message": "Otwórz folder „$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Otwórz „$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Działania dla „$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Otwórz wszystko w nowych kartach"
+  },
+  "copyName": {
+    "message": "$value$ (kopia)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Usunięto „$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Sprawdź pierwotny folder i ponów przywracanie."
+  },
+  "copyError": {
+    "message": "Nie udało się powielić elementu."
+  },
+  "moveError": {
+    "message": "Nie udało się przenieść elementu."
+  },
+  "metadataError": {
+    "message": "Zakładki zapisano, ale nie wszystkie ustawienia folderów."
+  },
+  "saveError": {
+    "message": "Błąd zapisu. Sprawdź folder i spróbuj ponownie."
+  },
+  "deleteError": {
+    "message": "Błąd usuwania. Spróbuj ponownie."
+  },
+  "addAnyway": {
+    "message": "Dodaj mimo to"
+  },
+  "editFolder": {
+    "message": "Edytuj folder"
+  },
+  "deleteFolder": {
+    "message": "Usuń folder"
+  },
+  "deleteDial": {
+    "message": "Usuń skrót"
+  },
+  "addHint": {
+    "message": "Wybierz, co chcesz dodać do folderu."
+  },
+  "deleteHint": {
+    "message": "Element zostanie także usunięty z zakładek."
+  },
+  "editFolderHint": {
+    "message": "Zmień nazwę lub ikonę folderu."
+  },
+  "editDialHint": {
+    "message": "Zmień nazwę, adres lub folder."
+  },
+  "keepFolder": {
+    "message": "Zachowaj folder"
+  },
+  "keepDial": {
+    "message": "Zachowaj skrót"
+  },
+  "confirmFolder": {
+    "message": "Usunąć „$value$” wraz z zawartością?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Usunąć „$value$”?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Typ elementu"
+  },
+  "dial": {
+    "message": "Skrót"
+  },
+  "folderName": {
+    "message": "Nazwa folderu"
+  },
+  "enterFolder": {
+    "message": "Podaj nazwę folderu."
+  },
+  "enterDial": {
+    "message": "Podaj nazwę skrótu."
+  },
+  "enterAddress": {
+    "message": "Wpisz adres internetowy."
+  },
+  "invalidAddress": {
+    "message": "Podaj prawidłowy adres, np. https://example.com."
+  },
+  "folderIcon": {
+    "message": "Ikona folderu"
+  },
+  "available": {
+    "message": "Dostępne: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Szukaj ikon"
+  },
+  "noIcons": {
+    "message": "Nie znaleziono ikon dla „$value$”.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Ikony folderów"
+  },
+  "more": {
+    "message": "Pokaż więcej ($value$)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Zamknij ustawienia"
+  },
+  "general": {
+    "message": "Ogólne"
+  },
+  "appearance": {
+    "message": "Wygląd"
+  },
+  "layout": {
+    "message": "Układ"
+  },
+  "languageCode": {
+    "message": "pl"
+  }
+}

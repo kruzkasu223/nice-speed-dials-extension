@@ -1,7 +1,12 @@
 import { defineBackground } from "wxt/utils/define-background"
 import { storage } from "wxt/utils/storage"
 import { browser, type Browser } from "wxt/browser"
-import { findOrCreateSpeedDialsFolder } from "~/utils/speedDialBookmarks"
+import { translate, watchLanguage } from "~/utils/language"
+import {
+  findOrCreateSpeedDialsFolder,
+  hasUrl,
+  sourceFolderId,
+} from "~/utils/speedDialBookmarks"
 
 const UNINSTALL_SURVEY_FORM_URL = "https://tally.so/r/68Bjoe"
 
@@ -24,10 +29,7 @@ export default defineBackground(() => {
       return
     }
 
-    await browser.tabs.create({
-      // @ts-expect-error - getURL is defined per-project, but not inside the package
-      url: browser.runtime.getURL("/update.html"),
-    })
+    await browser.tabs.create({ url: browser.runtime.getURL("/update.html") })
   })
 
   const contextMenuHandler = async (
@@ -39,48 +41,64 @@ export default defineBackground(() => {
       await toggleSettingsDrawer.setValue(!currentValue)
     }
 
-    if (info.menuItemId === "addToSpeedDials") {
-      const url = tab?.url ?? info.pageUrl
-      if (!url) return
-      const title = tab?.title?.trim() || new URL(url).hostname || url
-      const folder = await findOrCreateSpeedDialsFolder()
-      await browser.bookmarks.create({ parentId: folder.id, title, url })
+    const link = info.menuItemId === "addLink"
+    if (!link && info.menuItemId !== "addToSpeedDials") return
+    const url = link ? info.linkUrl : (tab?.url ?? info.pageUrl)
+    if (!url) return
+    const title = (!link && tab?.title?.trim()) || new URL(url).hostname || url
+    let duplicate = false
+    try {
+      const source = await sourceFolderId.getValue()
+      const folder = await findOrCreateSpeedDialsFolder(source)
+      const [tree] = await browser.bookmarks.getSubTree(folder.id)
+      if (!tree) throw new Error("Missing source")
+      duplicate = hasUrl(tree, url)
+      if (!duplicate && (await sourceFolderId.getValue()) === source) {
+        await browser.bookmarks.create({ parentId: folder.id, title, url })
+        return
+      }
+    } catch (error) {
+      console.error("Bookmark save failed", error)
     }
+    // Review duplicates and retry failed saves in the regular editor. Keep
+    // private addresses out of the extension URL and persistent storage.
+    const key = "save-" + crypto.randomUUID()
+    await browser.storage.session.set({ [key]: { title, url, duplicate } })
+    await browser.tabs.create({
+      url: browser.runtime.getURL("/newtab.html") + "#" + key,
+    })
   }
 
   browser.contextMenus.onClicked.addListener(contextMenuHandler)
 
-  try {
-    browser.contextMenus.removeAll().then(() => {
-      browser.contextMenus.create({
-        title: "Toggle Settings",
-        id: "toggleSettings",
-        contexts: ["all"],
-        documentUrlPatterns: [
-          // @ts-expect-error - getURL is defined per-project, but not inside the package
-          browser.runtime.getURL("/newtab.html"),
-          // @ts-expect-error - getURL is defined per-project, but not inside the package
-          browser.runtime.getURL("/"),
-        ],
-      })
+  let menuUpdates = Promise.resolve()
+  watchLanguage((messages) => {
+    menuUpdates = menuUpdates
+      .then(async () => {
+        await browser.contextMenus.removeAll()
+        browser.contextMenus.create({
+          title: translate(messages, "toggleSettings"),
+          id: "toggleSettings",
+          contexts: ["all"],
+          documentUrlPatterns: [
+            browser.runtime.getURL("/newtab.html"),
+            browser.runtime.getURL("/"),
+          ],
+        })
 
-      browser.contextMenus.create({
-        title: "Add to Speed Dials",
-        id: "addToSpeedDials",
-        contexts: ["all"],
-        documentUrlPatterns: [
-          "<all_urls>",
-          // not working in firefox
-          // "http://*/*",
-          // "https://*/*",
-          // "file:///*",
-          // "ftp://*/*",
-          // "mailto:*",
-          // "tel:*",
-          // "ws://*/*",
-          // "wss://*/*",
-        ],
+        browser.contextMenus.create({
+          title: translate(messages, "addPage"),
+          id: "addToSpeedDials",
+          contexts: ["page", "selection", "image", "video", "audio", "frame"],
+          documentUrlPatterns: ["<all_urls>"],
+        })
+        browser.contextMenus.create({
+          title: translate(messages, "addLink"),
+          id: "addLink",
+          contexts: ["link"],
+          targetUrlPatterns: ["http://*/*", "https://*/*", "ftp://*/*"],
+        })
       })
-    })
-  } catch {}
+      .catch(console.error)
+  })
 })

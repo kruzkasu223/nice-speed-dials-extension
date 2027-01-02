@@ -1,5 +1,18 @@
-import { removeFolderLayouts } from "./useFolderLayout"
-import { findOrCreateSpeedDialsFolder } from "~/utils/speedDialBookmarks"
+import {
+  getFolderColumns,
+  setFolderColumns,
+  removeFolderLayouts,
+} from "./useFolderLayout"
+import { t } from "~/utils/i18n"
+import {
+  findOrCreateSpeedDialsFolder,
+  requireDescendant,
+  isWritable,
+  isFolder,
+  isSeparator,
+  sourceFolderId,
+  DEFAULT_SPEED_DIALS_FOLDER_NAME,
+} from "~/utils/speedDialBookmarks"
 import {
   batch,
   createEffect,
@@ -8,12 +21,12 @@ import {
   onCleanup,
 } from "solid-js"
 import { createStore, reconcile } from "solid-js/store"
-// import { notify } from '~/components/Toast'
 import { getGridDimensions } from "~/utils"
 import { createRefreshScheduler } from "~/utils/createRefreshScheduler"
 import { type Browser, browser } from "wxt/browser"
 import { lastOpenedFolderId, rememberLastFolder } from "./useSettings"
 import {
+  DEFAULT_FOLDER_ICON,
   getFolderIcon,
   removeFolderIcons,
   setFolderIcon,
@@ -44,6 +57,8 @@ export const SETTINGS_SPEED_DIALS_ITEM: BookmarkDataType = {
   syncing: false,
 }
 
+const [activeSource, setActiveSource] = createSignal<string | null>(null)
+const [loadError, setLoadError] = createSignal(false)
 const [defaultSpeedDialsFolder, setDefaultSpeedDialsFolder] =
   createSignal<BookmarkDataType>()
 const [currentFolder, setCurrentFolder] = createSignal<BookmarkDataType>()
@@ -65,18 +80,20 @@ const speedDialsGrid = createMemo(() => {
 })
 
 const getDefaultSpeedDialsFolder = async () => {
+  const source = activeSource()
   const cachedFolder = defaultSpeedDialsFolder()
 
   if (cachedFolder) {
     try {
       const [folder] = await browser.bookmarks.get(cachedFolder.id)
-      if (folder && !folder.url) return folder
+      if (folder && isFolder(folder) && isWritable(folder)) return folder
     } catch {
       setDefaultSpeedDialsFolder(undefined)
     }
   }
 
-  const folder = await findOrCreateSpeedDialsFolder()
+  const folder = await findOrCreateSpeedDialsFolder(source)
+  if (source !== activeSource()) throw new Error("Source changed")
   setDefaultSpeedDialsFolder(folder)
   return folder
 }
@@ -95,7 +112,9 @@ const getFolderSnapshot = async () => {
   const pending = [tree]
   while (pending.length) {
     const node = pending.pop()!
-    if (node.url) continue
+    if (!isFolder(node)) continue
+    if (node.children)
+      node.children = node.children.filter((child) => !isSeparator(child))
     index.set(node.id, node)
     for (const child of node.children ?? []) {
       if (!child.url) pending.push(child)
@@ -119,7 +138,9 @@ const getFolderPath = (folderId: string, root: BookmarkDataType) => {
 
 const loadSpeedDials = async (folderId?: string, recordNavigation = false) => {
   const previousFolderId = currentFolder()?.id
+  const source = activeSource()
   const nextTree = await getFolderSnapshot()
+  if (source !== activeSource()) return
   const requestedFolderId = folderId ?? currentFolder()?.id ?? nextTree.id
   const nextPath = getFolderPath(requestedFolderId, nextTree)
   const nextFolder = nextPath.at(-1) ?? nextTree
@@ -131,6 +152,7 @@ const loadSpeedDials = async (folderId?: string, recordNavigation = false) => {
   // Publish a complete view at once: old items must never use the new
   // folder's columns or appear underneath its breadcrumb while loading.
   batch(() => {
+    setLoadError(false)
     setCurrentFolder(nextFolder)
     setFolderPath(nextPath)
     setFolderTree(nextTree)
@@ -141,17 +163,24 @@ const loadSpeedDials = async (folderId?: string, recordNavigation = false) => {
   if (
     resolvedFolderId &&
     previousFolderId !== resolvedFolderId &&
-    (await rememberLastFolder.getValue())
+    (await rememberLastFolder.getValue()) &&
+    source === activeSource()
   ) {
     await lastOpenedFolderId.setValue(resolvedFolderId)
   }
+  if (source !== activeSource()) return
   const state = {
     ...window.history.state,
     speedDialsFolderId: resolvedFolderId,
+    speedDialsSource: source,
+  }
+  if (previousFolderId !== resolvedFolderId && previousFolderId) {
+    window.scrollTo(0, 0)
   }
   if (recordNavigation && previousFolderId !== resolvedFolderId) {
-    window.history.pushState(state, "")
+    window.history.pushState({ ...state, scroll: [0, 0] }, "")
   } else if (
+    !previousFolderId ||
     !window.history.state?.speedDialsFolderId ||
     window.history.state.speedDialsFolderId === (folderId ?? previousFolderId)
   ) {
@@ -163,9 +192,15 @@ const loadSpeedDials = async (folderId?: string, recordNavigation = false) => {
 // Keep rapid navigation and bookmark refreshes in order.
 let folderLoadQueue: Promise<void> = Promise.resolve()
 const getSpeedDials = (folderId?: string, recordNavigation = false) => {
-  const load = folderLoadQueue.then(() =>
-    loadSpeedDials(folderId, recordNavigation)
-  )
+  const source = activeSource()
+  const load = folderLoadQueue.then(async () => {
+    if (source !== activeSource()) return
+    try {
+      await loadSpeedDials(folderId, recordNavigation)
+    } catch (error) {
+      if (source === activeSource()) throw error
+    }
+  })
   folderLoadQueue = load.catch(() => {})
   return load
 }
@@ -176,7 +211,11 @@ const openFolder = async (folder: BookmarkDataType) => {
 }
 
 const navigateToFolder = async (folderId: string) => {
-  await getSpeedDials(folderId, true)
+  window.history.replaceState(
+    { ...window.history.state, scroll: [scrollX, scrollY] },
+    ""
+  )
+  await getSpeedDials(folderId, true).catch(reportLoadError)
 }
 
 const navigateToParentFolder = async () => {
@@ -185,9 +224,13 @@ const navigateToParentFolder = async () => {
   if (parent) await navigateToFolder(parent.id)
 }
 
+const reportLoadError = (error: unknown) => {
+  console.error("Unable to load speed dials", error)
+  setLoadError(true)
+}
 const bookmarkRefresh = createRefreshScheduler(
   () => getSpeedDials(),
-  (error) => console.error("Unable to refresh speed dials", error)
+  reportLoadError
 )
 const handleBookmarkChange = () => {
   treeVersion++
@@ -220,145 +263,293 @@ const removeBookmarkEventListeners = () => {
   bookmarkRefresh.dispose()
 }
 
-const addNewSpeedDial = async (values?: SpeedDialValues, parentId?: string) => {
-  const title = values?.title?.trim()
-  const url = values?.url
-  const icon = values?.icon
-  if (!title) return
+const [noticeKey, setNotice] = createSignal<
+  "metadataError" | "undoError" | "copyError" | "moveError" | ""
+>("")
+const notice = () => {
+  const key = noticeKey()
+  return key && t(key)
+}
+const [undoEntry, setUndoEntry] = createSignal<{
+  snapshot: BookmarkDataType
+  metadata: Metadata
+  rootId: string
+}>()
+const [restoring, setRestoring] = createSignal(false)
 
-  const root = await getDefaultSpeedDialsFolder()
-  const destinationId =
-    values?.parentId ?? parentId ?? currentFolder()?.id ?? root.id
+const requireRoot = async () => {
+  const root = defaultSpeedDialsFolder()
+  const source = activeSource()
+  if (
+    !root ||
+    loadError() ||
+    (await sourceFolderId.getValue()) !== source ||
+    root !== defaultSpeedDialsFolder() ||
+    (source && root.id !== source)
+  ) {
+    throw new Error("Source changed")
+  }
+  return root
+}
 
-  try {
-    const created = await browser.bookmarks.create({
-      parentId: destinationId,
-      title,
-      ...(url ? { url } : {}),
+async function checkedItem(id: string, root: BookmarkDataType) {
+  if (id === root.id) throw new Error("Cannot modify Home")
+  const [node] = await browser.bookmarks.get(id)
+  if (
+    !node ||
+    !node.parentId ||
+    !isWritable(node) ||
+    node.folderType ||
+    (isFolder(node) && node.title === DEFAULT_SPEED_DIALS_FOLDER_NAME)
+  )
+    throw new Error("Protected item")
+  await requireDescendant(node.parentId, root.id)
+  return node
+}
+
+async function checkDestination(id: string, root: BookmarkDataType) {
+  if (!folderIndex.has(id)) throw new Error("Missing destination")
+  await requireDescendant(id, root.id)
+}
+
+const addNewSpeedDial = async (values: SpeedDialValues) => {
+  const root = await requireRoot()
+  const parentId = values.parentId ?? currentFolder()?.id ?? root.id
+  await checkDestination(parentId, root)
+  const created = await browser.bookmarks.create({
+    parentId,
+    title: values.title!.trim(),
+    ...(values.url ? { url: values.url } : {}),
+  })
+  if (!values.url && values.icon && values.icon !== DEFAULT_FOLDER_ICON) {
+    // Never prompt the user to retry a successful bookmark creation.
+    await setFolderIcon(created.id, values.icon).catch(() =>
+      setNotice("metadataError")
+    )
+  }
+}
+
+const editSpeedDial = async (values: SpeedDialValues) => {
+  const root = await requireRoot()
+  const current = await checkedItem(values.id!, root)
+  const destination = values.parentId
+  const moving = destination && current.parentId !== destination
+  if (moving) await checkDestination(destination, root)
+  await browser.bookmarks.update(current.id, {
+    title: values.title!.trim(),
+    ...(values.url ? { url: values.url } : {}),
+  })
+  if (moving)
+    await browser.bookmarks.move(current.id, { parentId: destination })
+  if (!values.url) await setFolderIcon(current.id, values.icon)
+}
+
+type Metadata = Map<string, { icon: string; columns?: number }>
+function captureMetadata(
+  node: BookmarkDataType,
+  metadata: Metadata = new Map()
+) {
+  if (isFolder(node)) {
+    metadata.set(node.id, {
+      icon: getFolderIcon(node.id),
+      columns: getFolderColumns(node.id),
     })
-
-    if (!url) await setFolderIcon(created.id, icon)
-  } catch (error) {
-    // notify().error({ title: 'Error!!', description: error.message })
-    console.error("Unable to create speed dial", error)
+    for (const child of node.children ?? []) captureMetadata(child, metadata)
   }
+  return metadata
 }
 
-const editSpeedDial = async (values?: SpeedDialValues) => {
-  const title = values?.title?.trim()
-  const id = values?.id
-  const url = values?.url
-  const icon = values?.icon
-  if (!id || !title) return
-
-  try {
-    const [current] = await browser.bookmarks.get(id)
-    await browser.bookmarks.update(id, { title, ...(url ? { url } : {}) })
-
-    if (values?.parentId && current?.parentId !== values.parentId) {
-      await browser.bookmarks.move(id, { parentId: values.parentId })
-    }
-
-    if (!url) await setFolderIcon(id, icon)
-  } catch (error) {
-    // notify().error({ title: 'Error!!', description: error.message })
-    console.error("Unable to edit speed dial", error)
-  }
+// The chosen Home may be an ancestor of the original v8 folder.
+function checkProtectedTree(node: BookmarkDataType) {
+  if (!isFolder(node)) return
+  if (node.title === DEFAULT_SPEED_DIALS_FOLDER_NAME || !isWritable(node))
+    throw new Error("Protected folder")
+  node.children?.forEach(checkProtectedTree)
 }
 
-const getFolderIds = (node?: BookmarkDataType): string[] => {
-  if (!node || node.url) return []
-  return [
-    node.id,
-    ...(node.children?.flatMap((child) => getFolderIds(child)) ?? []),
-  ]
+const deleteSpeedDial = async (values: SpeedDialValues) => {
+  const root = await requireRoot()
+  const item = await checkedItem(values.id!, root)
+  const snapshot = item.url
+    ? item
+    : (await browser.bookmarks.getSubTree(item.id))[0]
+  if (!snapshot) throw new Error("Missing bookmark")
+  if (snapshot.parentId !== item.parentId || root !== defaultSpeedDialsFolder())
+    throw new Error("Folder changed")
+  checkProtectedTree(snapshot)
+  const metadata = captureMetadata(snapshot)
+  if (item.url) await browser.bookmarks.remove(item.id)
+  else await browser.bookmarks.removeTree(item.id)
+  if (root === defaultSpeedDialsFolder())
+    setUndoEntry({ snapshot, metadata, rootId: root.id })
+  const ids = [...metadata.keys()]
+  if (ids.length)
+    await Promise.all([removeFolderIcons(ids), removeFolderLayouts(ids)]).catch(
+      () => setNotice("metadataError")
+    )
 }
 
-const deleteSpeedDial = async (values?: SpeedDialValues) => {
-  const id = values?.id
-  const url = values?.url
-  if (!id) return
-
-  try {
-    const folderIds = url
-      ? []
-      : getFolderIds((await browser.bookmarks.getSubTree(id))[0])
-
-    if (url) {
-      await browser.bookmarks.remove(id)
-    } else {
-      await browser.bookmarks.removeTree(id)
-      await Promise.all([
-        removeFolderIcons(folderIds),
-        removeFolderLayouts(folderIds),
-      ])
-    }
-  } catch (error) {
-    // notify().error({ title: 'Error!!', description: error.message })
-    console.error("Unable to delete speed dial", error)
-  }
-}
-
-const copyBookmarkTree = async (
+// Create in sibling order. Only roll back nodes created by this operation.
+// A metadata write failure must never remove a successfully restored bookmark.
+async function copyBookmarkTree(
   source: BookmarkDataType,
   parentId: string,
-  title = source.title
-) => {
-  const copy = await browser.bookmarks.create({
-    parentId,
-    title,
-    ...(source.url ? { url: source.url } : {}),
-  })
-
-  if (!source.url) {
-    await setFolderIcon(copy.id, getFolderIcon(source.id))
-    for (const child of source.children ?? []) {
-      await copyBookmarkTree(child, copy.id)
-    }
+  metadata: Metadata,
+  title: string,
+  index?: number
+) {
+  const mapped = new Map<string, string>()
+  const createdItems: BookmarkDataType[] = []
+  const copy = async (item: BookmarkDataType, parent: string) => {
+    const created = await browser.bookmarks.create({
+      parentId: parent,
+      title: item === source ? title : item.title,
+      ...(item === source && index != null ? { index } : {}),
+      ...(item.url ? { url: item.url } : {}),
+      ...(isSeparator(item) ? { type: "separator" as const } : {}),
+    })
+    createdItems.push(created)
+    if (isFolder(item)) mapped.set(item.id, created.id)
+    for (const child of item.children ?? []) await copy(child, created.id)
   }
-
-  return copy
+  try {
+    await copy(source, parentId)
+  } catch (error) {
+    // External edits can arrive while a long copy is running. Work from
+    // leaves to root and use non-recursive removal, which rejects folders
+    // containing another tab's bookmarks. Leave moved or edited items alone.
+    for (const item of createdItems.reverse()) {
+      try {
+        const [current] = await browser.bookmarks.get(item.id)
+        if (
+          current &&
+          current.parentId === item.parentId &&
+          current.title === item.title &&
+          current.url === item.url
+        )
+          await browser.bookmarks.remove(item.id)
+      } catch {
+        // Already gone, no longer writable, or no longer empty.
+      }
+    }
+    throw error
+  }
+  try {
+    for (const [oldId, newId] of mapped) {
+      const settings = metadata.get(oldId)
+      if (settings && settings.icon !== DEFAULT_FOLDER_ICON)
+        await setFolderIcon(newId, settings.icon)
+      if (settings?.columns) await setFolderColumns(newId, settings.columns)
+    }
+  } catch {
+    setNotice("metadataError")
+  }
 }
 
-const duplicateSpeedDial = async (values?: Partial<BookmarkDataType>) => {
-  if (!values?.id || !values.title) return
-
-  const root = await getDefaultSpeedDialsFolder()
-  const destinationId = values.parentId ?? currentFolder()?.id ?? root.id
-
+const undoDeletion = async () => {
+  const entry = undoEntry()
+  if (!entry || restoring()) return
+  setRestoring(true)
   bookmarkRefresh.pause()
   try {
-    const [source] = await browser.bookmarks.getSubTree(values.id)
-    if (source) {
-      await copyBookmarkTree(source, destinationId, `${source.title} (copy)`)
-    }
-  } catch (error) {
-    console.error("Unable to duplicate speed dial", error)
+    const root = await requireRoot()
+    const { snapshot, metadata } = entry
+    if (root.id !== entry.rootId || !snapshot.parentId)
+      throw new Error("Changed source")
+    await requireDescendant(snapshot.parentId, root.id)
+    const siblings = await browser.bookmarks.getChildren(snapshot.parentId)
+    await copyBookmarkTree(
+      snapshot,
+      snapshot.parentId,
+      metadata,
+      snapshot.title,
+      Math.min(snapshot.index ?? siblings.length, siblings.length)
+    )
+    if (undoEntry() === entry) setUndoEntry()
+    if (noticeKey() === "undoError") setNotice("")
+  } catch {
+    setNotice("undoError")
+  } finally {
+    setRestoring(false)
+    bookmarkRefresh.resume()
+  }
+}
+
+const duplicateSpeedDial = async (values: Partial<BookmarkDataType>) => {
+  bookmarkRefresh.pause()
+  try {
+    const root = await requireRoot()
+    const item = await checkedItem(values.id!, root)
+    const [source] = await browser.bookmarks.getSubTree(item.id)
+    if (!source) throw new Error("Missing bookmark")
+    checkProtectedTree(source)
+    await copyBookmarkTree(
+      source,
+      item.parentId!,
+      captureMetadata(source),
+      t("copyName", source.title)
+    )
+  } catch {
+    setNotice("copyError")
   } finally {
     bookmarkRefresh.resume()
   }
 }
 
 const moveSpeedDial = async (
-  values: Partial<BookmarkDataType>,
-  newIndex: number
+  item: BookmarkDataType,
+  destination: { index?: number; parentId?: string }
 ) => {
-  if (!values?.id) return
-  if (values?.index === newIndex) return getSpeedDials()
-  await browser.bookmarks
-    .move(values.id, { index: newIndex })
-    .catch((error) => {
-      // notify().error({ title: 'Error!!', description: error.message })
-      console.error("Unable to move speed dial", error)
-    })
+  try {
+    const root = await requireRoot()
+    const current = await checkedItem(item.id, root)
+    if (current.parentId !== item.parentId) throw new Error("Moved item")
+    if (destination.parentId) await checkDestination(destination.parentId, root)
+    await browser.bookmarks.move(item.id, destination)
+  } catch {
+    setNotice("moveError")
+    handleBookmarkChange()
+  }
 }
 
 createEffect(() => {
-  const savedFolderId = window.history.state?.speedDialsFolderId
+  history.scrollRestoration = "manual"
+  let switched = false
+  onCleanup(
+    sourceFolderId.watch((id) => {
+      if (id === activeSource() && folderTree()) return
+      switched = true
+      setActiveSource(id ?? null)
+      treeVersion++
+      setDefaultSpeedDialsFolder()
+      setFolderTree()
+      setCurrentFolder()
+      setFolderPath([])
+      setSpeedDials(reconcile([]))
+      setUndoEntry()
+      setNotice("")
+      setLoadError(false)
+      setIsSpeedDialsLoaded(false)
+      window.scrollTo(0, 0)
+      void getSpeedDials(id ?? "")
+        .catch(reportLoadError)
+        .finally(() => {
+          if (activeSource() === (id ?? null)) setIsSpeedDialsLoaded(true)
+        })
+    })
+  )
   const loadInitialFolder = async () => {
+    const id = await sourceFolderId.getValue()
+    if (switched) return
+    setActiveSource(id)
+    const savedFolderId =
+      (history.state?.speedDialsSource ?? null) === id
+        ? history.state?.speedDialsFolderId
+        : null
     const persistedFolderId = (await rememberLastFolder.getValue())
       ? await lastOpenedFolderId.getValue()
       : undefined
+    if (switched) return
     await getSpeedDials(
       typeof savedFolderId === "string"
         ? savedFolderId
@@ -366,11 +557,9 @@ createEffect(() => {
     )
   }
   void loadInitialFolder()
-    .catch((error) => {
-      console.error("Unable to load speed dials", error)
-    })
+    .catch(reportLoadError)
     .finally(() => {
-      setIsSpeedDialsLoaded(true)
+      if (!switched) setIsSpeedDialsLoaded(true)
     })
   bookmarkEventListeners()
   onCleanup(removeBookmarkEventListeners)
@@ -388,12 +577,18 @@ createEffect(() => {
   )
 
   const handleHistoryNavigation = (event: PopStateEvent) => {
-    const folderId = event.state?.speedDialsFolderId
-    void getSpeedDials(
-      typeof folderId === "string" ? folderId : undefined
-    ).catch((error) =>
-      console.error("Unable to navigate folder history", error)
-    )
+    const folderId =
+      (event.state?.speedDialsSource ?? null) === activeSource()
+        ? event.state?.speedDialsFolderId
+        : ""
+    void getSpeedDials(typeof folderId === "string" ? folderId : undefined)
+      .then(() =>
+        window.scrollTo(
+          event.state?.scroll?.[0] ?? 0,
+          event.state?.scroll?.[1] ?? 0
+        )
+      )
+      .catch(reportLoadError)
   }
   window.addEventListener("popstate", handleHistoryNavigation)
   onCleanup(() =>
@@ -402,6 +597,15 @@ createEffect(() => {
 })
 
 export {
+  notice,
+  setNotice,
+  undoEntry,
+  setUndoEntry,
+  restoring,
+  undoDeletion,
+  activeSource,
+  loadError,
+  handleBookmarkChange,
   speedDials,
   setSpeedDials,
   currentFolder,

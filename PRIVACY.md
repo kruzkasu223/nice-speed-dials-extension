@@ -1,27 +1,41 @@
 # Privacy policy for Nice Speed Dials
 
-Last updated: December 11, 2026
+Last updated January 1, 2027
 
 Nice Speed Dials does not require an account and does not include analytics.
 
 ## Data stored by the extension
 
-Speed dials and folders are saved as browser bookmarks. Your browser controls
-how those bookmarks are stored and whether they sync to other signed-in devices.
-When you choose **Add to Speed Dials** from the right-click menu, the extension
-uses temporary access to the current tab to save its title and address.
+Speed dials and folders are browser bookmarks. Your browser controls how it
+stores them and whether they sync to other signed-in devices. When you open the
+Home folder picker, Nice Speed Dials reads your bookmark tree to list folders.
+Quick search and duplicate checks run on your device and cover your Home folder
+and its subfolders.
 
-The extension stores your display settings, including your light or dark mode
-and background and text color choices, in local extension storage. Custom folder
-icons and uploaded background images are stored locally as well. Nice Speed
-Dials does not send that information to a Nice Speed Dials server.
+**Add to Speed Dials** uses temporary access to the current tab to save its
+title and address. **Save link to Speed Dials** uses the link's address. If a
+right-click save needs confirmation or fails, the extension keeps the title,
+address and duplicate status in browser session storage until the editor
+retrieves them or the browser session ends.
+
+After you delete a dial, the tab keeps a copy in memory so you can click
+**Undo**. If you deleted a folder, the copy includes its contents, icons and
+column settings. Only the most recent deletion is available to undo, normally
+for 15 seconds. Closing or reloading the tab clears the copy.
+
+The extension stores your Home folder choice, language, folder icons, layout,
+light or dark mode, colors and uploaded background image on this device. It also
+stores the ID of the last folder you visited if you enable **Remember last
+opened folder**. A local copy of your colors, wallpaper and image effects lets
+new tabs display them while settings load. Nice Speed Dials does not send this
+information to a Nice Speed Dials server.
 
 ## Website icons
 
-Chrome and Edge provide website icons through the browser. Firefox does not
-provide the same feature, so the Firefox version sends the hostname of each
-saved site to FaviconKit (`ico.faviconkit.net`) to retrieve its icon. It does
-not send the full saved address, bookmark name, or folder name.
+Chrome and Edge supply website icons. To fetch an icon on Firefox, Nice Speed
+Dials sends the site's hostname and any nonstandard port to FaviconKit
+(`ico.faviconkit.net`). The request omits the page path, query string, bookmark
+name and folder name.
 
 ## External pages
 
@@ -40,16 +54,20 @@ Tally receives any answers only if you choose to submit the form.
 
 ## Data sharing and sale
 
-Nice Speed Dials does not sell user data. The Firefox hostname request described
-above is used only to retrieve website icons. No data is used for advertising,
-credit decisions, or purposes unrelated to the extension.
+Nice Speed Dials does not sell user data. On Firefox, it contacts FaviconKit
+only to get website icons. Nice Speed Dials does not use your data for
+advertising, credit decisions or purposes unrelated to the extension.
 
 ## Retention and deletion
 
-Removing the extension clears its local settings according to your browser's
-normal uninstall behavior. Your speed-dial bookmarks remain in the browser. To
-delete them, remove the `NICE_SPEED_DIALS_BOOKMARKS_[DO_NOT_DELETE]` folder from
-the bookmark manager.
+When you uninstall Nice Speed Dials, your browser clears local extension
+settings according to its normal uninstall behavior. Your bookmarks stay in the
+browser. Switching Home folders also leaves your bookmarks in place.
+
+Deleting a dial or folder in Nice Speed Dials deletes the corresponding browser
+bookmarks. Deleting a folder in the bookmark manager removes its contents,
+including bookmarks you saved before installing Nice Speed Dials. The extension
+can't undo deletions made in the bookmark manager.
 
 ## Changes to this policy
 

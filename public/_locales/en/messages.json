@@ -1,0 +1,559 @@
+{
+  "newTab": {
+    "message": "New Tab"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "browserLanguage": {
+    "message": "Automatic (browser language)"
+  },
+  "languageError": {
+    "message": "Couldn’t change the language. Try again."
+  },
+  "openSettings": {
+    "message": "Open settings"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "about": {
+    "message": "About"
+  },
+  "whatsNew": {
+    "message": "What’s new in v$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "automatic": {
+    "message": "Automatic"
+  },
+  "presets": {
+    "message": "Presets"
+  },
+  "bgColor": {
+    "message": "Background color"
+  },
+  "textColor": {
+    "message": "Text color"
+  },
+  "or": {
+    "message": "or"
+  },
+  "upload": {
+    "message": "Upload a background image"
+  },
+  "chooseImage": {
+    "message": "Choose image"
+  },
+  "replace": {
+    "message": "Replace"
+  },
+  "reset": {
+    "message": "Reset to default"
+  },
+  "resetAll": {
+    "message": "Reset all settings"
+  },
+  "columns": {
+    "message": "Columns"
+  },
+  "none": {
+    "message": "none"
+  },
+  "shortcuts": {
+    "message": "Shortcuts"
+  },
+  "openItem": {
+    "message": "Open selection"
+  },
+  "home": {
+    "message": "Home"
+  },
+  "search": {
+    "message": "Search speed dials"
+  },
+  "noResults": {
+    "message": "No matches"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "retry": {
+    "message": "Try again"
+  },
+  "folder": {
+    "message": "Folder"
+  },
+  "untitled": {
+    "message": "Untitled"
+  },
+  "empty": {
+    "message": "This folder is empty"
+  },
+  "duplicateWarning": {
+    "message": "This address is already saved in your speed dials."
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "duplicate": {
+    "message": "Duplicate"
+  },
+  "addDial": {
+    "message": "Add speed dial"
+  },
+  "addFolder": {
+    "message": "Add folder"
+  },
+  "editDial": {
+    "message": "Edit speed dial"
+  },
+  "saveChanges": {
+    "message": "Save changes"
+  },
+  "discard": {
+    "message": "Discard changes"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "webAddress": {
+    "message": "Web address"
+  },
+  "dialName": {
+    "message": "Speed dial name"
+  },
+  "description": {
+    "message": "A simple, customizable speed dial for your new tab, with folders, and support for browser bookmark sync."
+  },
+  "addPage": {
+    "message": "Add to Speed Dials"
+  },
+  "addLink": {
+    "message": "Save link to Speed Dials"
+  },
+  "toggleSettings": {
+    "message": "Toggle Settings"
+  },
+  "settingsIntro": {
+    "message": "Choose how your new tab looks and works."
+  },
+  "aboutHint": {
+    "message": "Help Nice Speed Dials grow by leaving a review. Even a line about why you’ve kept it installed helps someone else decide whether to give it a try."
+  },
+  "review": {
+    "message": "Leave a review"
+  },
+  "support": {
+    "message": "Support development"
+  },
+  "supportHint": {
+    "message": "If you use Nice Speed Dials most days and feel like buying me a coffee, thank you. It helps me make time for the little fixes as well as updates like this one."
+  },
+  "releaseNotes": {
+    "message": "Release notes"
+  },
+  "isHere": {
+    "message": "$value$ is here",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "releaseIntro": {
+    "message": "See what's changed on your new tab page."
+  },
+  "watch": {
+    "message": "Watch on YouTube"
+  },
+  "homeFolder": {
+    "message": "Home folder"
+  },
+  "sourceHint": {
+    "message": "New tabs and right-click saves use this folder. Changes here also change your browser bookmarks."
+  },
+  "defaultSource": {
+    "message": "Nice Speed Dials (default)"
+  },
+  "chooseFolder": {
+    "message": "Choose folder"
+  },
+  "restoreSource": {
+    "message": "Use the default folder"
+  },
+  "sourceError": {
+    "message": "Couldn’t select this folder. Try again."
+  },
+  "loadError": {
+    "message": "Can’t open your bookmarks. Try again or choose another folder in Settings."
+  },
+  "mainBg": {
+    "message": "Main background"
+  },
+  "bgHint": {
+    "message": "An uploaded image takes priority over the selected color."
+  },
+  "dropImage": {
+    "message": "Drop an image here or choose a file."
+  },
+  "formats": {
+    "message": "PNG, JPG, WebP, or GIF, up to 1.5 MB."
+  },
+  "preview": {
+    "message": "Current background image preview"
+  },
+  "imageActive": {
+    "message": "Background image in use"
+  },
+  "customImage": {
+    "message": "Custom image"
+  },
+  "imageHint": {
+    "message": "Replaces the background color while active."
+  },
+  "removeImage": {
+    "message": "Remove background image"
+  },
+  "imageError": {
+    "message": "Couldn’t use that image"
+  },
+  "oneImage": {
+    "message": "Choose one image at a time."
+  },
+  "imageFile": {
+    "message": "Choose an image file."
+  },
+  "tooLarge": {
+    "message": "Choose an image smaller than 1.5 MB."
+  },
+  "tooSmall": {
+    "message": "That image is empty. Choose another file."
+  },
+  "badFile": {
+    "message": "That image could not be read. Choose another file."
+  },
+  "fileExists": {
+    "message": "That image is already selected."
+  },
+  "dim": {
+    "message": "Dim background"
+  },
+  "blur": {
+    "message": "Background blur"
+  },
+  "textHint": {
+    "message": "Changes the text on your new tab."
+  },
+  "hex": {
+    "message": "$value$ hex code",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "palette": {
+    "message": "$value$ presets",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "eyedropper": {
+    "message": "Pick a color from the screen"
+  },
+  "dark": {
+    "message": "Dark mode"
+  },
+  "grid": {
+    "message": "Grid"
+  },
+  "gridHint": {
+    "message": "Set the number of columns. Rows adjust automatically."
+  },
+  "layoutError": {
+    "message": "Couldn't save the layout. Please try again."
+  },
+  "responsive": {
+    "message": "Fit columns to window"
+  },
+  "responsiveHint": {
+    "message": "Uses fewer columns when space is tight. Your chosen column count stays the maximum."
+  },
+  "foldersFirst": {
+    "message": "Show folders first"
+  },
+  "foldersFirstHint": {
+    "message": "Groups folders above links without changing the order in your browser bookmarks."
+  },
+  "size": {
+    "message": "Dial size"
+  },
+  "sizeHint": {
+    "message": "Set how much space each speed dial uses."
+  },
+  "radius": {
+    "message": "Dial corner radius"
+  },
+  "textSize": {
+    "message": "Dial text size"
+  },
+  "textSizeHint": {
+    "message": "Set the size of speed dial titles. Choose none to hide them."
+  },
+  "showAdd": {
+    "message": "Show Add button"
+  },
+  "showSettings": {
+    "message": "Show Settings button"
+  },
+  "settingsHint": {
+    "message": "You can still open Settings from the right-click menu on this page."
+  },
+  "showSearch": {
+    "message": "Show quick search"
+  },
+  "remember": {
+    "message": "Remember last opened folder"
+  },
+  "rememberHint": {
+    "message": "Start new tabs in your last opened folder."
+  },
+  "openNew": {
+    "message": "Open links in a new tab"
+  },
+  "disableDrag": {
+    "message": "Turn off drag and drop"
+  },
+  "focusHint": {
+    "message": "Use these keys when the page has focus. Press Tab to leave the address bar."
+  },
+  "navigate": {
+    "message": "Move between dials"
+  },
+  "escapeHint": {
+    "message": "Close search or go up a folder"
+  },
+  "aboutSetting": {
+    "message": "About $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "resetSetting": {
+    "message": "Reset $value$ to default",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "increment": {
+    "message": "Increment"
+  },
+  "decrement": {
+    "message": "Decrement"
+  },
+  "addItem": {
+    "message": "Add an item"
+  },
+  "addLabel": {
+    "message": "Add a speed dial or folder"
+  },
+  "getStarted": {
+    "message": "Add a speed dial or folder to get started."
+  },
+  "folderPath": {
+    "message": "Folder path"
+  },
+  "openFolder": {
+    "message": "Open $value$ folder",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openDial": {
+    "message": "Open $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "actions": {
+    "message": "Actions for $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "openAll": {
+    "message": "Open all in new tabs"
+  },
+  "copyName": {
+    "message": "$value$ (copy)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted": {
+    "message": "Deleted “$value$”",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "undoError": {
+    "message": "Couldn’t restore the item. Check the original folder and try again."
+  },
+  "copyError": {
+    "message": "Couldn’t duplicate the item."
+  },
+  "moveError": {
+    "message": "Couldn’t move the item."
+  },
+  "metadataError": {
+    "message": "Bookmarks saved. Some folder settings couldn’t be saved."
+  },
+  "saveError": {
+    "message": "Couldn’t save your changes. Check the folder and try again."
+  },
+  "deleteError": {
+    "message": "Couldn’t delete this item. Try again."
+  },
+  "addAnyway": {
+    "message": "Add anyway"
+  },
+  "editFolder": {
+    "message": "Edit folder"
+  },
+  "deleteFolder": {
+    "message": "Delete folder"
+  },
+  "deleteDial": {
+    "message": "Delete speed dial"
+  },
+  "addHint": {
+    "message": "Choose what to add to this folder."
+  },
+  "deleteHint": {
+    "message": "This also removes the item from your browser bookmarks."
+  },
+  "editFolderHint": {
+    "message": "Change the folder name or icon."
+  },
+  "editDialHint": {
+    "message": "Change the name, web address, or folder."
+  },
+  "keepFolder": {
+    "message": "Keep folder"
+  },
+  "keepDial": {
+    "message": "Keep speed dial"
+  },
+  "confirmFolder": {
+    "message": "Delete \"$value$\" and everything inside it?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "confirmDial": {
+    "message": "Delete \"$value$\"?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "itemType": {
+    "message": "Item type"
+  },
+  "dial": {
+    "message": "Speed dial"
+  },
+  "folderName": {
+    "message": "Folder name"
+  },
+  "enterFolder": {
+    "message": "Enter a folder name."
+  },
+  "enterDial": {
+    "message": "Enter a speed dial name."
+  },
+  "enterAddress": {
+    "message": "Enter a web address."
+  },
+  "invalidAddress": {
+    "message": "Enter a valid web address, such as https://example.com."
+  },
+  "folderIcon": {
+    "message": "Folder icon"
+  },
+  "available": {
+    "message": "$value$ available",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchIcons": {
+    "message": "Search icons"
+  },
+  "noIcons": {
+    "message": "No icons found for \"$value$\".",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "icons": {
+    "message": "Folder icons"
+  },
+  "more": {
+    "message": "Show $value$ more",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "closeSettings": {
+    "message": "Close settings"
+  },
+  "general": {
+    "message": "General"
+  },
+  "appearance": {
+    "message": "Appearance"
+  },
+  "layout": {
+    "message": "Layout"
+  },
+  "languageCode": {
+    "message": "en"
+  }
+}
